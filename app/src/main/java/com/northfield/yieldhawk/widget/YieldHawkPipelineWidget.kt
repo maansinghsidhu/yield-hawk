@@ -131,64 +131,87 @@ private fun WidgetContent(
             )
         } else {
             topDeals.forEachIndexed { index, item ->
-                val dealIntent =
-                    Intent(context, MainActivity::class.java).apply {
-                        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                        putExtra(MainActivity.EXTRA_DEAL_ID, item.deal.id)
-                    }
-                val dscrColor =
-                    when (item.metrics.dscrHealth) {
-                        DscrHealth.SAFE -> safeColor
-                        DscrHealth.WATCH -> watchColor
-                        DscrHealth.DANGER -> dangerColor
-                    }
-                Row(
-                    modifier =
-                        GlanceModifier
-                            .fillMaxWidth()
-                            .background(cardColor)
-                            .cornerRadius(8.dp)
-                            .padding(horizontal = 8.dp, vertical = 6.dp)
-                            .clickable(actionStartActivity(dealIntent)),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = GlanceModifier.defaultWeight()) {
-                        Text(
-                            text = item.deal.title,
-                            maxLines = 1,
-                            style =
-                                TextStyle(
-                                    color = titleColor,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.Bold,
-                                ),
-                        )
-                        Text(
-                            text =
-                                context.getString(
-                                    R.string.widget_coc_label,
-                                    DealExporter.formatPct(item.metrics.cashOnCashPct),
-                                ),
-                            maxLines = 1,
-                            style = TextStyle(color = subtitleColor, fontSize = 10.sp),
-                        )
-                    }
-                    Spacer(modifier = GlanceModifier.width(8.dp))
-                    Text(
-                        text = DealExporter.formatRatio(item.metrics.dscr),
-                        style =
-                            TextStyle(
-                                color = dscrColor,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                    )
-                }
+                WidgetDealRow(
+                    context = context,
+                    item = item,
+                    cardColor = cardColor,
+                    titleColor = titleColor,
+                    subtitleColor = subtitleColor,
+                    safeColor = safeColor,
+                    watchColor = watchColor,
+                    dangerColor = dangerColor,
+                )
                 if (index < topDeals.lastIndex) {
                     Spacer(modifier = GlanceModifier.height(6.dp))
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun WidgetDealRow(
+    context: Context,
+    item: DealWithDetails,
+    cardColor: ColorProvider,
+    titleColor: ColorProvider,
+    subtitleColor: ColorProvider,
+    safeColor: ColorProvider,
+    watchColor: ColorProvider,
+    dangerColor: ColorProvider,
+) {
+    val dealIntent =
+        Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra(MainActivity.EXTRA_DEAL_ID, item.deal.id)
+        }
+    val dscrColor =
+        when (item.metrics.dscrHealth) {
+            DscrHealth.SAFE -> safeColor
+            DscrHealth.WATCH -> watchColor
+            DscrHealth.DANGER -> dangerColor
+        }
+    Row(
+        modifier =
+            GlanceModifier
+                .fillMaxWidth()
+                .background(cardColor)
+                .cornerRadius(8.dp)
+                .padding(horizontal = 8.dp, vertical = 6.dp)
+                .clickable(actionStartActivity(dealIntent)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = GlanceModifier.defaultWeight()) {
+            Text(
+                text = item.deal.title,
+                maxLines = 1,
+                style =
+                    TextStyle(
+                        color = titleColor,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                    ),
+            )
+            Text(
+                text =
+                    context.getString(
+                        R.string.widget_coc_label,
+                        DealExporter.formatPct(item.metrics.cashOnCashPct),
+                    ),
+                maxLines = 1,
+                style = TextStyle(color = subtitleColor, fontSize = 10.sp),
+            )
+        }
+        Spacer(modifier = GlanceModifier.width(8.dp))
+        Text(
+            text = DealExporter.formatRatio(item.metrics.dscr),
+            style =
+                TextStyle(
+                    color = dscrColor,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                ),
+        )
     }
 }
 

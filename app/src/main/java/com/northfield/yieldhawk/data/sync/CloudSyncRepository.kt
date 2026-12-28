@@ -3,9 +3,11 @@ package com.northfield.yieldhawk.data.sync
 import android.content.Context
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialException
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
@@ -14,6 +16,7 @@ import com.northfield.yieldhawk.BuildConfig
 import com.northfield.yieldhawk.domain.model.CloudSyncState
 import com.northfield.yieldhawk.domain.model.PropertyDeal
 import com.northfield.yieldhawk.domain.model.RehabLineItem
+import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -91,11 +94,19 @@ class CloudSyncRepository(
             Result.success(user?.uid.orEmpty())
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Throwable) {
-            val msg = e.localizedMessage ?: "Google sign-in failed."
-            internalState.update { it.copy(statusMessage = msg) }
-            Result.failure(e)
+        } catch (e: GetCredentialException) {
+            handleAuthFailure(e)
+        } catch (e: FirebaseException) {
+            handleAuthFailure(e)
+        } catch (e: IllegalStateException) {
+            handleAuthFailure(e)
         }
+    }
+
+    private fun handleAuthFailure(e: Exception): Result<String> {
+        val msg = e.localizedMessage ?: "Google sign-in failed."
+        internalState.update { it.copy(statusMessage = msg) }
+        return Result.failure(e)
     }
 
     fun signOut() {
@@ -205,15 +216,23 @@ class CloudSyncRepository(
             Result.success(now)
         } catch (e: CancellationException) {
             throw e
-        } catch (e: Throwable) {
-            internalState.update {
-                it.copy(
-                    isSyncing = false,
-                    statusMessage = e.localizedMessage ?: "Cloud sync failed.",
-                )
-            }
-            Result.failure(e)
+        } catch (e: FirebaseException) {
+            handleSyncFailure(e)
+        } catch (e: IOException) {
+            handleSyncFailure(e)
+        } catch (e: IllegalStateException) {
+            handleSyncFailure(e)
         }
+    }
+
+    private fun handleSyncFailure(e: Exception): Result<Long> {
+        internalState.update {
+            it.copy(
+                isSyncing = false,
+                statusMessage = e.localizedMessage ?: "Cloud sync failed.",
+            )
+        }
+        return Result.failure(e)
     }
 
     private fun isFirebaseInitialized(): Boolean =

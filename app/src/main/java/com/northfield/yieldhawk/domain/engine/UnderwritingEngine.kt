@@ -141,13 +141,14 @@ object UnderwritingEngine {
         for (year in 1..yearsToCompute) {
             var interestSum = 0.0
             var principalSum = 0.0
-            for (month in 1..12) {
-                if (balance <= 0.0) break
-                val interest = balance * monthlyRate
-                val paidPrincipal = (monthlyPayment - interest).coerceIn(0.0, balance)
-                interestSum += interest
-                principalSum += paidPrincipal
-                balance = (balance - paidPrincipal).coerceAtLeast(0.0)
+            repeat(12) {
+                if (balance > 0.0) {
+                    val interest = balance * monthlyRate
+                    val paidPrincipal = (monthlyPayment - interest).coerceIn(0.0, balance)
+                    interestSum += interest
+                    principalSum += paidPrincipal
+                    balance = (balance - paidPrincipal).coerceAtLeast(0.0)
+                }
             }
             summaries +=
                 AmortizationYearSummary(

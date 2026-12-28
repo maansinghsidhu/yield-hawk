@@ -58,7 +58,7 @@ import com.northfield.yieldhawk.domain.model.DscrHealth
 import com.northfield.yieldhawk.domain.model.PropertyDeal
 import com.northfield.yieldhawk.ui.theme.TabularMetricStyle
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun PipelineScreen(
     deals: List<DealWithDetails>,
@@ -83,268 +83,280 @@ fun PipelineScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "pipeline_header") {
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.pipeline_title),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Text(
-                                text =
-                                    if (isPro) {
-                                        stringResource(R.string.pipeline_count_pro, deals.size)
-                                    } else {
-                                        stringResource(R.string.pipeline_count_free, deals.size)
-                                    },
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Button(
-                            onClick = onNewDeal,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_new_deal"),
-                        ) {
-                            Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Text(
-                                text = stringResource(R.string.btn_new_deal),
-                                modifier = Modifier.padding(start = 4.dp),
-                            )
-                        }
-                    }
-
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = onOpenAi,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_pipeline_ai"),
-                        ) {
-                            Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text(stringResource(R.string.btn_ai_import), modifier = Modifier.padding(start = 4.dp))
-                        }
-                        OutlinedButton(
-                            onClick = onOpenCompare,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_pipeline_compare"),
-                        ) {
-                            Icon(
-                                Icons.Rounded.CompareArrows,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(stringResource(R.string.btn_compare_4), modifier = Modifier.padding(start = 4.dp))
-                        }
-                        OutlinedButton(
-                            onClick = onShareSnapshot,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_share_snapshot"),
-                        ) {
-                            Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text(stringResource(R.string.btn_share_snapshot), modifier = Modifier.padding(start = 4.dp))
-                        }
-                        OutlinedButton(
-                            onClick = onExportCsv,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_export_csv"),
-                        ) {
-                            Icon(Icons.Rounded.Description, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text(stringResource(R.string.btn_export_csv), modifier = Modifier.padding(start = 4.dp))
-                        }
-                        OutlinedButton(
-                            onClick = onExportPdf,
-                            modifier =
-                                Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("btn_export_pdf"),
-                        ) {
-                            Icon(
-                                Icons.Rounded.PictureAsPdf,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(stringResource(R.string.btn_export_pdf), modifier = Modifier.padding(start = 4.dp))
-                        }
-                    }
-                }
-            }
+            PipelineHeaderCard(
+                dealCount = deals.size,
+                isPro = isPro,
+                onNewDeal = onNewDeal,
+                onOpenAi = onOpenAi,
+                onOpenCompare = onOpenCompare,
+                onShareSnapshot = onShareSnapshot,
+                onExportCsv = onExportCsv,
+                onExportPdf = onExportPdf,
+            )
         }
-
         items(deals, key = { it.deal.id }) { item ->
-            val isActive = item.deal.id == activeDealId
-            val borderColor =
-                if (isActive) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    MaterialTheme.colorScheme.outlineVariant
-                }
-            val dscrColor =
-                when (item.metrics.dscrHealth) {
-                    DscrHealth.SAFE -> MaterialTheme.colorScheme.primary
-                    DscrHealth.WATCH -> MaterialTheme.colorScheme.secondary
-                    DscrHealth.DANGER -> MaterialTheme.colorScheme.error
-                }
-
-            Surface(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable { onSelectDeal(item.deal.id) }
-                        .testTag("pipeline_deal_${item.deal.id}"),
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(if (isActive) 2.dp else 1.dp, borderColor),
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = item.deal.title,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = item.deal.address,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        IconButton(
-                            onClick = { onTogglePin(item.deal.id) },
-                            modifier = Modifier.size(48.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.PushPin,
-                                contentDescription = stringResource(R.string.btn_pin_deal),
-                                tint =
-                                    if (item.deal.isPinned) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                            )
-                        }
-                        if (deals.size > 1) {
-                            IconButton(
-                                onClick = { pendingDeleteDeal = item.deal },
-                                modifier = Modifier.size(48.dp),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Delete,
-                                    contentDescription = stringResource(R.string.btn_delete),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
-
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(MaterialTheme.colorScheme.surfaceContainer)
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = DealExporter.formatCurrency(item.deal.purchasePrice),
-                            style = TabularMetricStyle.copy(fontSize = 12.sp),
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = "Cap ${DealExporter.formatPct(item.metrics.capRatePct)}",
-                            style = TabularMetricStyle.copy(fontSize = 12.sp),
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = "CoC ${DealExporter.formatPct(item.metrics.cashOnCashPct)}",
-                            style = TabularMetricStyle.copy(fontSize = 12.sp),
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = DealExporter.formatRatio(item.metrics.dscr),
-                            style = TabularMetricStyle.copy(fontSize = 12.sp),
-                            color = dscrColor,
-                        )
-                    }
-                }
-            }
+            PipelineDealCard(
+                item = item,
+                isActive = item.deal.id == activeDealId,
+                canDelete = deals.size > 1,
+                onSelect = { onSelectDeal(item.deal.id) },
+                onTogglePin = { onTogglePin(item.deal.id) },
+                onRequestDelete = { pendingDeleteDeal = item.deal },
+            )
         }
     }
 
     pendingDeleteDeal?.let { target ->
-        AlertDialog(
-            onDismissRequest = { pendingDeleteDeal = null },
-            title = {
-                Text(
-                    text = stringResource(R.string.dialog_delete_deal_title, target.title),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            text = {
-                Text(
-                    text = stringResource(R.string.dialog_delete_deal_body),
-                    modifier = Modifier.semantics { testTagsAsResourceId = true },
-                )
-            },
-            confirmButton = {
-                Button(
-                    onClick = {
-                        pendingDeleteDeal = null
-                        onDeleteDeal(target.id)
-                    },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.btn_delete))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { pendingDeleteDeal = null },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.btn_cancel))
-                }
+        DeleteDealConfirmDialog(
+            target = target,
+            onDismiss = { pendingDeleteDeal = null },
+            onConfirm = {
+                pendingDeleteDeal = null
+                onDeleteDeal(target.id)
             },
         )
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PipelineHeaderCard(
+    dealCount: Int,
+    isPro: Boolean,
+    onNewDeal: () -> Unit,
+    onOpenAi: () -> Unit,
+    onOpenCompare: () -> Unit,
+    onShareSnapshot: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportPdf: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.pipeline_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text =
+                            if (isPro) {
+                                stringResource(R.string.pipeline_count_pro, dealCount)
+                            } else {
+                                stringResource(R.string.pipeline_count_free, dealCount)
+                            },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Button(
+                    onClick = onNewDeal,
+                    modifier =
+                        Modifier
+                            .heightIn(min = 48.dp)
+                            .testTag("btn_new_deal"),
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Text(stringResource(R.string.btn_new_deal), modifier = Modifier.padding(start = 4.dp))
+                }
+            }
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedButton(
+                    onClick = onOpenAi,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_pipeline_ai"),
+                ) {
+                    Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.btn_ai_import), modifier = Modifier.padding(start = 4.dp))
+                }
+                OutlinedButton(
+                    onClick = onOpenCompare,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_pipeline_compare"),
+                ) {
+                    Icon(Icons.Rounded.CompareArrows, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.btn_compare_4), modifier = Modifier.padding(start = 4.dp))
+                }
+                OutlinedButton(
+                    onClick = onShareSnapshot,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_share_snapshot"),
+                ) {
+                    Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.btn_share_snapshot), modifier = Modifier.padding(start = 4.dp))
+                }
+                OutlinedButton(
+                    onClick = onExportCsv,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_csv"),
+                ) {
+                    Icon(Icons.Rounded.Description, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.btn_export_csv), modifier = Modifier.padding(start = 4.dp))
+                }
+                OutlinedButton(
+                    onClick = onExportPdf,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_pdf"),
+                ) {
+                    Icon(Icons.Rounded.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.btn_export_pdf), modifier = Modifier.padding(start = 4.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PipelineDealCard(
+    item: DealWithDetails,
+    isActive: Boolean,
+    canDelete: Boolean,
+    onSelect: () -> Unit,
+    onTogglePin: () -> Unit,
+    onRequestDelete: () -> Unit,
+) {
+    val borderColor =
+        if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    val dscrColor =
+        when (item.metrics.dscrHealth) {
+            DscrHealth.SAFE -> MaterialTheme.colorScheme.primary
+            DscrHealth.WATCH -> MaterialTheme.colorScheme.secondary
+            DscrHealth.DANGER -> MaterialTheme.colorScheme.error
+        }
+
+    Surface(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onSelect)
+                .testTag("pipeline_deal_${item.deal.id}"),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(if (isActive) 2.dp else 1.dp, borderColor),
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = item.deal.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = item.deal.address,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                IconButton(onClick = onTogglePin, modifier = Modifier.size(48.dp)) {
+                    Icon(
+                        imageVector = Icons.Rounded.PushPin,
+                        contentDescription = stringResource(R.string.btn_pin_deal),
+                        tint =
+                            if (item.deal.isPinned) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                    )
+                }
+                if (canDelete) {
+                    IconButton(onClick = onRequestDelete, modifier = Modifier.size(48.dp)) {
+                        Icon(
+                            imageVector = Icons.Rounded.Delete,
+                            contentDescription = stringResource(R.string.btn_delete),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainer)
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = DealExporter.formatCurrency(item.deal.purchasePrice),
+                    style = TabularMetricStyle.copy(fontSize = 12.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = "Cap ${DealExporter.formatPct(item.metrics.capRatePct)}",
+                    style = TabularMetricStyle.copy(fontSize = 12.sp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = "CoC ${DealExporter.formatPct(item.metrics.cashOnCashPct)}",
+                    style = TabularMetricStyle.copy(fontSize = 12.sp),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Text(
+                    text = DealExporter.formatRatio(item.metrics.dscr),
+                    style = TabularMetricStyle.copy(fontSize = 12.sp),
+                    color = dscrColor,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun DeleteDealConfirmDialog(
+    target: PropertyDeal,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.dialog_delete_deal_title, target.title),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        text = {
+            Text(
+                text = stringResource(R.string.dialog_delete_deal_body),
+                modifier = Modifier.semantics { testTagsAsResourceId = true },
+            )
+        },
+        confirmButton = {
+            Button(onClick = onConfirm, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.btn_delete))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.btn_cancel))
+            }
+        },
+    )
 }

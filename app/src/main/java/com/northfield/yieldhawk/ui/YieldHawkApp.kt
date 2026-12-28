@@ -40,6 +40,7 @@ import com.northfield.yieldhawk.ui.screens.ProSettingsSheet
 import com.northfield.yieldhawk.ui.screens.RehabScopeScreen
 import com.northfield.yieldhawk.ui.theme.YieldHawkTheme
 import java.io.File
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -51,28 +52,6 @@ fun YieldHawkApp(viewModel: YieldHawkViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-
-    val jsonImportLauncher =
-        rememberLauncherForActivityResult(
-            contract = ActivityResultContracts.OpenDocument(),
-        ) { uri ->
-            if (uri != null) {
-                scope.launch {
-                    val bytes =
-                        withContext(Dispatchers.IO) {
-                            context.contentResolver.openInputStream(uri)?.use { stream ->
-                                val raw = stream.readBytes()
-                                if (raw.size > DealExporter.MAX_IMPORT_BYTES) null else raw
-                            }
-                        }
-                    if (bytes == null) {
-                        snackbarHostState.showSnackbar("Selected file could not be read or exceeds 2 MB.")
-                    } else {
-                        viewModel.importBackupBytes(bytes)
-                    }
-                }
-            }
-        }
 
     LaunchedEffect(uiState.snackbarMessage) {
         val msg = uiState.snackbarMessage
@@ -110,153 +89,214 @@ fun YieldHawkApp(viewModel: YieldHawkViewModel) {
                     onOpenCompare = viewModel::openCompareSheet,
                     onOpenSettings = viewModel::openSettingsSheet,
                 )
-
                 Box(modifier = Modifier.weight(1f)) {
-                    when (uiState.activeDeck) {
-                        WorkbenchDeck.MATRIX ->
-                            MatrixWorkbenchScreen(
-                                deal = uiState.activeDeal,
-                                metrics = uiState.activeMetrics,
-                                matrix = uiState.sensitivityMatrix,
-                                selectedCell = uiState.selectedMatrixCell,
-                                heatmapMode = uiState.heatmapMode,
-                                onSelectHeatmapMode = viewModel::toggleHeatmapMode,
-                                onSelectCell = viewModel::selectMatrixCell,
-                                onApplyCell = viewModel::applySelectedMatrixCell,
-                                onUpdateDeal = viewModel::updateActiveDeal,
-                            )
+                    WorkbenchDeckContent(
+                        uiState = uiState,
+                        viewModel = viewModel,
+                        context = context,
+                        scope = scope,
+                        snackbarHostState = snackbarHostState,
+                    )
+                }
+            }
+        }
 
-                        WorkbenchDeck.BRRRR_DEBT ->
-                            BrrrrDebtScreen(
-                                deal = uiState.activeDeal,
-                                metrics = uiState.activeMetrics,
-                                taxPresets = uiState.taxPresets,
-                                onApplyTaxPreset = viewModel::applyTaxPreset,
-                                onUpdateDeal = viewModel::updateActiveDeal,
-                            )
+        ActiveModalsOverlay(
+            uiState = uiState,
+            viewModel = viewModel,
+            context = context,
+            scope = scope,
+            snackbarHostState = snackbarHostState,
+        )
+    }
+}
 
-                        WorkbenchDeck.REHAB_SCOPE ->
-                            RehabScopeScreen(
-                                rehabTotal = uiState.activeDeal.rehabCost,
-                                items = uiState.activeRehabItems,
-                                onAddItem = viewModel::addRehabItem,
-                                onToggleDone = viewModel::toggleRehabItemDone,
-                                onDeleteItem = viewModel::deleteRehabItem,
-                            )
+@Composable
+private fun WorkbenchDeckContent(
+    uiState: YieldHawkUiState,
+    viewModel: YieldHawkViewModel,
+    context: Context,
+    scope: CoroutineScope,
+    snackbarHostState: SnackbarHostState,
+) {
+    when (uiState.activeDeck) {
+        WorkbenchDeck.MATRIX ->
+            MatrixWorkbenchScreen(
+                deal = uiState.activeDeal,
+                metrics = uiState.activeMetrics,
+                matrix = uiState.sensitivityMatrix,
+                selectedCell = uiState.selectedMatrixCell,
+                heatmapMode = uiState.heatmapMode,
+                onSelectHeatmapMode = viewModel::toggleHeatmapMode,
+                onSelectCell = viewModel::selectMatrixCell,
+                onApplyCell = viewModel::applySelectedMatrixCell,
+                onUpdateDeal = viewModel::updateActiveDeal,
+            )
 
-                        WorkbenchDeck.PIPELINE ->
-                            PipelineScreen(
-                                deals = uiState.deals,
-                                activeDealId = uiState.activeDeal.id,
-                                isPro = uiState.entitlement.isPro,
-                                onSelectDeal = { dealId ->
-                                    viewModel.selectDeal(dealId)
-                                    viewModel.selectDeck(WorkbenchDeck.MATRIX)
-                                },
-                                onTogglePin = viewModel::togglePinDeal,
-                                onDeleteDeal = viewModel::deleteDeal,
-                                onNewDeal = viewModel::openNewDealDialog,
-                                onOpenAi = { viewModel.openAiAnalyzer() },
-                                onOpenCompare = viewModel::openCompareSheet,
-                                onShareSnapshot = {
-                                    val snapshotText =
-                                        DealExporter.buildTextSnapshot(
-                                            DealWithDetails(
-                                                deal = uiState.activeDeal,
-                                                rehabItems = uiState.activeRehabItems,
-                                                metrics = uiState.activeMetrics,
-                                            ),
-                                        )
-                                    sharePlainText(context, uiState.activeDeal.title, snapshotText)
-                                },
-                                onExportCsv = {
-                                    scope.launch {
-                                        val file = viewModel.exportCsvToCache(context)
-                                        shareCacheFile(context, file, "text/csv")
-                                    }
-                                },
-                                onExportPdf = {
-                                    if (!uiState.entitlement.isPro) {
-                                        viewModel.openSettingsSheet()
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                "Branded PDF Investment Memo is a YieldHawk Pro feature.",
-                                            )
-                                        }
-                                    } else {
-                                        scope.launch {
-                                            val file = viewModel.exportActivePdfToCache(context)
-                                            if (file != null) {
-                                                shareCacheFile(context, file, "application/pdf")
-                                            }
-                                        }
-                                    }
-                                },
-                            )
+        WorkbenchDeck.BRRRR_DEBT ->
+            BrrrrDebtScreen(
+                deal = uiState.activeDeal,
+                metrics = uiState.activeMetrics,
+                taxPresets = uiState.taxPresets,
+                onApplyTaxPreset = viewModel::applyTaxPreset,
+                onUpdateDeal = viewModel::updateActiveDeal,
+            )
+
+        WorkbenchDeck.REHAB_SCOPE ->
+            RehabScopeScreen(
+                rehabTotal = uiState.activeDeal.rehabCost,
+                items = uiState.activeRehabItems,
+                onAddItem = viewModel::addRehabItem,
+                onToggleDone = viewModel::toggleRehabItemDone,
+                onDeleteItem = viewModel::deleteRehabItem,
+            )
+
+        WorkbenchDeck.PIPELINE ->
+            PipelineDeckHost(
+                uiState = uiState,
+                viewModel = viewModel,
+                context = context,
+                scope = scope,
+                snackbarHostState = snackbarHostState,
+            )
+    }
+}
+
+@Composable
+private fun PipelineDeckHost(
+    uiState: YieldHawkUiState,
+    viewModel: YieldHawkViewModel,
+    context: Context,
+    scope: CoroutineScope,
+    snackbarHostState: SnackbarHostState,
+) {
+    PipelineScreen(
+        deals = uiState.deals,
+        activeDealId = uiState.activeDeal.id,
+        isPro = uiState.entitlement.isPro,
+        onSelectDeal = { dealId ->
+            viewModel.selectDeal(dealId)
+            viewModel.selectDeck(WorkbenchDeck.MATRIX)
+        },
+        onTogglePin = viewModel::togglePinDeal,
+        onDeleteDeal = viewModel::deleteDeal,
+        onNewDeal = viewModel::openNewDealDialog,
+        onOpenAi = { viewModel.openAiAnalyzer() },
+        onOpenCompare = viewModel::openCompareSheet,
+        onShareSnapshot = {
+            val details = DealWithDetails(uiState.activeDeal, uiState.activeRehabItems, uiState.activeMetrics)
+            sharePlainText(context, uiState.activeDeal.title, DealExporter.buildTextSnapshot(details))
+        },
+        onExportCsv = {
+            scope.launch {
+                val file = viewModel.exportCsvToCache(context)
+                shareCacheFile(context, file, "text/csv")
+            }
+        },
+        onExportPdf = {
+            if (!uiState.entitlement.isPro) {
+                viewModel.openSettingsSheet()
+                scope.launch {
+                    snackbarHostState.showSnackbar("Branded PDF Investment Memo is a YieldHawk Pro feature.")
+                }
+            } else {
+                scope.launch {
+                    viewModel.exportActivePdfToCache(context)?.let { file ->
+                        shareCacheFile(context, file, "application/pdf")
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun ActiveModalsOverlay(
+    uiState: YieldHawkUiState,
+    viewModel: YieldHawkViewModel,
+    context: Context,
+    scope: CoroutineScope,
+    snackbarHostState: SnackbarHostState,
+) {
+    val jsonImportLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                scope.launch {
+                    val bytes = readBoundedUriBytes(context, uri)
+                    if (bytes == null) {
+                        snackbarHostState.showSnackbar("Selected file could not be read or exceeds 2 MB.")
+                    } else {
+                        viewModel.importBackupBytes(bytes)
                     }
                 }
             }
         }
 
-        if (uiState.showNewDealDialog) {
-            NewDealDialog(
-                onDismiss = viewModel::closeNewDealDialog,
-                onCreate = viewModel::createDeal,
-            )
-        }
+    if (uiState.showNewDealDialog) {
+        NewDealDialog(onDismiss = viewModel::closeNewDealDialog, onCreate = viewModel::createDeal)
+    }
 
-        if (uiState.showAiSheet) {
-            AiAnalyzerSheet(
-                aiState = uiState.aiState,
-                onUpdateInput = viewModel::updateAiInputText,
-                onSelectImage = viewModel::setAiImageUri,
-                onRunAnalyze = viewModel::runAiAnalysis,
-                onApplyResult = viewModel::applyAiResultAsNewDeal,
-                onDismiss = viewModel::closeAiAnalyzer,
-            )
-        }
+    if (uiState.showAiSheet) {
+        AiAnalyzerSheet(
+            aiState = uiState.aiState,
+            onUpdateInput = viewModel::updateAiInputText,
+            onSelectImage = viewModel::setAiImageUri,
+            onRunAnalyze = viewModel::runAiAnalysis,
+            onApplyResult = viewModel::applyAiResultAsNewDeal,
+            onDismiss = viewModel::closeAiAnalyzer,
+        )
+    }
 
-        if (uiState.showCompareSheet) {
-            CompareDealsSheet(
-                deals = uiState.deals,
-                isPro = uiState.entitlement.isPro,
-                onOpenPro = viewModel::openSettingsSheet,
-                onDismiss = viewModel::closeCompareSheet,
-            )
-        }
+    if (uiState.showCompareSheet) {
+        CompareDealsSheet(
+            deals = uiState.deals,
+            isPro = uiState.entitlement.isPro,
+            onOpenPro = viewModel::openSettingsSheet,
+            onDismiss = viewModel::closeCompareSheet,
+        )
+    }
 
-        if (uiState.showSettingsSheet) {
-            ProSettingsSheet(
-                entitlement = uiState.entitlement,
-                cloudSync = uiState.cloudSync,
-                dynamicColorEnabled = uiState.dynamicColorEnabled,
-                onPurchasePlan = viewModel::purchasePlan,
-                onRestorePurchases = viewModel::restorePurchases,
-                onToggleDebugPro = viewModel::setDebugProPreview,
-                onSignInGoogle = { viewModel.signInWithGoogle(context) },
-                onSignOutGoogle = viewModel::signOutCloud,
-                onSyncNow = viewModel::syncToCloud,
-                onToggleDynamicColor = viewModel::setDynamicColorEnabled,
-                onExportJsonBackup = {
-                    scope.launch {
-                        val file = viewModel.exportJsonToCache(context)
-                        shareCacheFile(context, file, "application/json")
-                    }
-                },
-                onImportJsonBackup = {
-                    jsonImportLauncher.launch(arrayOf("application/json", "text/plain"))
-                },
-                onOpenPrivacyPolicy = {
-                    runCatching {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL))
-                        context.startActivity(intent)
-                    }
-                },
-                onDismiss = viewModel::closeSettingsSheet,
-            )
-        }
+    if (uiState.showSettingsSheet) {
+        ProSettingsSheet(
+            entitlement = uiState.entitlement,
+            cloudSync = uiState.cloudSync,
+            dynamicColorEnabled = uiState.dynamicColorEnabled,
+            onPurchasePlan = viewModel::purchasePlan,
+            onRestorePurchases = viewModel::restorePurchases,
+            onToggleDebugPro = viewModel::setDebugProPreview,
+            onSignInGoogle = { viewModel.signInWithGoogle(context) },
+            onSignOutGoogle = viewModel::signOutCloud,
+            onSyncNow = viewModel::syncToCloud,
+            onToggleDynamicColor = viewModel::setDynamicColorEnabled,
+            onExportJsonBackup = {
+                scope.launch {
+                    val file = viewModel.exportJsonToCache(context)
+                    shareCacheFile(context, file, "application/json")
+                }
+            },
+            onImportJsonBackup = {
+                jsonImportLauncher.launch(arrayOf("application/json", "text/plain"))
+            },
+            onOpenPrivacyPolicy = {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL)))
+                }
+            },
+            onDismiss = viewModel::closeSettingsSheet,
+        )
     }
 }
+
+private suspend fun readBoundedUriBytes(
+    context: Context,
+    uri: Uri,
+): ByteArray? =
+    withContext(Dispatchers.IO) {
+        context.contentResolver.openInputStream(uri)?.use { stream ->
+            val raw = stream.readBytes()
+            if (raw.size > DealExporter.MAX_IMPORT_BYTES) null else raw
+        }
+    }
 
 private fun sharePlainText(
     context: Context,

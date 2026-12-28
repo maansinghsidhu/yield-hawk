@@ -73,7 +73,6 @@ private val quickRehabPresets =
         RehabPreset(RehabCategory.CONTINGENCY, "10% Contingency", 3500.0, "chip_preset_contingency"),
     )
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun RehabScopeScreen(
     rehabTotal: Double,
@@ -88,11 +87,7 @@ fun RehabScopeScreen(
 
     val filteredItems =
         remember(items, selectedFilter) {
-            if (selectedFilter == null) {
-                items
-            } else {
-                items.filter { it.category == selectedFilter }
-            }
+            if (selectedFilter == null) items else items.filter { it.category == selectedFilter }
         }
 
     LazyColumn(
@@ -101,59 +96,12 @@ fun RehabScopeScreen(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         item(key = "rehab_header") {
-            Surface(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .testTag("card_rehab_total"),
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Row(
-                    modifier = Modifier.padding(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.rehab_total_label),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Text(
-                            text = DealExporter.formatCurrency(rehabTotal),
-                            style = TabularMetricStyle.copy(fontSize = 22.sp),
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.testTag("txt_rehab_total"),
-                        )
-                        Text(
-                            text = stringResource(R.string.rehab_item_count, items.size),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Button(
-                        onClick = { showAddDialog = true },
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag("btn_add_rehab_item"),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(
-                            text = stringResource(R.string.btn_add_rehab_item),
-                            modifier = Modifier.padding(start = 4.dp),
-                        )
-                    }
-                }
-            }
+            RehabSummaryCard(
+                rehabTotal = rehabTotal,
+                itemCount = items.size,
+                onOpenAdd = { showAddDialog = true },
+            )
         }
-
         item(key = "presets_label") {
             Text(
                 text = stringResource(R.string.rehab_quick_presets),
@@ -161,154 +109,17 @@ fun RehabScopeScreen(
                 color = MaterialTheme.colorScheme.onBackground,
             )
         }
-
         item(key = "quick_presets_row") {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                quickRehabPresets.forEach { preset ->
-                    OutlinedButton(
-                        onClick = {
-                            onAddItem(preset.category, preset.title, preset.cost, 1, "")
-                        },
-                        modifier =
-                            Modifier
-                                .heightIn(min = 48.dp)
-                                .testTag(preset.tag),
-                    ) {
-                        Text("${preset.title} (${DealExporter.formatCurrency(preset.cost)})")
-                    }
-                }
-            }
+            RehabPresetsRow(onAddItem = onAddItem)
         }
-
         item(key = "category_filter_row") {
-            Row(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                FilterChip(
-                    selected = selectedFilter == null,
-                    onClick = { selectedFilter = null },
-                    label = { Text(stringResource(R.string.rehab_filter_all)) },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                )
-                RehabCategory.entries.forEach { cat ->
-                    FilterChip(
-                        selected = selectedFilter == cat,
-                        onClick = { selectedFilter = if (selectedFilter == cat) null else cat },
-                        label = { Text(cat.name) },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    )
-                }
-            }
+            RehabFilterChipsRow(selectedFilter = selectedFilter, onSelect = { selectedFilter = it })
         }
-
         if (filteredItems.isEmpty()) {
-            item(key = "empty_rehab") {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(14.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                ) {
-                    Column(
-                        modifier = Modifier.padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.rehab_empty_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Text(
-                            text = stringResource(R.string.rehab_empty_body),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            }
+            item(key = "empty_rehab") { RehabEmptyStateCard() }
         } else {
             items(filteredItems, key = { it.id }) { item ->
-                Surface(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .testTag("rehab_item_${item.id}"),
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surface,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Checkbox(
-                            checked = item.isCompleted,
-                            onCheckedChange = { onToggleDone(item) },
-                            modifier = Modifier.size(48.dp),
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = item.category.name,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier =
-                                    Modifier
-                                        .clip(RoundedCornerShape(4.dp))
-                                        .background(MaterialTheme.colorScheme.primaryContainer)
-                                        .padding(horizontal = 6.dp, vertical = 2.dp),
-                            )
-                            Text(
-                                text = item.title,
-                                style =
-                                    MaterialTheme.typography.titleSmall.copy(
-                                        textDecoration =
-                                            if (item.isCompleted) {
-                                                TextDecoration.LineThrough
-                                            } else {
-                                                TextDecoration.None
-                                            },
-                                    ),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            if (item.notes.isNotBlank()) {
-                                Text(
-                                    text = item.notes,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 2,
-                                )
-                            }
-                        }
-                        Text(
-                            text = DealExporter.formatCurrency(item.lineTotal),
-                            style = TabularMetricStyle.copy(fontSize = 14.sp),
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        IconButton(
-                            onClick = { onDeleteItem(item) },
-                            modifier = Modifier.size(48.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Delete,
-                                contentDescription = stringResource(R.string.cd_delete_item),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-                }
+                RehabLineItemCard(item = item, onToggleDone = onToggleDone, onDeleteItem = onDeleteItem)
             }
         }
     }
@@ -321,6 +132,216 @@ fun RehabScopeScreen(
                 onAddItem(category, title, cost, qty, notes)
             },
         )
+    }
+}
+
+@Composable
+private fun RehabSummaryCard(
+    rehabTotal: Double,
+    itemCount: Int,
+    onOpenAdd: () -> Unit,
+) {
+    Surface(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .testTag("card_rehab_total"),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier.padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.rehab_total_label),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = DealExporter.formatCurrency(rehabTotal),
+                    style = TabularMetricStyle.copy(fontSize = 22.sp),
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.testTag("txt_rehab_total"),
+                )
+                Text(
+                    text = stringResource(R.string.rehab_item_count, itemCount),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Button(
+                onClick = onOpenAdd,
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("btn_add_rehab_item"),
+            ) {
+                Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                Text(
+                    text = stringResource(R.string.btn_add_rehab_item),
+                    modifier = Modifier.padding(start = 4.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RehabPresetsRow(
+    onAddItem: (RehabCategory, String, Double, Int, String) -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        quickRehabPresets.forEach { preset ->
+            OutlinedButton(
+                onClick = { onAddItem(preset.category, preset.title, preset.cost, 1, "") },
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag(preset.tag),
+            ) {
+                Text("${preset.title} (${DealExporter.formatCurrency(preset.cost)})")
+            }
+        }
+    }
+}
+
+@Composable
+private fun RehabFilterChipsRow(
+    selectedFilter: RehabCategory?,
+    onSelect: (RehabCategory?) -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        FilterChip(
+            selected = selectedFilter == null,
+            onClick = { onSelect(null) },
+            label = { Text(stringResource(R.string.rehab_filter_all)) },
+            modifier = Modifier.heightIn(min = 48.dp),
+        )
+        RehabCategory.entries.forEach { cat ->
+            FilterChip(
+                selected = selectedFilter == cat,
+                onClick = { onSelect(if (selectedFilter == cat) null else cat) },
+                label = { Text(cat.name) },
+                modifier = Modifier.heightIn(min = 48.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RehabEmptyStateCard() {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = stringResource(R.string.rehab_empty_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.rehab_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RehabLineItemCard(
+    item: RehabLineItem,
+    onToggleDone: (RehabLineItem) -> Unit,
+    onDeleteItem: (RehabLineItem) -> Unit,
+) {
+    Surface(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .testTag("rehab_item_${item.id}"),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Checkbox(
+                checked = item.isCompleted,
+                onCheckedChange = { onToggleDone(item) },
+                modifier = Modifier.size(48.dp),
+            )
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.category.name,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier =
+                        Modifier
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(MaterialTheme.colorScheme.primaryContainer)
+                            .padding(horizontal = 6.dp, vertical = 2.dp),
+                )
+                Text(
+                    text = item.title,
+                    style =
+                        MaterialTheme.typography.titleSmall.copy(
+                            textDecoration =
+                                if (item.isCompleted) TextDecoration.LineThrough else TextDecoration.None,
+                        ),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (item.notes.isNotBlank()) {
+                    Text(
+                        text = item.notes,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 2,
+                    )
+                }
+            }
+            Text(
+                text = DealExporter.formatCurrency(item.lineTotal),
+                style = TabularMetricStyle.copy(fontSize = 14.sp),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            IconButton(
+                onClick = { onDeleteItem(item) },
+                modifier = Modifier.size(48.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Delete,
+                    contentDescription = stringResource(R.string.cd_delete_item),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
     }
 }
 
@@ -368,18 +389,13 @@ private fun AddRehabItemDialog(
                         )
                     }
                 }
-
                 OutlinedTextField(
                     value = title,
                     onValueChange = { title = it },
                     label = { Text(stringResource(R.string.hint_rehab_title)) },
                     singleLine = true,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .testTag("input_rehab_title"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_rehab_title"),
                 )
-
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = costText,
@@ -387,10 +403,7 @@ private fun AddRehabItemDialog(
                         label = { Text(stringResource(R.string.hint_rehab_cost)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        modifier =
-                            Modifier
-                                .weight(2f)
-                                .testTag("input_rehab_cost"),
+                        modifier = Modifier.weight(2f).testTag("input_rehab_cost"),
                     )
                     OutlinedTextField(
                         value = qtyText,
@@ -398,22 +411,15 @@ private fun AddRehabItemDialog(
                         label = { Text(stringResource(R.string.hint_rehab_qty)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier =
-                            Modifier
-                                .weight(1f)
-                                .testTag("input_rehab_qty"),
+                        modifier = Modifier.weight(1f).testTag("input_rehab_qty"),
                     )
                 }
-
                 OutlinedTextField(
                     value = notes,
                     onValueChange = { notes = it },
                     label = { Text(stringResource(R.string.hint_rehab_notes)) },
                     singleLine = true,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .testTag("input_rehab_notes"),
+                    modifier = Modifier.fillMaxWidth().testTag("input_rehab_notes"),
                 )
             }
         },
@@ -434,10 +440,7 @@ private fun AddRehabItemDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
+            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.btn_cancel))
             }
         },

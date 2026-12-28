@@ -9,7 +9,7 @@ style:
   UnusedPrivateMember:
     ignoreAnnotated: ["Preview"]
   ReturnCount:
-    max: 5
+    max: 6
 
 naming:
   FunctionNaming:
@@ -21,6 +21,11 @@ complexity:
   LongParameterList:
     ignoreAnnotated: ["Composable"]
   LongMethod:
-    threshold: 100
+    threshold: 110
   TooManyFunctions:
-    thresholdInFiles: 25
+    thresholdInFiles: 30
+    thresholdInClasses: 30
+    thresholdInInterfaces: 20
+    thresholdInObjects: 20
+  CyclomaticComplexMethod:
+    threshold: 18

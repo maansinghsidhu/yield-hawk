@@ -19,43 +19,33 @@ object ListingHeuristicsParser {
     private val addressPattern =
         Regex("""(?m)^\s*(\d{2,6}\s+[A-Za-z0-9.\s'-]{4,48}(?:St|Ave|Rd|Dr|Ln|Blvd|Way|Ct|Pl)\b[^\n]{0,30})""")
     private val rehabLinePattern =
-        Regex("""(?i)(roof|hvac|furnace|ac\b|kitchen|bath|floor|paint|electric|plumb|siding|window|rehab|contingency)[^\n$]{0,35}\$\s*([0-9][0-9,]{2,6})""")
+        Regex(
+            "(?i)(roof|hvac|furnace|ac\\b|kitchen|bath|floor|paint|electric|plumb|siding|window|rehab|contingency)" +
+                "[^\\n$]{0,35}\\$\\s*([0-9][0-9,]{2,6})",
+        )
 
     fun parseListingOrBid(rawInput: String): AiAnalysisResult {
         val text = rawInput.trim()
-        val address = addressPattern.find(text)?.groupValues?.getOrNull(1)?.trim() ?: ""
-        val firstLineTitle =
-            text.lineSequence()
-                .map { it.trim() }
-                .firstOrNull { it.isNotBlank() && !it.startsWith("http", ignoreCase = true) }
-                ?.take(42)
-                ?: "Shared Listing Deal"
-        val title = if (address.isNotBlank()) address.take(36) else firstLineTitle
+        val address = addressPattern.find(text)?.groupValues?.getOrNull(1)?.trim().orEmpty()
+        val title = resolveTitle(text, address)
 
-        val rent = extractDollar(rentPattern, text) ?: 2200.0
-        val tax = extractDollar(taxPattern, text) ?: 3600.0
+        val rentMatch = extractDollar(rentPattern, text)
+        val taxMatch = extractDollar(taxPattern, text)
+        val rent = rentMatch ?: 2200.0
+        val tax = taxMatch ?: 3600.0
         val hoa = extractDollar(hoaPattern, text) ?: 0.0
         val arvMatch = extractDollar(arvPattern, text)
 
-        val candidatePrices =
+        val purchasePrice =
             pricePattern.findAll(text)
                 .mapNotNull { it.groupValues[1].replace(",", "").toDoubleOrNull() }
-                .filter { it >= 25_000.0 }
-                .toList()
+                .firstOrNull { it >= 25_000.0 }
+                ?: 215_000.0
 
-        val purchasePrice = candidatePrices.firstOrNull() ?: 215_000.0
         val rehabItems = extractRehabItems(text)
         val rehabTotal = rehabItems.sumOf { it.estimatedCost }
         val arv = arvMatch ?: (purchasePrice + (rehabTotal * 1.65)).coerceAtLeast(purchasePrice * 1.15)
         val insurance = (purchasePrice * 0.0065).coerceIn(1100.0, 6000.0)
-
-        val flags = buildList {
-            if (text.isBlank()) add("No listing text provided; baseline assumptions applied.")
-            if (extractDollar(rentPattern, text) == null) add("Gross rent not detected; verify local rent comps.")
-            if (extractDollar(taxPattern, text) == null) add("Annual taxes estimated; verify county assessor record.")
-            if (hoa > 0.0) add("HOA dues detected ($${hoa.toInt()}/mo); check rental cap bylaws.")
-            if (rehabItems.isEmpty()) add("No itemized contractor bid lines found; add walk-through scope.")
-        }
 
         return AiAnalysisResult(
             title = title,
@@ -67,11 +57,38 @@ object ListingHeuristicsParser {
             annualInsurance = insurance,
             monthlyHoa = hoa,
             rehabItems = rehabItems,
-            riskFlags = flags,
+            riskFlags = buildRiskFlags(text, rentMatch == null, taxMatch == null, hoa, rehabItems),
             summaryNote = "Offline heuristic extraction from pasted listing/bid text.",
             usedCloudAi = false,
         )
     }
+
+    private fun resolveTitle(
+        text: String,
+        address: String,
+    ): String {
+        if (address.isNotBlank()) return address.take(36)
+        return text.lineSequence()
+            .map { it.trim() }
+            .firstOrNull { it.isNotBlank() && !it.startsWith("http", ignoreCase = true) }
+            ?.take(42)
+            ?: "Shared Listing Deal"
+    }
+
+    private fun buildRiskFlags(
+        text: String,
+        missingRent: Boolean,
+        missingTax: Boolean,
+        hoa: Double,
+        rehabItems: List<ExtractedRehabItem>,
+    ): List<String> =
+        buildList {
+            if (text.isBlank()) add("No listing text provided; baseline assumptions applied.")
+            if (missingRent) add("Gross rent not detected; verify local rent comps.")
+            if (missingTax) add("Annual taxes estimated; verify county assessor record.")
+            if (hoa > 0.0) add("HOA dues detected ($${hoa.toInt()}/mo); check rental cap bylaws.")
+            if (rehabItems.isEmpty()) add("No itemized contractor bid lines found; add walk-through scope.")
+        }
 
     private fun extractDollar(
         regex: Regex,

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -62,11 +63,9 @@ fun MatrixWorkbenchScreen(
                 onApplyCell = onApplyCell,
             )
         }
-
         item(key = "brrrr_summary") {
             BrrrrRefiSummaryCard(metrics = metrics)
         }
-
         item(key = "slider_deck_header") {
             Text(
                 text = stringResource(R.string.section_brrrr_sliders),
@@ -75,102 +74,101 @@ fun MatrixWorkbenchScreen(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
+        brrrrSliderDeckItems(deal = deal, onUpdateDeal = onUpdateDeal)
+    }
+}
 
-        item(key = "slider_purchase_price") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_purchase_price),
-                value = deal.purchasePrice,
-                formattedValue = DealExporter.formatCurrency(deal.purchasePrice),
-                range = 50_000f..1_000_000f,
-                stepAmount = 2_500.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(purchasePrice = v) } },
-                testTagPrefix = "slider_purchase",
-            )
-        }
-
-        item(key = "slider_arv") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_arv),
-                value = deal.afterRepairValue,
-                formattedValue = DealExporter.formatCurrency(deal.afterRepairValue),
-                range = 60_000f..1_250_000f,
-                stepAmount = 2_500.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(afterRepairValue = v) } },
-                testTagPrefix = "slider_arv",
-            )
-        }
-
-        item(key = "slider_rehab") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_rehab_budget),
-                value = deal.rehabCost,
-                formattedValue = DealExporter.formatCurrency(deal.rehabCost),
-                range = 0f..250_000f,
-                stepAmount = 1_000.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(rehabCost = v) } },
-                testTagPrefix = "slider_rehab",
-            )
-        }
-
-        item(key = "slider_rent") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_monthly_rent),
-                value = deal.monthlyGrossRent,
-                formattedValue = DealExporter.formatCurrency(deal.monthlyGrossRent),
-                range = 500f..15_000f,
-                stepAmount = 50.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(monthlyGrossRent = v) } },
-                testTagPrefix = "slider_rent",
-            )
-        }
-
-        item(key = "slider_rate") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_interest_rate),
-                value = deal.interestRatePct,
-                formattedValue = DealExporter.formatPct(deal.interestRatePct),
-                range = 3.0f..13.0f,
-                stepAmount = 0.125,
-                onValueChange = { v -> onUpdateDeal { it.copy(interestRatePct = v) } },
-                testTagPrefix = "slider_rate",
-            )
-        }
-
-        item(key = "slider_refi_ltv") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_refi_ltv),
-                value = deal.refiLtvPct,
-                formattedValue = DealExporter.formatPct(deal.refiLtvPct),
-                range = 50.0f..85.0f,
-                stepAmount = 1.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(refiLtvPct = v) } },
-                testTagPrefix = "slider_refi_ltv",
-            )
-        }
-
-        item(key = "slider_vacancy") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_vacancy),
-                value = deal.vacancyPct,
-                formattedValue = DealExporter.formatPct(deal.vacancyPct),
-                range = 0.0f..20.0f,
-                stepAmount = 0.5,
-                onValueChange = { v -> onUpdateDeal { it.copy(vacancyPct = v) } },
-                testTagPrefix = "slider_vacancy",
-            )
-        }
-
-        item(key = "slider_down_payment") {
-            UnderwritingSliderRow(
-                label = stringResource(R.string.label_down_payment),
-                value = deal.downPaymentPct,
-                formattedValue = DealExporter.formatPct(deal.downPaymentPct),
-                range = 0.0f..50.0f,
-                stepAmount = 1.0,
-                onValueChange = { v -> onUpdateDeal { it.copy(downPaymentPct = v) } },
-                testTagPrefix = "slider_down",
-            )
-        }
+private fun LazyListScope.brrrrSliderDeckItems(
+    deal: PropertyDeal,
+    onUpdateDeal: ((PropertyDeal) -> PropertyDeal) -> Unit,
+) {
+    item(key = "slider_purchase_price") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_purchase_price),
+            value = deal.purchasePrice,
+            formattedValue = DealExporter.formatCurrency(deal.purchasePrice),
+            range = 50_000f..1_000_000f,
+            stepAmount = 2_500.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(purchasePrice = v) } },
+            testTagPrefix = "slider_purchase",
+        )
+    }
+    item(key = "slider_arv") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_arv),
+            value = deal.afterRepairValue,
+            formattedValue = DealExporter.formatCurrency(deal.afterRepairValue),
+            range = 60_000f..1_250_000f,
+            stepAmount = 2_500.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(afterRepairValue = v) } },
+            testTagPrefix = "slider_arv",
+        )
+    }
+    item(key = "slider_rehab") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_rehab_budget),
+            value = deal.rehabCost,
+            formattedValue = DealExporter.formatCurrency(deal.rehabCost),
+            range = 0f..250_000f,
+            stepAmount = 1_000.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(rehabCost = v) } },
+            testTagPrefix = "slider_rehab",
+        )
+    }
+    item(key = "slider_rent") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_monthly_rent),
+            value = deal.monthlyGrossRent,
+            formattedValue = DealExporter.formatCurrency(deal.monthlyGrossRent),
+            range = 500f..15_000f,
+            stepAmount = 50.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(monthlyGrossRent = v) } },
+            testTagPrefix = "slider_rent",
+        )
+    }
+    item(key = "slider_rate") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_interest_rate),
+            value = deal.interestRatePct,
+            formattedValue = DealExporter.formatPct(deal.interestRatePct),
+            range = 3.0f..13.0f,
+            stepAmount = 0.125,
+            onValueChange = { v -> onUpdateDeal { it.copy(interestRatePct = v) } },
+            testTagPrefix = "slider_rate",
+        )
+    }
+    item(key = "slider_refi_ltv") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_refi_ltv),
+            value = deal.refiLtvPct,
+            formattedValue = DealExporter.formatPct(deal.refiLtvPct),
+            range = 50.0f..85.0f,
+            stepAmount = 1.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(refiLtvPct = v) } },
+            testTagPrefix = "slider_refi_ltv",
+        )
+    }
+    item(key = "slider_vacancy") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_vacancy),
+            value = deal.vacancyPct,
+            formattedValue = DealExporter.formatPct(deal.vacancyPct),
+            range = 0.0f..20.0f,
+            stepAmount = 0.5,
+            onValueChange = { v -> onUpdateDeal { it.copy(vacancyPct = v) } },
+            testTagPrefix = "slider_vacancy",
+        )
+    }
+    item(key = "slider_down_payment") {
+        UnderwritingSliderRow(
+            label = stringResource(R.string.label_down_payment),
+            value = deal.downPaymentPct,
+            formattedValue = DealExporter.formatPct(deal.downPaymentPct),
+            range = 0.0f..50.0f,
+            stepAmount = 1.0,
+            onValueChange = { v -> onUpdateDeal { it.copy(downPaymentPct = v) } },
+            testTagPrefix = "slider_down",
+        )
     }
 }
 
@@ -214,7 +212,6 @@ private fun BrrrrRefiSummaryCard(metrics: DealMetrics) {
                     )
                 }
             }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -233,7 +230,6 @@ private fun BrrrrRefiSummaryCard(metrics: DealMetrics) {
                             .testTag("metric_refi_cash_out"),
                 )
             }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),

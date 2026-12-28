@@ -49,6 +49,15 @@ enum class WorkbenchDeck {
     PIPELINE,
 }
 
+data class NewDealDraft(
+    val title: String,
+    val address: String,
+    val strategy: DealStrategy,
+    val purchasePrice: Double,
+    val monthlyRent: Double,
+    val afterRepairValue: Double,
+)
+
 data class AiWorkbenchState(
     val inputText: String = "",
     val selectedImageUri: Uri? = null,
@@ -275,14 +284,7 @@ class YieldHawkViewModel @JvmOverloads constructor(
         showNewDealDialogFlow.value = false
     }
 
-    fun createDeal(
-        title: String,
-        address: String,
-        strategy: DealStrategy,
-        purchasePrice: Double,
-        monthlyRent: Double,
-        afterRepairValue: Double,
-    ) {
+    fun createDeal(draft: NewDealDraft) {
         val state = uiState.value
         if (!state.entitlement.isPro && state.deals.size >= UnderwritingEngine.FREE_DEAL_LIMIT) {
             showNewDealDialogFlow.value = false
@@ -290,19 +292,19 @@ class YieldHawkViewModel @JvmOverloads constructor(
             snackbarFlow.value = "Upgrade to YieldHawk Pro for unlimited deals."
             return
         }
-        val cleanTitle = title.trim().ifBlank { "New Underwriting Deal" }
-        val cleanPrice = purchasePrice.coerceAtLeast(10_000.0)
-        val cleanArv = afterRepairValue.coerceAtLeast(cleanPrice)
+        val cleanTitle = draft.title.trim().ifBlank { "New Underwriting Deal" }
+        val cleanPrice = draft.purchasePrice.coerceAtLeast(10_000.0)
+        val cleanArv = draft.afterRepairValue.coerceAtLeast(cleanPrice)
         val deal =
             PropertyDeal(
                 id = "deal-${UUID.randomUUID().toString().take(8)}",
                 title = cleanTitle,
-                address = address.trim().ifBlank { "Field Walkthrough" },
-                strategy = strategy,
+                address = draft.address.trim().ifBlank { "Field Walkthrough" },
+                strategy = draft.strategy,
                 purchasePrice = cleanPrice,
                 afterRepairValue = cleanArv,
                 rehabCost = 15_000.0,
-                monthlyGrossRent = monthlyRent.coerceAtLeast(0.0),
+                monthlyGrossRent = draft.monthlyRent.coerceAtLeast(0.0),
                 annualPropertyTax = (cleanPrice * 0.015),
                 annualInsurance = (cleanPrice * 0.0065).coerceAtLeast(900.0),
             )

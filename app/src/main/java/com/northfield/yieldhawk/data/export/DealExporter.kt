@@ -189,12 +189,14 @@ object DealExporter {
             y += 20f
             val summaryLines =
                 listOf(
-                    "Purchase Price : ${formatCurrency(d.purchasePrice)}    ARV: ${formatCurrency(d.afterRepairValue)}",
-                    "Rehab Scope    : ${formatCurrency(d.rehabCost)}    Strategy: ${d.strategy.name}",
-                    "Gross Rent/Mo  : ${formatCurrency(d.monthlyGrossRent)}    Vacancy: ${formatPct(d.vacancyPct)}",
-                    "Annual NOI     : ${formatCurrency(m.netOperatingIncome)}    Cap Rate: ${formatPct(m.capRatePct)}",
-                    "DSCR           : ${formatRatio(m.dscr)} (${m.dscrHealth.name})    CoC: ${formatPct(m.cashOnCashPct)}",
-                    "Monthly CF     : ${formatCurrency(m.monthlyCashFlow)}    Refi Cash-Out: ${formatCurrency(m.refiCashOutNet)}",
+                    "Purchase Price : ${formatCurrency(d.purchasePrice)} | ARV: ${formatCurrency(d.afterRepairValue)}",
+                    "Rehab Scope    : ${formatCurrency(d.rehabCost)} | Strategy: ${d.strategy.name}",
+                    "Gross Rent/Mo  : ${formatCurrency(d.monthlyGrossRent)} | Vacancy: ${formatPct(d.vacancyPct)}",
+                    "Annual NOI     : ${formatCurrency(m.netOperatingIncome)} | Cap Rate: ${formatPct(m.capRatePct)}",
+                    "DSCR           : ${formatRatio(m.dscr)} (${m.dscrHealth.name}) | " +
+                        "CoC: ${formatPct(m.cashOnCashPct)}",
+                    "Monthly CF     : ${formatCurrency(m.monthlyCashFlow)} | " +
+                        "Refi Cash-Out: ${formatCurrency(m.refiCashOutNet)}",
                 )
             summaryLines.forEach { line ->
                 canvas.drawText(line, 36f, y, bodyPaint)
@@ -229,7 +231,8 @@ object DealExporter {
                 canvas.drawText("4. ITEMIZED REHAB SCOPE (${details.rehabItems.size} ITEMS)", 36f, y, sectionPaint)
                 y += 18f
                 details.rehabItems.take(8).forEach { item ->
-                    val line = "${item.category.name.padEnd(11)} ${item.title.take(28).padEnd(30)} ${formatCurrency(item.lineTotal)}"
+                    val namePart = item.title.take(28).padEnd(30)
+                    val line = "${item.category.name.padEnd(11)} $namePart ${formatCurrency(item.lineTotal)}"
                     canvas.drawText(line, 36f, y, bodyPaint)
                     y += 15f
                 }

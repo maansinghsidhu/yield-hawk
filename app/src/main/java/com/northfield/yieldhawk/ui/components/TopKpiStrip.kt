@@ -70,8 +70,6 @@ fun TopKpiStrip(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var switcherExpanded by remember { mutableStateOf(false) }
-
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surface,
@@ -85,217 +83,254 @@ fun TopKpiStrip(
                     .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(modifier = Modifier.weight(1f)) {
-                    Row(
-                        modifier =
-                            Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(MaterialTheme.colorScheme.surfaceVariant)
-                                .clickable { switcherExpanded = true }
-                                .padding(horizontal = 10.dp, vertical = 6.dp)
-                                .testTag("btn_deal_switcher"),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = activeDeal.title,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = activeDeal.strategy.name.replace('_', ' '),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1,
-                            )
-                        }
-                        Icon(
-                            imageVector = Icons.Rounded.ExpandMore,
-                            contentDescription = stringResource(R.string.cd_switch_deal),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = switcherExpanded,
-                        onDismissRequest = { switcherExpanded = false },
-                    ) {
-                        deals.forEach { item ->
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "${item.deal.title} (${DealExporter.formatRatio(item.metrics.dscr)})",
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                    )
-                                },
-                                onClick = {
-                                    switcherExpanded = false
-                                    onSelectDeal(item.deal.id)
-                                },
-                            )
-                        }
-                    }
-                }
+            TopHeaderActionRow(
+                activeDeal = activeDeal,
+                deals = deals,
+                isPro = isPro,
+                onSelectDeal = onSelectDeal,
+                onOpenAi = onOpenAi,
+                onOpenCompare = onOpenCompare,
+                onOpenSettings = onOpenSettings,
+            )
+            KpiMetricsRow(metrics = metrics)
+            WorkbenchDeckRail(activeDeck = activeDeck, onSelectDeck = onSelectDeck)
+        }
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+    }
+}
 
-                IconButton(
-                    onClick = onOpenAi,
-                    modifier =
-                        Modifier
-                            .size(48.dp)
-                            .testTag("btn_open_ai"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.AutoAwesome,
-                        contentDescription = stringResource(R.string.cd_ai_import),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
-                }
+@Composable
+private fun TopHeaderActionRow(
+    activeDeal: PropertyDeal,
+    deals: List<DealWithDetails>,
+    isPro: Boolean,
+    onSelectDeal: (String) -> Unit,
+    onOpenAi: () -> Unit,
+    onOpenCompare: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
+    var switcherExpanded by remember { mutableStateOf(false) }
 
-                IconButton(
-                    onClick = onOpenCompare,
-                    modifier =
-                        Modifier
-                            .size(48.dp)
-                            .testTag("btn_open_compare"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.CompareArrows,
-                        contentDescription = stringResource(R.string.cd_compare_deals),
-                        tint = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(10.dp),
-                    color =
-                        if (isPro) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        },
-                    modifier =
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .clickable(onClick = onOpenSettings)
-                            .testTag("btn_open_settings"),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Settings,
-                            contentDescription = stringResource(R.string.cd_settings_pro),
-                            tint =
-                                if (isPro) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Text(
-                            text =
-                                stringResource(
-                                    if (isPro) R.string.pro_badge else R.string.free_badge,
-                                ),
-                            style = MaterialTheme.typography.labelMedium,
-                            color =
-                                if (isPro) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
-                                } else {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                },
-                        )
-                    }
-                }
-            }
-
-            // Tabular 4-Metric Terminal KPI Strip
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                KpiMetricTile(
-                    label = stringResource(R.string.kpi_noi),
-                    value = DealExporter.formatCurrency(metrics.netOperatingIncome),
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .testTag("kpi_noi"),
-                )
-                KpiMetricTile(
-                    label = stringResource(R.string.kpi_cap_rate),
-                    value = DealExporter.formatPct(metrics.capRatePct),
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .testTag("kpi_cap_rate"),
-                )
-                KpiMetricTile(
-                    label = stringResource(R.string.kpi_coc),
-                    value = DealExporter.formatPct(metrics.cashOnCashPct),
-                    modifier =
-                        Modifier
-                            .weight(1f)
-                            .testTag("kpi_coc"),
-                )
-                DscrKpiTile(
-                    dscr = metrics.dscr,
-                    health = metrics.dscrHealth,
-                    modifier =
-                        Modifier
-                            .weight(1.1f)
-                            .testTag("kpi_dscr"),
-                )
-            }
-
-            // Workbench Deck Rail
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(modifier = Modifier.weight(1f)) {
             Row(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .clickable { switcherExpanded = true }
+                        .padding(horizontal = 10.dp, vertical = 6.dp)
+                        .testTag("btn_deal_switcher"),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                DeckTabChip(
-                    label = stringResource(R.string.deck_matrix),
-                    selected = activeDeck == WorkbenchDeck.MATRIX,
-                    onClick = { onSelectDeck(WorkbenchDeck.MATRIX) },
-                    testTag = "deck_matrix",
-                )
-                DeckTabChip(
-                    label = stringResource(R.string.deck_brrrr),
-                    selected = activeDeck == WorkbenchDeck.BRRRR_DEBT,
-                    onClick = { onSelectDeck(WorkbenchDeck.BRRRR_DEBT) },
-                    testTag = "deck_brrrr",
-                )
-                DeckTabChip(
-                    label = stringResource(R.string.deck_rehab),
-                    selected = activeDeck == WorkbenchDeck.REHAB_SCOPE,
-                    onClick = { onSelectDeck(WorkbenchDeck.REHAB_SCOPE) },
-                    testTag = "deck_rehab",
-                )
-                DeckTabChip(
-                    label = stringResource(R.string.deck_pipeline),
-                    selected = activeDeck == WorkbenchDeck.PIPELINE,
-                    onClick = { onSelectDeck(WorkbenchDeck.PIPELINE) },
-                    testTag = "deck_pipeline",
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = activeDeal.title,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        text = activeDeal.strategy.name.replace('_', ' '),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Rounded.ExpandMore,
+                    contentDescription = stringResource(R.string.cd_switch_deal),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            DropdownMenu(
+                expanded = switcherExpanded,
+                onDismissRequest = { switcherExpanded = false },
+            ) {
+                deals.forEach { item ->
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = "${item.deal.title} (${DealExporter.formatRatio(item.metrics.dscr)})",
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        onClick = {
+                            switcherExpanded = false
+                            onSelectDeal(item.deal.id)
+                        },
+                    )
+                }
+            }
         }
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+        IconButton(
+            onClick = onOpenAi,
+            modifier =
+                Modifier
+                    .size(48.dp)
+                    .testTag("btn_open_ai"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.AutoAwesome,
+                contentDescription = stringResource(R.string.cd_ai_import),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+
+        IconButton(
+            onClick = onOpenCompare,
+            modifier =
+                Modifier
+                    .size(48.dp)
+                    .testTag("btn_open_compare"),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.CompareArrows,
+                contentDescription = stringResource(R.string.cd_compare_deals),
+                tint = MaterialTheme.colorScheme.onSurface,
+            )
+        }
+
+        ProSettingsPillButton(isPro = isPro, onClick = onOpenSettings)
+    }
+}
+
+@Composable
+private fun ProSettingsPillButton(
+    isPro: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(10.dp),
+        color =
+            if (isPro) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
+        modifier =
+            Modifier
+                .heightIn(min = 48.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(onClick = onClick)
+                .testTag("btn_open_settings"),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = stringResource(R.string.cd_settings_pro),
+                tint =
+                    if (isPro) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = stringResource(if (isPro) R.string.pro_badge else R.string.free_badge),
+                style = MaterialTheme.typography.labelMedium,
+                color =
+                    if (isPro) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+            )
+        }
+    }
+}
+
+@Composable
+private fun KpiMetricsRow(metrics: DealMetrics) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        KpiMetricTile(
+            label = stringResource(R.string.kpi_noi),
+            value = DealExporter.formatCurrency(metrics.netOperatingIncome),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("kpi_noi"),
+        )
+        KpiMetricTile(
+            label = stringResource(R.string.kpi_cap_rate),
+            value = DealExporter.formatPct(metrics.capRatePct),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("kpi_cap_rate"),
+        )
+        KpiMetricTile(
+            label = stringResource(R.string.kpi_coc),
+            value = DealExporter.formatPct(metrics.cashOnCashPct),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .testTag("kpi_coc"),
+        )
+        DscrKpiTile(
+            dscr = metrics.dscr,
+            health = metrics.dscrHealth,
+            modifier =
+                Modifier
+                    .weight(1.1f)
+                    .testTag("kpi_dscr"),
+        )
+    }
+}
+
+@Composable
+private fun WorkbenchDeckRail(
+    activeDeck: WorkbenchDeck,
+    onSelectDeck: (WorkbenchDeck) -> Unit,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        DeckTabChip(
+            label = stringResource(R.string.deck_matrix),
+            selected = activeDeck == WorkbenchDeck.MATRIX,
+            onClick = { onSelectDeck(WorkbenchDeck.MATRIX) },
+            testTag = "deck_matrix",
+        )
+        DeckTabChip(
+            label = stringResource(R.string.deck_brrrr),
+            selected = activeDeck == WorkbenchDeck.BRRRR_DEBT,
+            onClick = { onSelectDeck(WorkbenchDeck.BRRRR_DEBT) },
+            testTag = "deck_brrrr",
+        )
+        DeckTabChip(
+            label = stringResource(R.string.deck_rehab),
+            selected = activeDeck == WorkbenchDeck.REHAB_SCOPE,
+            onClick = { onSelectDeck(WorkbenchDeck.REHAB_SCOPE) },
+            testTag = "deck_rehab",
+        )
+        DeckTabChip(
+            label = stringResource(R.string.deck_pipeline),
+            selected = activeDeck == WorkbenchDeck.PIPELINE,
+            onClick = { onSelectDeck(WorkbenchDeck.PIPELINE) },
+            testTag = "deck_pipeline",
+        )
     }
 }
 
@@ -401,24 +436,9 @@ private fun DeckTabChip(
     onClick: () -> Unit,
     testTag: String,
 ) {
-    val bg =
-        if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.surfaceContainerHigh
-        }
-    val fg =
-        if (selected) {
-            MaterialTheme.colorScheme.onPrimary
-        } else {
-            MaterialTheme.colorScheme.onSurface
-        }
-    val borderColor =
-        if (selected) {
-            MaterialTheme.colorScheme.primary
-        } else {
-            MaterialTheme.colorScheme.outlineVariant
-        }
+    val bg = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
+    val fg = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+    val borderColor = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
 
     Box(
         modifier =
