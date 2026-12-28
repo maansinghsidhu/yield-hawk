@@ -1,0 +1,1 @@
+- Erstveröffentlichung von YieldHawk mit 2D-DSCR-Stressmatrix, BRRRR-Refinanzierungsrechner, Offline-Sanierungskalkulator und optionalem Cloud-Sync.

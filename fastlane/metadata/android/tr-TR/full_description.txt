@@ -1,0 +1,12 @@
+YieldHawk, modern gayrimenkul yatırımcıları için tasarlanmış profesyonel bir mülk değerleme aracı ve BRRRR analiz uygulamasıdır. İnternet bağlantısı gerektirmeden Cash-on-Cash, DSCR, NOI, Cap Rate ve faiz duyarlılığını gerçek zamanlı olarak hesaplayın.
+
+Temel Özellikler:
+- 5 yıllık itfa takvimi ile tam kapsamlı BRRRR ve Nakit Akışı hesaplayıcı.
+- Kredi güvenliğini test etmek için 2B Faiz Oranı ve Teklif Stres Matrisi.
+- Hızlı ticaret ön ayarlarıyla çevrimdışı Tadilat Kapsamı analizi.
+- Çoklu Mülk Desteği ve Ana Ekran Widget\'ı içeren Yatırım Hattı.
+- Profesyonel PDF ve CSV Yatırım Notu Dışa Aktarımı.
+- Gemini 2.5 Flash destekli isteğe bağlı Yapay Zeka İlan ve Teklif Analizi.
+- %100 Gizlilik Odaklı ve Çevrimdışı Çalışır (Yerel Room DB depolama).
+
+YieldHawk\'ı şimdi indirin ve güvenle yatırım yapın!

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">Kurumsal Kiralama ve BRRRR Fizibilite Analizi</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">Yeni Anlaşma</string>
+    <string name="shortcut_new_deal_long">Yeni BRRRR Gayrimenkul Anlaşması</string>
+    <string name="shortcut_matrix_short">Stres Matrisi</string>
+    <string name="shortcut_matrix_long">DSCR Stres Matrisini Aç</string>
+    <string name="widget_name">YieldHawk En İyi Fırsatlar</string>
+    <string name="widget_description">Nakit Getirisi ve DSCR\'ye göre en iyi 3 kiralama anlaşmanızı takip eder</string>
+    <string name="widget_header_title">YieldHawk Yatırım Hattı</string>
+    <string name="widget_header_badge">İLK 3</string>
+    <string name="widget_empty_state">İlk kiralama anlaşmanızı analiz etmek için YieldHawk\'ı açın.</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">Matris</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">Tadilat</string>
+    <string name="deck_pipeline">Yatırım Hattı</string>
+    <string name="kpi_noi">NOI / YIL</string>
+    <string name="kpi_cap_rate">CAP RATE</string>
+    <string name="kpi_coc">NAKİT / NAKİT</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">GÜVENLİ</string>
+    <string name="dscr_watch">TAKİP</string>
+    <string name="dscr_risk">RİSK</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">ÜCRETSİZ</string>
+    <string name="cd_ai_import">Yapay Zeka İlan ve Teklif Analizcisi</string>
+    <string name="cd_compare_deals">Anlaşmaları Karşılaştır</string>
+    <string name="cd_settings_pro">Pro ve Ayarlar</string>
+    <string name="cd_switch_deal">Aktif Anlaşmayı Değiştir</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">2B Faiz Oranı ve Teklif Stres Matrisi</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">Faiz Farkı</string>
+    <string name="heatmap_axis_offer">Teklif Farkı</string>
+    <string name="heatmap_legend_safe">Güvenli (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">Takip (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">Tehlike (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">%2$s üzerinde teklif %1$s</string>
+    <string name="heatmap_selected_metrics">Aylık NK: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">Senaryoyu Uygula</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR ve Nakit Akışı Kaydırıcı Paneli</string>
+    <string name="label_purchase_price">Satın Alma Fiyatı</string>
+    <string name="label_arv">Tadilat Sonrası Değer (ARV)</string>
+    <string name="label_rehab_budget">Tadilat Bütçesi</string>
+    <string name="label_monthly_rent">Brüt Aylık Kira</string>
+    <string name="label_interest_rate">Faiz Oranı</string>
+    <string name="label_refi_ltv">Yeniden Finansman LTV</string>
+    <string name="label_vacancy">Boşluk Oranı</string>
+    <string name="label_down_payment">Peşinat</string>
+    <string name="card_brrrr_summary">BRRRR Refi Nakit Çıkış Özeti</string>
+    <string name="label_refi_loan">Refi Kredisi</string>
+    <string name="label_refi_cash_out">Refi Nakit Çıkışı</string>
+    <string name="label_cash_left">Anlaşmada Kalan Nakit</string>
+    <string name="label_monthly_cf">Aylık Nakit Akışı</string>
+    <string name="badge_infinite_return">SINIRSIZ GETİRİ</string>
+    <string name="cd_decrease_value">Değeri azalt</string>
+    <string name="cd_increase_value">Değeri artır</string>
+    <string name="dialog_edit_value_title">%1$s Düzenle</string>
+    <string name="btn_cancel">İptal</string>
+    <string name="btn_save">Kaydet</string>
+    <string name="btn_delete">Sil</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">Bölgesel Vergi ve İşletme Gideri Ön Ayarları</string>
+    <string name="section_income_opex">Gelir ve İşletme Giderleri</string>
+    <string name="label_other_income">Diğer Aylık Gelir</string>
+    <string name="label_annual_tax">Yıllık Emlak Vergisi</string>
+    <string name="label_annual_insurance">Yıllık Sigorta</string>
+    <string name="label_monthly_hoa">Aylık Site Aidatı (HOA)</string>
+    <string name="label_capex_pct" formatted="false">CapEx Rezervi %</string>
+    <string name="label_mgmt_pct" formatted="false">Emlak Yönetimi %</string>
+    <string name="label_maint_pct" formatted="false">Bakım %</string>
+    <string name="section_debt_refi">Edinme Borcu ve Yeniden Finansman Koşulları</string>
+    <string name="label_loan_term">Kredi Vadesi (Yıl)</string>
+    <string name="label_closing_costs">Satın Alma Kapanış Maliyetleri</string>
+    <string name="label_holding_costs">Tadilat Elde Tutma Maliyetleri</string>
+    <string name="label_refi_rate">Refi Faiz Oranı</string>
+    <string name="label_refi_term">Refi Vadesi (Yıl)</string>
+    <string name="label_refi_closing">Refi Kapanış Maliyetleri</string>
+    <string name="label_post_refi_dscr">Refi Sonrası DSCR</string>
+    <string name="label_post_refi_cf">Refi Sonrası Aylık Nakit Akışı</string>
+    <string name="label_total_cash_in">Toplam Yatırılan Nakit</string>
+    <string name="section_amortization">5 Yıllık İtfa Takvimi</string>
+    <string name="amort_col_year">Yıl</string>
+    <string name="amort_col_principal">Anapara</string>
+    <string name="amort_col_interest">Faiz</string>
+    <string name="amort_col_balance">Bakiye</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">Toplam Tadilat Kapsamı</string>
+    <string name="rehab_item_count">%1$d kalem</string>
+    <string name="btn_add_rehab_item">Kalem Ekle</string>
+    <string name="rehab_quick_presets">Hızlı Keşif Ön Ayarları</string>
+    <string name="rehab_filter_all">Tümü</string>
+    <string name="rehab_empty_title">Henüz Tadilat Kalemi Yok</string>
+    <string name="rehab_empty_body">Bodrum katlarında çevrimdışı onarımları kaleme almak için Kalem Ekle\'ye veya yukarıdaki ön ayar gruplarına dokunun.</string>
+    <string name="dialog_add_rehab_title">Tadilat Kalemi Ekle</string>
+    <string name="hint_rehab_title">Kapsam açıklaması (örn. Mimari Çatı)</string>
+    <string name="hint_rehab_cost">Tahmini birim maliyet ($)</string>
+    <string name="hint_rehab_qty">Adet</string>
+    <string name="hint_rehab_notes">Müteahhit notları (isteğe bağlı)</string>
+    <string name="cd_delete_item">Tadilat kalemini sil</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">Anlaşma Hattı ve Dışa Aktarımlar</string>
+    <string name="pipeline_count_free">%1$d / 5 Ücretsiz Anlaşma Kaydedildi</string>
+    <string name="pipeline_count_pro">%1$d Kaydedilmiş Anlaşma (Pro Sınırsız)</string>
+    <string name="btn_new_deal">Yeni Anlaşma</string>
+    <string name="btn_ai_import">Yapay Zeka İçe Aktar</string>
+    <string name="btn_compare_4">Karşılaştır (4)</string>
+    <string name="btn_share_snapshot">Anlık Görüntüyü Paylaş</string>
+    <string name="btn_export_csv">CSV Dışa Aktar</string>
+    <string name="btn_export_pdf">PDF Notu</string>
+    <string name="btn_pin_deal">Widget\'a Sabitle</string>
+    <string name="dialog_new_deal_title">Fizibilite Anlaşması Oluştur</string>
+    <string name="hint_deal_title">Mülk Adı (örn. Oakridge Dubleks)</string>
+    <string name="hint_deal_address">Sokak Adresi</string>
+    <string name="hint_purchase_price">Satın Alma Fiyatı ($)</string>
+    <string name="hint_monthly_rent">Brüt Aylık Kira ($)</string>
+    <string name="hint_arv">Tadilat Sonrası Değer ($)</string>
+    <string name="dialog_delete_deal_title">%1$s silinsin mi?</string>
+    <string name="dialog_delete_deal_body">Bu işlem, anlaşmayı ve ayrıntılı tadilat kapsamını yerel depolama alanından kalıcı olarak kaldırır.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini İlan ve Teklif Analizcisi</string>
+    <string name="ai_sheet_subtitle">gemini-2.5-flash veya çevrimdışı sezgisel yöntemler kullanarak kira dökümünü, vergileri, HOA ve tadilat kapsamını çıkarın.</string>
+    <string name="hint_ai_input">MLS ilan metnini, Zillow özetini veya müteahhit teklif notlarını yapıştırın...</string>
+    <string name="btn_pick_bid_photo">Teklif Fotoğrafı Ekle</string>
+    <string name="btn_clear_photo">Fotoğrafı Kaldır</string>
+    <string name="btn_analyze_listing">İlanı Analiz Et</string>
+    <string name="ai_analyzing">Varsayımlar analiz ediliyor...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">Çevrimdışı Sezgisel</string>
+    <string name="ai_risk_flags_title">Fizibilite Risk İşaretleri</string>
+    <string name="btn_import_ai_deal">Analizden Anlaşma Oluştur</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">4 Mülk Karşılaştırma Matrisi</string>
+    <string name="compare_pro_gate_title">Yan Yana 4 Anlaşma Karşılaştırması Pro Özelliğidir</string>
+    <string name="compare_pro_gate_body">Cap Rate, Cash-on-Cash, DSCR ve BRRRR Kalan Nakit değerlerini aynı anda 4 mülke kadar karşılaştırmak için YieldHawk Pro\'nun kilidini açın.</string>
+    <string name="btn_unlock_pro">Pro Planları Görüntüle</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro ve Terminal Ayarları</string>
+    <string name="settings_pro_active">YieldHawk Pro Aktif</string>
+    <string name="settings_pro_preview_active">Pro Önizlemesi Aktif (Hata Ayıklama/Test)</string>
+    <string name="settings_free_active">Ücretsiz Çevrimdışı Sürüm</string>
+    <string name="badge_best_value">EN İYİ DEĞER</string>
+    <string name="btn_subscribe_choose">Seç</string>
+    <string name="btn_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="label_debug_pro_preview">Hata Ayıklama / Pro Önizlemesini Test Et</string>
+    <string name="desc_debug_pro_preview">Çevrimdışı QA ve doğrulama için Pro özelliklerini yerel olarak simüle edin</string>
+    <string name="section_cloud_sync">İsteğe Bağlı Çok Cihazlı Anlaşma Odası</string>
+    <string name="desc_cloud_sync_signed_out">Anlaşmaları kiracı izolasyonlu Cloud Firestore\'a yedeklemek için Google ile oturum açın.</string>
+    <string name="desc_cloud_sync_signed_in">%1$s olarak oturum açıldı</string>
+    <string name="btn_google_signin">Google ile Oturum Aç</string>
+    <string name="btn_sync_now">Şimdi Senkronize Et</string>
+    <string name="btn_sign_out">Oturumu Kapat</string>
+    <string name="section_appearance_backup">Görünüm ve Taşınabilir Yedeklemeler</string>
+    <string name="label_dynamic_color">Material You Dinamik Renk</string>
+    <string name="desc_dynamic_color">Paleti duvar kağıdına göre uyarla (kapalı olduğunda imza terminal temasını kullanır)</string>
+    <string name="btn_export_json">JSON Yedeğini Dışa Aktar</string>
+    <string name="btn_import_json">JSON Yedeğini İçe Aktar</string>
+    <string name="btn_privacy_policy">Gizlilik Politikası</string>
+    <string name="pro_feature_list">Gemini 2.5 Flash İlan ve Teklif Yapay Zekası, Markalı PDF Yatırım Notu, 4 Mülk Karşılaştırması, Sınırsız Anlaşma ve Çok Cihazlı Senkronizasyon dahildir.</string>
+</resources>

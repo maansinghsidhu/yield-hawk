@@ -1,0 +1,1 @@
+- Prima release di YieldHawk con matrice di stress DSCR 2D, calcolatore BRRRR, computo metrico offline e sincronizzazione cloud opzionale.

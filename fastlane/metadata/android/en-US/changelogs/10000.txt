@@ -1,0 +1,6 @@
+Initial v1.0.0 release of YieldHawk:
+- Interactive 2D DSCR & Cash-on-Cash Sensitivity Heatmap Canvas
+- Full BRRRR Refi Cash-Out, NOI, CapRate & 5-year amortization engine
+- Offline line-by-line Rehab Scope Builder
+- Home Screen Top-3 Pipeline Glance Widget & Android Share Target
+- YieldHawk Pro with Gemini 2.5 Flash listing/bid analyzer, PDF Investment Memos & optional Cloud Sync

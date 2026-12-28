@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">Institutional Rental &amp; BRRRR Underwriting</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">New Deal</string>
+    <string name="shortcut_new_deal_long">New BRRRR Property Deal</string>
+    <string name="shortcut_matrix_short">Stress Matrix</string>
+    <string name="shortcut_matrix_long">Open DSCR Stress Matrix</string>
+    <string name="widget_name">YieldHawk Top Deals</string>
+    <string name="widget_description">Tracks your top 3 rental deals by Cash-on-Cash and DSCR</string>
+    <string name="widget_header_title">YieldHawk Pipeline</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">Open YieldHawk to underwrite your first rental deal.</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">Matrix</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">Rehab</string>
+    <string name="deck_pipeline">Pipeline</string>
+    <string name="kpi_noi">NOI / YR</string>
+    <string name="kpi_cap_rate">CAP RATE</string>
+    <string name="kpi_coc">CASH / CASH</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">SAFE</string>
+    <string name="dscr_watch">WATCH</string>
+    <string name="dscr_risk">RISK</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREE</string>
+    <string name="cd_ai_import">AI Listing &amp; Bid Analyzer</string>
+    <string name="cd_compare_deals">Compare Deals</string>
+    <string name="cd_settings_pro">Pro &amp; Settings</string>
+    <string name="cd_switch_deal">Switch Active Deal</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">2D Rate vs. Offer Stress Matrix</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">Rate Offset</string>
+    <string name="heatmap_axis_offer">Offer Offset</string>
+    <string name="heatmap_legend_safe">Safe (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">Watch (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">Danger (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">Offer %1$s at %2$s</string>
+    <string name="heatmap_selected_metrics">Monthly CF: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">Apply Scenario</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR &amp; Cash-Flow Slider Deck</string>
+    <string name="label_purchase_price">Purchase Price</string>
+    <string name="label_arv">After Repair Value (ARV)</string>
+    <string name="label_rehab_budget">Rehab Budget</string>
+    <string name="label_monthly_rent">Gross Monthly Rent</string>
+    <string name="label_interest_rate">Interest Rate</string>
+    <string name="label_refi_ltv">Refinance LTV</string>
+    <string name="label_vacancy">Vacancy Rate</string>
+    <string name="label_down_payment">Down Payment</string>
+    <string name="card_brrrr_summary">BRRRR Refi Cash-Out Summary</string>
+    <string name="label_refi_loan">Refi Loan</string>
+    <string name="label_refi_cash_out">Refi Cash-Out</string>
+    <string name="label_cash_left">Cash Left in Deal</string>
+    <string name="label_monthly_cf">Monthly Cash Flow</string>
+    <string name="badge_infinite_return">INFINITE RETURN</string>
+    <string name="cd_decrease_value">Decrease value</string>
+    <string name="cd_increase_value">Increase value</string>
+    <string name="dialog_edit_value_title">Edit %1$s</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_delete">Delete</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">Regional Tax &amp; OpEx Presets</string>
+    <string name="section_income_opex">Income &amp; Operating Expenses</string>
+    <string name="label_other_income">Other Monthly Income</string>
+    <string name="label_annual_tax">Annual Property Tax</string>
+    <string name="label_annual_insurance">Annual Insurance</string>
+    <string name="label_monthly_hoa">Monthly HOA Dues</string>
+    <string name="label_capex_pct" formatted="false">CapEx Reserve %</string>
+    <string name="label_mgmt_pct" formatted="false">Property Mgmt %</string>
+    <string name="label_maint_pct" formatted="false">Maintenance %</string>
+    <string name="section_debt_refi">Acquisition Debt &amp; Refinance Terms</string>
+    <string name="label_loan_term">Loan Term (Years)</string>
+    <string name="label_closing_costs">Purchase Closing Costs</string>
+    <string name="label_holding_costs">Rehab Holding Costs</string>
+    <string name="label_refi_rate">Refi Interest Rate</string>
+    <string name="label_refi_term">Refi Term (Years)</string>
+    <string name="label_refi_closing">Refi Closing Costs</string>
+    <string name="label_post_refi_dscr">Post-Refi DSCR</string>
+    <string name="label_post_refi_cf">Post-Refi Monthly CF</string>
+    <string name="label_total_cash_in">Total Cash Invested</string>
+    <string name="section_amortization">5-Year Amortization Schedule</string>
+    <string name="amort_col_year">Yr</string>
+    <string name="amort_col_principal">Principal</string>
+    <string name="amort_col_interest">Interest</string>
+    <string name="amort_col_balance">Balance</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">Total Rehab Scope</string>
+    <string name="rehab_item_count">%1$d line items</string>
+    <string name="btn_add_rehab_item">Add Item</string>
+    <string name="rehab_quick_presets">Quick Walk-Through Presets</string>
+    <string name="rehab_filter_all">All</string>
+    <string name="rehab_empty_title">No Rehab Line Items Yet</string>
+    <string name="rehab_empty_body">Tap Add Item or a trade preset above to itemize repairs offline in basements.</string>
+    <string name="dialog_add_rehab_title">Add Rehab Line Item</string>
+    <string name="hint_rehab_title">Scope description (e.g. Architectural Roof)</string>
+    <string name="hint_rehab_cost">Estimated unit cost ($)</string>
+    <string name="hint_rehab_qty">Qty</string>
+    <string name="hint_rehab_notes">Contractor notes (optional)</string>
+    <string name="cd_delete_item">Delete rehab item</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">Deal Pipeline &amp; Exports</string>
+    <string name="pipeline_count_free">%1$d / 5 Free Deals Saved</string>
+    <string name="pipeline_count_pro">%1$d Saved Deals (Pro Unlimited)</string>
+    <string name="btn_new_deal">New Deal</string>
+    <string name="btn_ai_import">AI Import</string>
+    <string name="btn_compare_4">Compare (4)</string>
+    <string name="btn_share_snapshot">Share Snapshot</string>
+    <string name="btn_export_csv">Export CSV</string>
+    <string name="btn_export_pdf">PDF Memo</string>
+    <string name="btn_pin_deal">Pin to Widget</string>
+    <string name="dialog_new_deal_title">Create Underwriting Deal</string>
+    <string name="hint_deal_title">Property Name (e.g. Oakridge Duplex)</string>
+    <string name="hint_deal_address">Street Address</string>
+    <string name="hint_purchase_price">Purchase Price ($)</string>
+    <string name="hint_monthly_rent">Gross Monthly Rent ($)</string>
+    <string name="hint_arv">After Repair Value ($)</string>
+    <string name="dialog_delete_deal_title">Delete %1$s?</string>
+    <string name="dialog_delete_deal_body">This permanently removes the deal and its itemized rehab scope from local storage.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini Listing &amp; Bid Analyzer</string>
+    <string name="ai_sheet_subtitle">Extract rent roll, taxes, HOA &amp; rehab scope using gemini-2.5-flash or offline heuristics.</string>
+    <string name="hint_ai_input">Paste MLS listing text, Zillow summary, or contractor bid notes...</string>
+    <string name="btn_pick_bid_photo">Attach Bid Photo</string>
+    <string name="btn_clear_photo">Remove Photo</string>
+    <string name="btn_analyze_listing">Analyze Listing</string>
+    <string name="ai_analyzing">Analyzing assumptions...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">Offline Heuristic</string>
+    <string name="ai_risk_flags_title">Underwriting Risk Flags</string>
+    <string name="btn_import_ai_deal">Create Deal from Analysis</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">4-Property Comparison Matrix</string>
+    <string name="compare_pro_gate_title">Side-by-Side 4-Deal Comparison is Pro</string>
+    <string name="compare_pro_gate_body">Unlock YieldHawk Pro to compare Cap Rate, Cash-on-Cash, DSCR, and BRRRR Cash Left across up to 4 properties simultaneously.</string>
+    <string name="btn_unlock_pro">View Pro Plans</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro &amp; Terminal Settings</string>
+    <string name="settings_pro_active">YieldHawk Pro Active</string>
+    <string name="settings_pro_preview_active">Pro Preview Active (Debug/Test)</string>
+    <string name="settings_free_active">Free Offline Edition</string>
+    <string name="badge_best_value">BEST VALUE</string>
+    <string name="btn_subscribe_choose">Choose</string>
+    <string name="btn_restore_purchases">Restore Purchases</string>
+    <string name="label_debug_pro_preview">Debug / Test Pro Preview</string>
+    <string name="desc_debug_pro_preview">Simulate Pro features locally for offline QA &amp; verification</string>
+    <string name="section_cloud_sync">Optional Multi-Device Deal Room</string>
+    <string name="desc_cloud_sync_signed_out">Sign in with Google to back up deals to tenant-isolated Cloud Firestore.</string>
+    <string name="desc_cloud_sync_signed_in">Signed in as %1$s</string>
+    <string name="btn_google_signin">Sign In with Google</string>
+    <string name="btn_sync_now">Sync Now</string>
+    <string name="btn_sign_out">Sign Out</string>
+    <string name="section_appearance_backup">Appearance &amp; Portable Backups</string>
+    <string name="label_dynamic_color">Material You Dynamic Color</string>
+    <string name="desc_dynamic_color">Adapt palette to wallpaper (off uses signature terminal theme)</string>
+    <string name="btn_export_json">Export JSON Backup</string>
+    <string name="btn_import_json">Import JSON Backup</string>
+    <string name="btn_privacy_policy">Privacy Policy</string>
+    <string name="pro_feature_list">Includes Gemini 2.5 Flash Listing &amp; Bid AI, Branded PDF Investment Memos, 4-Property Compare, Unlimited Deals &amp; Multi-Device Sync.</string>
+</resources>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">संस्थागत रेंटल एवं BRRRR अंडरराइटिंग टर्मिनल</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">नया सौदा</string>
+    <string name="shortcut_new_deal_long">नया BRRRR प्रॉपर्टी सौदा</string>
+    <string name="shortcut_matrix_short">स्ट्रेस मैट्रिक्स</string>
+    <string name="shortcut_matrix_long">DSCR स्ट्रेस मैट्रिक्स खोलें</string>
+    <string name="widget_name">YieldHawk शीर्ष सौदे</string>
+    <string name="widget_description">कैश-ऑन-कैश और DSCR द्वारा आपके शीर्ष 3 रेंटल सौदों को ट्रैक करता है</string>
+    <string name="widget_header_title">YieldHawk पाइपलाइन</string>
+    <string name="widget_header_badge">शीर्ष 3</string>
+    <string name="widget_empty_state">अपने पहले रेंटल सौदे का अंडरराइट करने के लिए YieldHawk खोलें।</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">मैट्रिक्स</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">नवीनीकरण</string>
+    <string name="deck_pipeline">पाइपलाइन</string>
+    <string name="kpi_noi">वार्षिक NOI</string>
+    <string name="kpi_cap_rate">कैप रेट</string>
+    <string name="kpi_coc">कैश / कैश</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">सुरक्षित</string>
+    <string name="dscr_watch">निगरानी</string>
+    <string name="dscr_risk">जोखिम</string>
+    <string name="pro_badge">प्रो</string>
+    <string name="free_badge">निःशुल्क</string>
+    <string name="cd_ai_import">AI लिस्टिंग &amp; बोली विश्लेषक</string>
+    <string name="cd_compare_deals">सौदों की तुलना करें</string>
+    <string name="cd_settings_pro">प्रो &amp; सेटिंग</string>
+    <string name="cd_switch_deal">सक्रिय सौदा बदलें</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">2D दर बनाम ऑफर स्ट्रेस मैट्रिक्स</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">ब्याज दर अंतर</string>
+    <string name="heatmap_axis_offer">ऑफर मूल्य अंतर</string>
+    <string name="heatmap_legend_safe">सुरक्षित (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">निगरानी (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">खतरा (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">ऑफर %1$s दर %2$s पर</string>
+    <string name="heatmap_selected_metrics">मासिक नकदी प्रवाह: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">परिदृश्य लागू करें</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR &amp; नकदी प्रवाह स्लाइडर डेक</string>
+    <string name="label_purchase_price">खरीद मूल्य</string>
+    <string name="label_arv">मरम्मत के बाद का मूल्य (ARV)</string>
+    <string name="label_rehab_budget">नवीनीकरण बजट</string>
+    <string name="label_monthly_rent">कुल मासिक किराया</string>
+    <string name="label_interest_rate">ब्याज दर</string>
+    <string name="label_refi_ltv">पुनर्वित्त LTV</string>
+    <string name="label_vacancy">रिक्ति दर</string>
+    <string name="label_down_payment">डाउन पेमेंट</string>
+    <string name="card_brrrr_summary">BRRRR रिफाइनांस कैश-आउट सारांश</string>
+    <string name="label_refi_loan">रिफाइनांस लोन</string>
+    <string name="label_refi_cash_out">रिफाइनांस कैश-आउट</string>
+    <string name="label_cash_left">सौदे में छोड़ा गया नकद</string>
+    <string name="label_monthly_cf">मासिक नकदी प्रवाह</string>
+    <string name="badge_infinite_return">अनंत रिटर्न</string>
+    <string name="cd_decrease_value">मान घटाएं</string>
+    <string name="cd_increase_value">मान बढ़ाएं</string>
+    <string name="dialog_edit_value_title">%1$s संपादित करें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_save">सहेजें</string>
+    <string name="btn_delete">हटाएं</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">क्षेत्रीय कर &amp; परिचालन व्यय प्रीसेट</string>
+    <string name="section_income_opex">आय &amp; परिचालन व्यय</string>
+    <string name="label_other_income">अन्य मासिक आय</string>
+    <string name="label_annual_tax">वार्षिक संपत्ति कर</string>
+    <string name="label_annual_insurance">वार्षिक बीमा</string>
+    <string name="label_monthly_hoa">मासिक HOA शुल्क</string>
+    <string name="label_capex_pct" formatted="false">CapEx रिजर्व %</string>
+    <string name="label_mgmt_pct" formatted="false">प्रॉपर्टी प्रबंधन %</string>
+    <string name="label_maint_pct" formatted="false">रखरखाव %</string>
+    <string name="section_debt_refi">अधिग्रहण ऋण &amp; रिफाइनांस शर्तें</string>
+    <string name="label_loan_term">ऋण अवधि (वर्ष)</string>
+    <string name="label_closing_costs">खरीद समापन लागत</string>
+    <string name="label_holding_costs">नवीनीकरण होल्डिंग लागत</string>
+    <string name="label_refi_rate">रिफाइनांस ब्याज दर</string>
+    <string name="label_refi_term">रिफाइनांस अवधि (वर्ष)</string>
+    <string name="label_refi_closing">रिफाइनांस समापन लागत</string>
+    <string name="label_post_refi_dscr">रिफाइनांस के बाद DSCR</string>
+    <string name="label_post_refi_cf">रिफाइनांस के बाद मासिक CF</string>
+    <string name="label_total_cash_in">कुल निवेशित नकद</string>
+    <string name="section_amortization">5-वर्षीय परिशोधन अनुसूची</string>
+    <string name="amort_col_year">वर्ष</string>
+    <string name="amort_col_principal">मूलधन</string>
+    <string name="amort_col_interest">ब्याज</string>
+    <string name="amort_col_balance">शेष राशि</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">कुल नवीनीकरण दायरा</string>
+    <string name="rehab_item_count">%1$d लाइन आइटम</string>
+    <string name="btn_add_rehab_item">आइटम जोड़ें</string>
+    <string name="rehab_quick_presets">त्वरित वॉक-थ्रू प्रीसेट</string>
+    <string name="rehab_filter_all">सभी</string>
+    <string name="rehab_empty_title">अभी कोई नवीनीकरण आइटम नहीं</string>
+    <string name="rehab_empty_body">बेसमेंट में ऑफ़लाइन मरम्मत को आइटमराइज़ करने के लिए ऊपर \'आइटम जोड़ें\' या ट्रेड प्रीसेट टैप करें।</string>
+    <string name="dialog_add_rehab_title">नवीनीकरण लाइन आइटम जोड़ें</string>
+    <string name="hint_rehab_title">दायरे का विवरण (उदा. वास्तुशिल्प छत)</string>
+    <string name="hint_rehab_cost">अनुमानित इकाई लागत ($)</string>
+    <string name="hint_rehab_qty">मात्रा</string>
+    <string name="hint_rehab_notes">ठेकेदार नोट्स (वैकल्पिक)</string>
+    <string name="cd_delete_item">नवीनीकरण आइटम हटाएं</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">सौदा पाइपलाइन &amp; निर्यात</string>
+    <string name="pipeline_count_free">%1$d / 5 मुफ्त सौदे सहेजे गए</string>
+    <string name="pipeline_count_pro">%1$d सहेजे गए सौदे (प्रो असीमित)</string>
+    <string name="btn_new_deal">नया सौदा</string>
+    <string name="btn_ai_import">AI आयात</string>
+    <string name="btn_compare_4">तुलना (4)</string>
+    <string name="btn_share_snapshot">स्नैपशॉट साझा करें</string>
+    <string name="btn_export_csv">CSV निर्यात</string>
+    <string name="btn_export_pdf">PDF मेमो</string>
+    <string name="btn_pin_deal">विजेट पर पिन करें</string>
+    <string name="dialog_new_deal_title">अंडरराइटिंग सौदा बनाएं</string>
+    <string name="hint_deal_title">प्रॉपर्टी का नाम (उदा. ओक्रेज डुप्लेक्स)</string>
+    <string name="hint_deal_address">सड़क का पता</string>
+    <string name="hint_purchase_price">खरीद मूल्य ($)</string>
+    <string name="hint_monthly_rent">कुल मासिक किराया ($)</string>
+    <string name="hint_arv">मरम्मत के बाद का मूल्य ($)</string>
+    <string name="dialog_delete_deal_title">%1$s हटाएं?</string>
+    <string name="dialog_delete_deal_body">यह स्थानीय स्टोरेज से इस सौदे और इसके नवीनीकरण दायरे को स्थायी रूप से हटा देता है।</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini लिस्टिंग &amp; बोली विश्लेषक</string>
+    <string name="ai_sheet_subtitle">gemini-2.5-flash या ऑफ़लाइन हेरुरिस्टिक्स का उपयोग करके किराया रोल, कर, HOA और नवीनीकरण दायरा निकालें।</string>
+    <string name="hint_ai_input">MLS लिस्टिंग पाठ, ज़िलो सारांश, या ठेकेदार बोली नोट्स पेस्ट करें...</string>
+    <string name="btn_pick_bid_photo">बोली फोटो संलग्न करें</string>
+    <string name="btn_clear_photo">फोटो हटाएं</string>
+    <string name="btn_analyze_listing">लिस्टिंग का विश्लेषण करें</string>
+    <string name="ai_analyzing">मान्यताओं کا विश्लेषण हो रहा है...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">ऑफ़लाइन हेरुरिस्टिक</string>
+    <string name="ai_risk_flags_title">अंडरराइटिंग जोखिम झंडे</string>
+    <string name="btn_import_ai_deal">विश्लेषण से सौदा बनाएं</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">4-प्रॉपर्टी तुलना मैट्रिक्स</string>
+    <string name="compare_pro_gate_title">आमने-सामने 4-सौदा तुलना प्रो सुविधा है</string>
+    <string name="compare_pro_gate_body">कैप रेट, कैश-ऑन-कैश, DSCR और BRRRR कैश लेफ्ट की एक साथ 4 प्रॉपर्टी पर तुलना करने के लिए YieldHawk प्रो अनलॉक करें।</string>
+    <string name="btn_unlock_pro">प्रो प्लान देखें</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk प्रो &amp; टर्मिनल सेटिंग्स</string>
+    <string name="settings_pro_active">YieldHawk प्रो सक्रिय है</string>
+    <string name="settings_pro_preview_active">प्रो पूर्वावलोकन सक्रिय (डिबग/टेस्ट)</string>
+    <string name="settings_free_active">निःशुल्क ऑफ़लाइन संस्करण</string>
+    <string name="badge_best_value">सर्वश्रेष्ठ मूल्य</string>
+    <string name="btn_subscribe_choose">चुनें</string>
+    <string name="btn_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="label_debug_pro_preview">डिबग / परीक्षण प्रो पूर्वावलोकन</string>
+    <string name="desc_debug_pro_preview">ऑफ़लाइन QA &amp; सत्यापन के लिए स्थानीय रूप से प्रो सुविधाओं का अनुकरण करें</string>
+    <string name="section_cloud_sync">वैकल्पिक मल्टी-डिवाइस डील रूम</string>
+    <string name="desc_cloud_sync_signed_out">टेनेंट-पृथक क्लाउड Firestore में सौदों का बैकअप लेने के लिए Google से साइन इन करें।</string>
+    <string name="desc_cloud_sync_signed_in">%1$s के रूप में साइन इन हैं</string>
+    <string name="btn_google_signin">Google के साथ साइन इन करें</string>
+    <string name="btn_sync_now">अभी सिंक करें</string>
+    <string name="btn_sign_out">साइन आउट करें</string>
+    <string name="section_appearance_backup">दिखावट &amp; पोर्टेबल बैकअप</string>
+    <string name="label_dynamic_color">Material You गतिशील रंग</string>
+    <string name="desc_dynamic_color">वॉलपेपर के अनुसार रंग ढालें (बंद करने पर हस्ताक्षर टर्मिनल थीम उपयोग होती है)</string>
+    <string name="btn_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="btn_import_json">JSON बैकअप आयात करें</string>
+    <string name="btn_privacy_policy">गोपनीयता नीति</string>
+    <string name="pro_feature_list">Gemini 2.5 Flash लिस्टिंग &amp; बोली AI, ब्रांडेड PDF निवेश मेमो, 4-प्रॉपर्टी तुलना, असीमित सौदे और मल्टी-डिवाइस सिंक शामिल हैं।</string>
+</resources>

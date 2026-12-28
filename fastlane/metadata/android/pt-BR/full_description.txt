@@ -1,0 +1,12 @@
+YieldHawk transforma seu telefone em um terminal institucional de investimentos imobiliários. Analise fluxo de caixa em segundos, faça teste de estresse de juros e detalhe reformas em porões sem sinal.
+
+RECURSOS PRINCIPAIS (100% OFFLINE):
+• Matriz de Estresse 2D: Mapa de calor interativo que colore zonas seguras (DSCR >= 1.25x), vigilância (1.00-1.24x) e perigo (< 1.00x).
+• Motor BRRRR Completo: NOI, Cap Rate, Retorno CoC, DSCR, refinanciamento e caixa retido.
+• Construtor de Reformas Offline: Orçamentos detalhados para telhado, HVAC, cozinha, banheiro e reservas.
+• Amortização de 5 Anos e Predefinições Regionais.
+• Widget de Tela Inicial e exportação instantânea via CSV, JSON ou PDF.
+
+YIELDHAWK PRO:
+• Analisador de IA Gemini 2.5 Flash para anúncios e fotos de propostas.
+• Memorandos de investimento em PDF e comparação de 4 propriedades.

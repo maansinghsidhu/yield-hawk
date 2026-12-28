@@ -1,0 +1,4 @@
+YieldHawk
+Rental & BRRRR Deal Analyzer
+YieldHawk is an offline-first Android real estate underwriting terminal built with Jetpack Compose and Material 3. Stress-test CapRate, Cash-on-Cash Return, BRRRR Refinance Cash-Out, and DSCR ratios during property walk-throughs—even in basements with zero signal.
+YieldHawk empowers real estate investors and BRRRR practitioners with institutional underwriting precision right on their mobile device. Featuring a 2D rate versus offer sensitivity matrix, comprehensive debt and amortization schedules, offline rehab scope itemization, and secure multi-device Cloud Firestore sync, YieldHawk ensures you never miss a profitable deal.

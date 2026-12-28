@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">Underwriting Properti &amp; BRRRR Institusional</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">Properti Baru</string>
+    <string name="shortcut_new_deal_long">Properti BRRRR Baru</string>
+    <string name="shortcut_matrix_short">Matriks Stres</string>
+    <string name="shortcut_matrix_long">Buka Matriks Stres DSCR</string>
+    <string name="widget_name">Properti Unggulan YieldHawk</string>
+    <string name="widget_description">Melacak 3 properti sewa teratas Anda berdasarkan Cash-on-Cash dan DSCR</string>
+    <string name="widget_header_title">Pipa Properti YieldHawk</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">Buka YieldHawk untuk menghitung properti sewa pertama Anda.</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">Matriks</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">Renovasi</string>
+    <string name="deck_pipeline">Pipa</string>
+    <string name="kpi_noi">NOI / THN</string>
+    <string name="kpi_cap_rate">CAP RATE</string>
+    <string name="kpi_coc">CASH / CASH</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">AMAN</string>
+    <string name="dscr_watch">PANTAU</string>
+    <string name="dscr_risk">RISIKO</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRATIS</string>
+    <string name="cd_ai_import">Analisis Listing &amp; Penawaran AI</string>
+    <string name="cd_compare_deals">Bandingkan Properti</string>
+    <string name="cd_settings_pro">Pro &amp; Pengaturan</string>
+    <string name="cd_switch_deal">Ganti Properti Aktif</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">Matriks Stres Suku Bunga vs Penawaran 2D</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">Selisih Suku Bunga</string>
+    <string name="heatmap_axis_offer">Selisih Penawaran</string>
+    <string name="heatmap_legend_safe">Aman (&gt;=1,25x)</string>
+    <string name="heatmap_legend_watch">Pantau (1,00-1,24x)</string>
+    <string name="heatmap_legend_danger">Bahaya (&lt;1,00x)</string>
+    <string name="heatmap_selected_offer">Penawaran %1$s pada %2$s</string>
+    <string name="heatmap_selected_metrics">Arus Kas Bln: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">Terapkan Skenario</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">Dek Penggeser Arus Kas &amp; BRRRR</string>
+    <string name="label_purchase_price">Harga Beli</string>
+    <string name="label_arv">Nilai Pasca Renovasi (ARV)</string>
+    <string name="label_rehab_budget">Anggaran Renovasi</string>
+    <string name="label_monthly_rent">Sewa Bulanan Kotor</string>
+    <string name="label_interest_rate">Suku Bunga</string>
+    <string name="label_refi_ltv">LTV Refinancing</string>
+    <string name="label_vacancy">Tingkat Kekosongan</string>
+    <string name="label_down_payment">Uang Muka</string>
+    <string name="card_brrrr_summary">Ringkasan Pencairan Tunai Refi BRRRR</string>
+    <string name="label_refi_loan">Pinjaman Refi</string>
+    <string name="label_refi_cash_out">Pencairan Tunai Refi</string>
+    <string name="label_cash_left">Kas Tertinggal dalam Properti</string>
+    <string name="label_monthly_cf">Arus Kas Bulanan</string>
+    <string name="badge_infinite_return">PENGEMBALIAN TAK TERBATAS</string>
+    <string name="cd_decrease_value">Kurangi nilai</string>
+    <string name="cd_increase_value">Tambah nilai</string>
+    <string name="dialog_edit_value_title">Edit %1$s</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_delete">Hapus</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">Preset Pajak &amp; OpEx Regional</string>
+    <string name="section_income_opex">Pendapatan &amp; Biaya Operasional</string>
+    <string name="label_other_income">Pendapatan Bulanan Lainnya</string>
+    <string name="label_annual_tax">Pajak Properti Tahunan</string>
+    <string name="label_annual_insurance">Asuransi Tahunan</string>
+    <string name="label_monthly_hoa">Iuran HOA Bulanan</string>
+    <string name="label_capex_pct" formatted="false">% Cadangan CapEx</string>
+    <string name="label_mgmt_pct" formatted="false">% Manajemen Properti</string>
+    <string name="label_maint_pct" formatted="false">% Pemeliharaan</string>
+    <string name="section_debt_refi">Utang Akuisisi &amp; Ketentuan Refinancing</string>
+    <string name="label_loan_term">Jangka Waktu Pinjaman (Tahun)</string>
+    <string name="label_closing_costs">Biaya Penutupan Pembelian</string>
+    <string name="label_holding_costs">Biaya Kepemilikan Renovasi</string>
+    <string name="label_refi_rate">Suku Bunga Refi</string>
+    <string name="label_refi_term">Jangka Waktu Refi (Tahun)</string>
+    <string name="label_refi_closing">Biaya Penutupan Refi</string>
+    <string name="label_post_refi_dscr">DSCR Pasca-Refi</string>
+    <string name="label_post_refi_cf">Arus Kas Bulanan Pasca-Refi</string>
+    <string name="label_total_cash_in">Total Kas Diinvestasikan</string>
+    <string name="section_amortization">Jadwal Amortisasi 5 Tahun</string>
+    <string name="amort_col_year">Thn</string>
+    <string name="amort_col_principal">Pokok</string>
+    <string name="amort_col_interest">Bunga</string>
+    <string name="amort_col_balance">Saldo</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">Total Ruang Lingkup Renovasi</string>
+    <string name="rehab_item_count">%1$d item baris</string>
+    <string name="btn_add_rehab_item">Tambah Item</string>
+    <string name="rehab_quick_presets">Preset Survei Cepat</string>
+    <string name="rehab_filter_all">Semua</string>
+    <string name="rehab_empty_title">Belum Ada Item Renovasi</string>
+    <string name="rehab_empty_body">Ketuk Tambah Item atau preset perdagangan di atas untuk merinci perbaikan secara offline.</string>
+    <string name="dialog_add_rehab_title">Tambah Item Baris Renovasi</string>
+    <string name="hint_rehab_title">Deskripsi ruang lingkup (mis. Atap Arsitektural)</string>
+    <string name="hint_rehab_cost">Perkiraan biaya satuan ($)</string>
+    <string name="hint_rehab_qty">Jml</string>
+    <string name="hint_rehab_notes">Catatan kontraktor (opsional)</string>
+    <string name="cd_delete_item">Hapus item renovasi</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">Pipa Properti &amp; Ekspor</string>
+    <string name="pipeline_count_free">%1$d / 5 Properti Gratis Disimpan</string>
+    <string name="pipeline_count_pro">%1$d Properti Disimpan (Pro Tanpa Batas)</string>
+    <string name="btn_new_deal">Properti Baru</string>
+    <string name="btn_ai_import">Impor AI</string>
+    <string name="btn_compare_4">Bandingkan (4)</string>
+    <string name="btn_share_snapshot">Bagikan Cuplikan</string>
+    <string name="btn_export_csv">Ekspor CSV</string>
+    <string name="btn_export_pdf">Memo PDF</string>
+    <string name="btn_pin_deal">Sematkan ke Widget</string>
+    <string name="dialog_new_deal_title">Buat Properti Underwriting</string>
+    <string name="hint_deal_title">Nama Properti (mis. Oakridge Duplex)</string>
+    <string name="hint_deal_address">Alamat Jalan</string>
+    <string name="hint_purchase_price">Harga Beli ($)</string>
+    <string name="hint_monthly_rent">Sewa Bulanan Kotor ($)</string>
+    <string name="hint_arv">Nilai Pasca Renovasi ($)</string>
+    <string name="dialog_delete_deal_title">Hapus %1$s?</string>
+    <string name="dialog_delete_deal_body">Ini akan menghapus properti beserta ruang lingkup renovasinya secara permanen dari penyimpanan lokal.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Analisis Listing &amp; Penawaran Gemini</string>
+    <string name="ai_sheet_subtitle">Ekstrak daftar sewa, pajak, HOA &amp; ruang lingkup renovasi menggunakan gemini-2.5-flash atau heuristik offline.</string>
+    <string name="hint_ai_input">Tempel teks listing MLS, ringkasan Zillow, atau catatan penawaran kontraktor...</string>
+    <string name="btn_pick_bid_photo">Lampirkan Foto Penawaran</string>
+    <string name="btn_clear_photo">Hapus Foto</string>
+    <string name="btn_analyze_listing">Analisis Listing</string>
+    <string name="ai_analyzing">Menganalisis asumsi...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">Heuristik Offline</string>
+    <string name="ai_risk_flags_title">Bendera Risiko Underwriting</string>
+    <string name="btn_import_ai_deal">Buat Properti dari Analisis</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">Matriks Perbandingan 4 Properti</string>
+    <string name="compare_pro_gate_title">Perbandingan 4 Properti Berdampingan adalah Fitur Pro</string>
+    <string name="compare_pro_gate_body">Buka YieldHawk Pro untuk membandingkan Cap Rate, Cash-on-Cash, DSCR, dan Kas Tertinggal BRRRR hingga 4 properti secara bersamaan.</string>
+    <string name="btn_unlock_pro">Lihat Paket Pro</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro &amp; Pengaturan Terminal</string>
+    <string name="settings_pro_active">YieldHawk Pro Aktif</string>
+    <string name="settings_pro_preview_active">Pratinjau Pro Aktif (Debug/Uji)</string>
+    <string name="settings_free_active">Edisi Offline Gratis</string>
+    <string name="badge_best_value">NILAI TERBAIK</string>
+    <string name="btn_subscribe_choose">Pilih</string>
+    <string name="btn_restore_purchases">Pulihkan Pembelian</string>
+    <string name="label_debug_pro_preview">Debug / Uji Pratinjau Pro</string>
+    <string name="desc_debug_pro_preview">Simulasikan fitur Pro secara lokal untuk QA &amp; verifikasi offline</string>
+    <string name="section_cloud_sync">Ruang Properti Multi-Perangkat Opsional</string>
+    <string name="desc_cloud_sync_signed_out">Masuk dengan Google untuk mencadangkan properti ke Cloud Firestore terisolasi penyewa.</string>
+    <string name="desc_cloud_sync_signed_in">Masuk sebagai %1$s</string>
+    <string name="btn_google_signin">Masuk dengan Google</string>
+    <string name="btn_sync_now">Sinkronkan Sekarang</string>
+    <string name="btn_sign_out">Keluar</string>
+    <string name="section_appearance_backup">Tampilan &amp; Cadangan Portabel</string>
+    <string name="label_dynamic_color">Warna Dinamis Material You</string>
+    <string name="desc_dynamic_color">Sesuaikan palet dengan wallpaper (mati menggunakan tema terminal khas)</string>
+    <string name="btn_export_json">Ekspor Cadangan JSON</string>
+    <string name="btn_import_json">Impor Cadangan JSON</string>
+    <string name="btn_privacy_policy">Kebijakan Privasi</string>
+    <string name="pro_feature_list">Termasuk AI Listing &amp; Penawaran Gemini 2.5 Flash, Memo Investasi PDF Bermerek, Perbandingan 4 Properti, Properti Tanpa Batas &amp; Sinkronisasi Multi-Perangkat.</string>
+</resources>
