@@ -1,0 +1,12 @@
+name: Northfield Release Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  release-gate:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    uses: maansinghsidhu/northfield-release-gates/.github/workflows/reusable-android-gate.yml@main
