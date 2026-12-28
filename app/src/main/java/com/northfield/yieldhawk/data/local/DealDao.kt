@@ -55,4 +55,21 @@ interface DealDao {
             upsertRehabItems(items)
         }
     }
+
+    @Transaction
+    suspend fun restorePortfolio(
+        deals: List<DealEntity>,
+        items: List<RehabItemEntity>,
+    ) {
+        if (deals.isNotEmpty()) {
+            upsertDeals(deals)
+        }
+        val validDealIds = deals.mapTo(mutableSetOf()) { it.id }
+        val existingIds = getAllDealsOnce().mapTo(mutableSetOf()) { it.id }
+        validDealIds += existingIds
+        val safeItems = items.filter { it.dealId in validDealIds }
+        if (safeItems.isNotEmpty()) {
+            upsertRehabItems(safeItems)
+        }
+    }
 }

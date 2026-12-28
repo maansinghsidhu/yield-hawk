@@ -256,42 +256,40 @@ private fun ProSettingsPillButton(
 
 @Composable
 private fun KpiMetricsRow(metrics: DealMetrics) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        KpiMetricTile(
-            label = stringResource(R.string.kpi_noi),
-            value = DealExporter.formatCurrency(metrics.netOperatingIncome),
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .testTag("kpi_noi"),
-        )
-        KpiMetricTile(
-            label = stringResource(R.string.kpi_cap_rate),
-            value = DealExporter.formatPct(metrics.capRatePct),
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .testTag("kpi_cap_rate"),
-        )
-        KpiMetricTile(
-            label = stringResource(R.string.kpi_coc),
-            value = DealExporter.formatPct(metrics.cashOnCashPct),
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .testTag("kpi_coc"),
-        )
-        DscrKpiTile(
-            dscr = metrics.dscr,
-            health = metrics.dscrHealth,
-            modifier =
-                Modifier
-                    .weight(1.1f)
-                    .testTag("kpi_dscr"),
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            KpiMetricTile(
+                label = stringResource(R.string.kpi_noi),
+                value = DealExporter.formatCurrency(metrics.netOperatingIncome),
+                modifier = Modifier.weight(1f).testTag("kpi_noi"),
+            )
+            KpiMetricTile(
+                label = stringResource(R.string.kpi_cap_rate),
+                value = DealExporter.formatPct(metrics.capRatePct),
+                modifier = Modifier.weight(1f).testTag("kpi_cap_rate"),
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            KpiMetricTile(
+                label = stringResource(R.string.kpi_coc),
+                value = DealExporter.formatPct(metrics.cashOnCashPct),
+                modifier = Modifier.weight(1f).testTag("kpi_coc"),
+            )
+            DscrKpiTile(
+                dscr = metrics.dscr,
+                health = metrics.dscrHealth,
+                modifier = Modifier.weight(1f).testTag("kpi_dscr"),
+            )
+        }
     }
 }
 
@@ -425,6 +423,7 @@ private fun DscrKpiTile(
             style = TabularMetricStyle.copy(fontSize = 14.sp),
             color = fgColor,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

@@ -1,0 +1,28 @@
+appId: com.northfield.yieldhawk
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "kpi_noi"
+- assertVisible:
+    id: "kpi_dscr"
+- scrollUntilVisible:
+    element:
+      id: "card_brrrr_summary"
+    direction: DOWN
+- assertVisible:
+    id: "metric_refi_cash_out"
+- assertVisible:
+    id: "metric_cash_left"
+- takeScreenshot: "01-matrix-brrrr-summary"
+- tapOn:
+    id: "deck_brrrr"
+- assertVisible:
+    id: "field_annual_tax"
+- tapOn:
+    id: "chip_preset_preset-sunbelt"
+- scrollUntilVisible:
+    element:
+      text: "5-Year Amortization Schedule"
+    direction: DOWN
+- takeScreenshot: "01-brrrr-debt-amortization"

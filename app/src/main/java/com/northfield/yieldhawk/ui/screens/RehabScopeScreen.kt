@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
@@ -300,6 +301,8 @@ private fun RehabLineItemCard(
                     text = item.category.name,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier =
                         Modifier
                             .clip(RoundedCornerShape(4.dp))
@@ -351,11 +354,11 @@ private fun AddRehabItemDialog(
     onDismiss: () -> Unit,
     onSave: (RehabCategory, String, Double, Int, String) -> Unit,
 ) {
-    var category by remember { mutableStateOf(RehabCategory.KITCHEN) }
-    var title by remember { mutableStateOf("") }
-    var costText by remember { mutableStateOf("4500") }
-    var qtyText by remember { mutableStateOf("1") }
-    var notes by remember { mutableStateOf("") }
+    var category by rememberSaveable { mutableStateOf(RehabCategory.KITCHEN) }
+    var title by rememberSaveable { mutableStateOf("") }
+    var costText by rememberSaveable { mutableStateOf("4500") }
+    var qtyText by rememberSaveable { mutableStateOf("1") }
+    var notes by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -370,6 +373,7 @@ private fun AddRehabItemDialog(
                 modifier =
                     Modifier
                         .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
                         .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {

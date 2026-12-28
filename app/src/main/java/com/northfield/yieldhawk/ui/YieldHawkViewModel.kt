@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.yieldhawk.YieldHawkApplication
 import com.northfield.yieldhawk.data.DealRepository
@@ -30,8 +31,10 @@ import com.northfield.yieldhawk.domain.model.SensitivityMatrix
 import com.northfield.yieldhawk.domain.model.TaxInsurancePreset
 import java.io.File
 import java.util.UUID
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -89,8 +92,12 @@ data class YieldHawkUiState(
     val snackbarMessage: String? = null,
 )
 
+private const val KEY_ACTIVE_DECK = "active_deck"
+private const val KEY_HEATMAP_MODE = "heatmap_mode"
+
 class YieldHawkViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
 
     private val app = application as YieldHawkApplication
@@ -100,8 +107,18 @@ class YieldHawkViewModel @JvmOverloads constructor(
     private val cloudSyncRepository: CloudSyncRepository = app.cloudSyncRepository
 
     private val localDraftDeal = MutableStateFlow<PropertyDeal?>(null)
-    private val activeDeckFlow = MutableStateFlow(WorkbenchDeck.MATRIX)
-    private val heatmapModeFlow = MutableStateFlow(HeatmapMetricMode.DSCR)
+    private val activeDeckFlow =
+        MutableStateFlow(
+            savedStateHandle.get<String>(KEY_ACTIVE_DECK)
+                ?.let { raw -> WorkbenchDeck.entries.firstOrNull { it.name == raw } }
+                ?: WorkbenchDeck.MATRIX,
+        )
+    private val heatmapModeFlow =
+        MutableStateFlow(
+            savedStateHandle.get<String>(KEY_HEATMAP_MODE)
+                ?.let { raw -> HeatmapMetricMode.entries.firstOrNull { it.name == raw } }
+                ?: HeatmapMetricMode.DSCR,
+        )
     private val selectedCellFlow = MutableStateFlow<SensitivityCell?>(null)
     private val aiStateFlow = MutableStateFlow(AiWorkbenchState())
     private val showAiSheetFlow = MutableStateFlow(false)
@@ -206,6 +223,12 @@ class YieldHawkViewModel @JvmOverloads constructor(
     }
 
     override fun onCleared() {
+        persistDraftJob?.cancel()
+        localDraftDeal.value?.let { draft ->
+            CoroutineScope(NonCancellable + Dispatchers.IO).launch {
+                repository.saveDeal(draft)
+            }
+        }
         billingManager.endConnection()
         super.onCleared()
     }
@@ -215,10 +238,12 @@ class YieldHawkViewModel @JvmOverloads constructor(
     }
 
     fun selectDeck(deck: WorkbenchDeck) {
+        savedStateHandle[KEY_ACTIVE_DECK] = deck.name
         activeDeckFlow.value = deck
     }
 
     fun toggleHeatmapMode(mode: HeatmapMetricMode) {
+        savedStateHandle[KEY_HEATMAP_MODE] = mode.name
         heatmapModeFlow.value = mode
     }
 

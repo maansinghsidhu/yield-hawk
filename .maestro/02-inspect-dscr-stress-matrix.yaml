@@ -1,0 +1,28 @@
+appId: com.northfield.yieldhawk
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "heatmap_canvas"
+- takeScreenshot: "02-dscr-heatmap-default"
+- tapOn:
+    id: "btn_mode_coc"
+- takeScreenshot: "02-coc-heatmap"
+- tapOn:
+    id: "btn_mode_dscr"
+- tapOn:
+    id: "btn_apply_matrix_cell"
+- tapOn:
+    id: "btn_open_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro"
+- scrollUntilVisible:
+    element:
+      id: "txt_entitlement_status"
+    direction: UP
+- assertVisible: "Pro Preview Active (Debug/Test)"
+- takeScreenshot: "02-pro-preview-active"

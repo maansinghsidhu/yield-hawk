@@ -40,7 +40,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -55,6 +55,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.northfield.yieldhawk.BuildConfig
 import com.northfield.yieldhawk.R
 import com.northfield.yieldhawk.data.export.DealExporter
 import com.northfield.yieldhawk.domain.model.AiAnalysisResult
@@ -74,12 +75,12 @@ fun NewDealDialog(
     onDismiss: () -> Unit,
     onCreate: (NewDealDraft) -> Unit,
 ) {
-    var title by remember { mutableStateOf("") }
-    var address by remember { mutableStateOf("") }
-    var strategy by remember { mutableStateOf(DealStrategy.BRRRR) }
-    var priceText by remember { mutableStateOf("210000") }
-    var rentText by remember { mutableStateOf("2450") }
-    var arvText by remember { mutableStateOf("295000") }
+    var title by rememberSaveable { mutableStateOf("") }
+    var address by rememberSaveable { mutableStateOf("") }
+    var strategy by rememberSaveable { mutableStateOf(DealStrategy.BRRRR) }
+    var priceText by rememberSaveable { mutableStateOf("210000") }
+    var rentText by rememberSaveable { mutableStateOf("2450") }
+    var arvText by rememberSaveable { mutableStateOf("295000") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -557,10 +558,12 @@ fun ProSettingsContent(
         ) {
             Text(stringResource(R.string.btn_restore_purchases))
         }
-        DebugProPreviewToggleRow(
-            checked = entitlement.isDebugPreview,
-            onCheckedChange = onToggleDebugPro,
-        )
+        if (BuildConfig.DEBUG) {
+            DebugProPreviewToggleRow(
+                checked = entitlement.isDebugPreview,
+                onCheckedChange = onToggleDebugPro,
+            )
+        }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         CloudSyncSection(
             cloudSync = cloudSync,

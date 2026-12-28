@@ -1,0 +1,21 @@
+appId: com.northfield.yieldhawk
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "deck_rehab"
+- assertVisible:
+    id: "card_rehab_total"
+- tapOn:
+    id: "chip_preset_roof"
+- tapOn:
+    id: "btn_add_rehab_item"
+- tapOn:
+    id: "input_rehab_title"
+- inputText: "Main Sewer Line"
+- hideKeyboard
+- tapOn:
+    id: "btn_save_rehab_item"
+- tapOn: "KITCHEN"
+- assertVisible: "Main Sewer Line"
+- takeScreenshot: "03-rehab-scope-added"

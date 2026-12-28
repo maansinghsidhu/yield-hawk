@@ -293,8 +293,7 @@ private suspend fun readBoundedUriBytes(
 ): ByteArray? =
     withContext(Dispatchers.IO) {
         context.contentResolver.openInputStream(uri)?.use { stream ->
-            val raw = stream.readBytes()
-            if (raw.size > DealExporter.MAX_IMPORT_BYTES) null else raw
+            DealExporter.readBoundedBytes(stream, DealExporter.MAX_IMPORT_BYTES)
         }
     }
 
