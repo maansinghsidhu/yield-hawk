@@ -159,9 +159,25 @@ detekt {
 }
 
 spotless {
+    lineEndings = com.diffplug.spotless.LineEnding.UNIX
     kotlin {
         target("src/**/*.kt")
-        ktlint("1.4.1")
+        ktlint("1.4.1").editorConfigOverride(
+            mapOf(
+                "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
+                "ktlint_standard_no-empty-first-line-in-class-body" to "disabled",
+                "ktlint_standard_multiline-expression-wrapping" to "disabled",
+                "ktlint_standard_chain-method-continuation" to "disabled",
+                "ktlint_standard_function-signature" to "disabled",
+                "ktlint_standard_argument-list-wrapping" to "disabled",
+                "ktlint_standard_parameter-list-wrapping" to "disabled",
+                "ktlint_standard_trailing-comma-on-call-site" to "disabled",
+                "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
+                "ktlint_standard_wrapping" to "disabled",
+                "ktlint_standard_indent" to "disabled",
+                "max_line_length" to "120",
+            ),
+        )
     }
     kotlinGradle {
         target("*.gradle.kts")

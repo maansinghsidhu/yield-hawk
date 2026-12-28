@@ -156,11 +156,11 @@ class DealRepository(
         val current = deals.firstOrNull { it.id == dealId }?.toDomain() ?: return
         val items = dealDao.getRehabItemsForDeal(dealId).map { it.toDomain() }
         val newTotal = items.sumOf { it.lineTotal }
-        dealDao.upsertDeal(
+        val updatedEntity =
             current.copy(
                 rehabCost = newTotal,
                 updatedAtEpochMs = System.currentTimeMillis(),
-            ).toEntity(),
-        )
+            ).toEntity()
+        dealDao.upsertDeal(updatedEntity)
     }
 }

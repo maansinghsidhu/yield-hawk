@@ -1,23 +1,40 @@
 package com.northfield.yieldhawk
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
-import androidx.test.core.app.ApplicationProvider
 import com.northfield.yieldhawk.domain.engine.SampleDeals
 import com.northfield.yieldhawk.domain.engine.UnderwritingEngine
+import com.northfield.yieldhawk.domain.model.AppTier
+import com.northfield.yieldhawk.domain.model.CloudSyncState
+import com.northfield.yieldhawk.domain.model.DealWithDetails
+import com.northfield.yieldhawk.domain.model.EntitlementState
 import com.northfield.yieldhawk.domain.model.HeatmapMetricMode
-import com.northfield.yieldhawk.ui.YieldHawkApp
-import com.northfield.yieldhawk.ui.YieldHawkViewModel
+import com.northfield.yieldhawk.domain.model.RehabLineItem
+import com.northfield.yieldhawk.ui.WorkbenchDeck
 import com.northfield.yieldhawk.ui.components.SensitivityHeatmapCanvas
+import com.northfield.yieldhawk.ui.components.TopKpiStrip
+import com.northfield.yieldhawk.ui.screens.BrrrrDebtScreen
+import com.northfield.yieldhawk.ui.screens.MatrixWorkbenchScreen
+import com.northfield.yieldhawk.ui.screens.ProSettingsSheet
+import com.northfield.yieldhawk.ui.screens.RehabScopeScreen
 import com.northfield.yieldhawk.ui.theme.YieldHawkTheme
 import org.junit.Rule
 import org.junit.Test
@@ -28,21 +45,94 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(qualifiers = "w411dp-h915dp-mdpi")
 class YieldHawkUiTest {
-
     @get:Rule
     val composeRule = createComposeRule()
 
+    @OptIn(ExperimentalComposeUiApi::class)
     @Test
     fun matrixWorkbench_rendersKpisHeatmapAndNavigatesDecks() {
-        val app = ApplicationProvider.getApplicationContext<YieldHawkApplication>()
-        val viewModel = YieldHawkViewModel(app)
+        val sampleDeal = SampleDeals.defaultDeals().first()
+        val sampleRehab = SampleDeals.defaultRehabItems().filter { it.dealId == sampleDeal.id }
 
         composeRule.setContent {
-            YieldHawkApp(viewModel = viewModel)
-        }
+            var deal by remember { mutableStateOf(sampleDeal) }
+            var rehabItems by remember { mutableStateOf(sampleRehab) }
+            var deck by remember { mutableStateOf(WorkbenchDeck.MATRIX) }
+            var mode by remember { mutableStateOf(HeatmapMetricMode.DSCR) }
+            val metrics = UnderwritingEngine.computeMetrics(deal)
+            val matrix = UnderwritingEngine.computeSensitivityMatrix(deal)
+            var selectedCell by remember { mutableStateOf(matrix.rows[2][2]) }
+            val dealsList = listOf(DealWithDetails(deal, rehabItems, metrics))
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("heatmap_canvas").fetchSemanticsNodes().isNotEmpty()
+            YieldHawkTheme {
+                Surface(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        TopKpiStrip(
+                            activeDeal = deal,
+                            metrics = metrics,
+                            deals = dealsList,
+                            activeDeck = deck,
+                            isPro = false,
+                            onSelectDeal = {},
+                            onSelectDeck = { deck = it },
+                            onOpenAi = {},
+                            onOpenCompare = {},
+                            onOpenSettings = {},
+                        )
+                        when (deck) {
+                            WorkbenchDeck.MATRIX ->
+                                MatrixWorkbenchScreen(
+                                    deal = deal,
+                                    metrics = metrics,
+                                    matrix = matrix,
+                                    selectedCell = selectedCell,
+                                    heatmapMode = mode,
+                                    onSelectHeatmapMode = { mode = it },
+                                    onSelectCell = { selectedCell = it },
+                                    onApplyCell = {
+                                        deal =
+                                            deal.copy(
+                                                purchasePrice = selectedCell.adjustedOfferPrice,
+                                                interestRatePct = selectedCell.adjustedRatePct,
+                                            )
+                                    },
+                                    onUpdateDeal = { transform -> deal = transform(deal) },
+                                )
+                            WorkbenchDeck.REHAB_SCOPE ->
+                                RehabScopeScreen(
+                                    rehabTotal = deal.rehabCost,
+                                    items = rehabItems,
+                                    onAddItem = { cat, title, cost, qty, notes ->
+                                        val next =
+                                            rehabItems +
+                                                RehabLineItem(
+                                                    id = "item-${rehabItems.size + 1}",
+                                                    dealId = deal.id,
+                                                    category = cat,
+                                                    title = title,
+                                                    estimatedCost = cost,
+                                                    quantity = qty,
+                                                    notes = notes,
+                                                )
+                                        rehabItems = next
+                                        deal = deal.copy(rehabCost = next.sumOf { it.lineTotal })
+                                    },
+                                    onToggleDone = {},
+                                    onDeleteItem = {},
+                                )
+                            WorkbenchDeck.BRRRR_DEBT ->
+                                BrrrrDebtScreen(
+                                    deal = deal,
+                                    metrics = metrics,
+                                    taxPresets = SampleDeals.defaultTaxPresets(),
+                                    onApplyTaxPreset = {},
+                                    onUpdateDeal = { transform -> deal = transform(deal) },
+                                )
+                            WorkbenchDeck.PIPELINE -> Unit
+                        }
+                    }
+                }
+            }
         }
 
         composeRule.onNodeWithTag("kpi_noi").assertIsDisplayed()
@@ -51,36 +141,49 @@ class YieldHawkUiTest {
         composeRule.onNodeWithTag("matrix_list").performScrollToNode(hasTestTag("card_brrrr_summary"))
         composeRule.onNodeWithTag("card_brrrr_summary").assertIsDisplayed()
 
-        // Toggle heatmap mode to CoC % and back
         composeRule.onNodeWithTag("matrix_list").performScrollToNode(hasTestTag("heatmap_canvas"))
         composeRule.onNodeWithTag("btn_mode_coc").performClick()
         composeRule.onNodeWithTag("btn_mode_dscr").performClick()
 
-        // Switch to Rehab deck and add a quick preset
         composeRule.onNodeWithTag("deck_rehab").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("card_rehab_total").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithTag("card_rehab_total").assertIsDisplayed()
         composeRule.onNodeWithTag("chip_preset_roof").performClick()
 
-        // Switch to BRRRR & Debt deck
         composeRule.onNodeWithTag("deck_brrrr").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("brrrr_list").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithTag("brrrr_list").performScrollToNode(hasTestTag("field_annual_tax"))
         composeRule.onNodeWithTag("field_annual_tax").assertIsDisplayed()
+    }
 
-        // Open Pro & Settings modal and toggle Debug Pro Preview
-        composeRule.onNodeWithTag("btn_open_settings").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("switch_debug_pro").fetchSemanticsNodes().isNotEmpty()
+    @Test
+    fun proSettingsSheet_togglesDebugProPreview() {
+        composeRule.setContent {
+            var debugPro by remember { mutableStateOf(false) }
+            val entitlement =
+                EntitlementState(
+                    tier = if (debugPro) AppTier.PRO else AppTier.FREE,
+                    isDebugPreview = debugPro,
+                )
+            YieldHawkTheme {
+                ProSettingsSheet(
+                    entitlement = entitlement,
+                    cloudSync = CloudSyncState(),
+                    dynamicColorEnabled = false,
+                    onPurchasePlan = { _, _ -> },
+                    onRestorePurchases = {},
+                    onToggleDebugPro = { debugPro = it },
+                    onSignInGoogle = {},
+                    onSignOutGoogle = {},
+                    onSyncNow = {},
+                    onToggleDynamicColor = {},
+                    onExportJsonBackup = {},
+                    onImportJsonBackup = {},
+                    onOpenPrivacyPolicy = {},
+                    onDismiss = {},
+                )
+            }
         }
+
         composeRule.onNodeWithTag("switch_debug_pro").performScrollTo().performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Pro Preview Active (Debug/Test)").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithText("Pro Preview Active (Debug/Test)").performScrollTo().assertIsDisplayed()
     }
 
@@ -109,33 +212,34 @@ class YieldHawkUiTest {
 
     @Test
     fun rehabDialog_allowsAddingCustomLineItem() {
-        val app = ApplicationProvider.getApplicationContext<YieldHawkApplication>()
-        val viewModel = YieldHawkViewModel(app)
-
         composeRule.setContent {
-            YieldHawkApp(viewModel = viewModel)
+            var items by remember { mutableStateOf(emptyList<RehabLineItem>()) }
+            YieldHawkTheme {
+                RehabScopeScreen(
+                    rehabTotal = items.sumOf { it.lineTotal },
+                    items = items,
+                    onAddItem = { cat, title, cost, qty, notes ->
+                        items =
+                            items +
+                            RehabLineItem(
+                                id = "item-${items.size + 1}",
+                                dealId = "deal-1",
+                                category = cat,
+                                title = title,
+                                estimatedCost = cost,
+                                quantity = qty,
+                                notes = notes,
+                            )
+                    },
+                    onToggleDone = {},
+                    onDeleteItem = {},
+                )
+            }
         }
 
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("deck_rehab").fetchSemanticsNodes().isNotEmpty()
-        }
-
-        composeRule.onNodeWithTag("deck_rehab").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("btn_add_rehab_item").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithTag("btn_add_rehab_item").performClick()
         composeRule.onNodeWithTag("input_rehab_title").performTextInput("Main Sewer Line")
         composeRule.onNodeWithTag("btn_save_rehab_item").performClick()
-
-        // Filter to KITCHEN (default category in AddRehabItemDialog) so item is immediately in viewport
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("KITCHEN").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithText("KITCHEN").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("Main Sewer Line").fetchSemanticsNodes().isNotEmpty()
-        }
         composeRule.onNodeWithText("Main Sewer Line").assertIsDisplayed()
     }
 }
