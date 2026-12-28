@@ -211,27 +211,31 @@ private fun HeatmapGridCanvas(
             matrix = matrix,
             selectedCell = selectedCell,
             metricMode = metricMode,
-            palette = palette,
-            textMeasurer = textMeasurer,
-            axisInsets = Offset(leftAxisWidthPx, topAxisHeightPx),
+            drawStyle = MatrixDrawStyle(palette, textMeasurer, Offset(leftAxisWidthPx, topAxisHeightPx)),
         )
     }
 }
+
+private data class MatrixDrawStyle(
+    val palette: HeatmapPalette,
+    val textMeasurer: TextMeasurer,
+    val axisInsets: Offset = Offset(LEFT_AXIS_WIDTH_PX, TOP_AXIS_HEIGHT_PX),
+)
 
 private fun DrawScope.drawMatrixGrid(
     matrix: SensitivityMatrix,
     selectedCell: SensitivityCell?,
     metricMode: HeatmapMetricMode,
-    palette: HeatmapPalette,
-    textMeasurer: TextMeasurer,
-    axisInsets: Offset = Offset(LEFT_AXIS_WIDTH_PX, TOP_AXIS_HEIGHT_PX),
+    drawStyle: MatrixDrawStyle,
 ) {
     val rowCount = matrix.rows.size
     val colCount = matrix.priceOffsetsPct.size
     if (rowCount == 0 || colCount == 0) return
 
-    val leftAxisWidthPx = axisInsets.x
-    val topAxisHeightPx = axisInsets.y
+    val palette = drawStyle.palette
+    val textMeasurer = drawStyle.textMeasurer
+    val leftAxisWidthPx = drawStyle.axisInsets.x
+    val topAxisHeightPx = drawStyle.axisInsets.y
     val gridWidth = (size.width - leftAxisWidthPx).coerceAtLeast(10f)
     val gridHeight = (size.height - topAxisHeightPx).coerceAtLeast(10f)
     val gap = 6f
