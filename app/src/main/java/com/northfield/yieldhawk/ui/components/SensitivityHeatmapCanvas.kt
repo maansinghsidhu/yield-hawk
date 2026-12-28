@@ -213,8 +213,7 @@ private fun HeatmapGridCanvas(
             metricMode = metricMode,
             palette = palette,
             textMeasurer = textMeasurer,
-            leftAxisWidthPx = leftAxisWidthPx,
-            topAxisHeightPx = topAxisHeightPx,
+            axisInsets = Offset(leftAxisWidthPx, topAxisHeightPx),
         )
     }
 }
@@ -225,13 +224,14 @@ private fun DrawScope.drawMatrixGrid(
     metricMode: HeatmapMetricMode,
     palette: HeatmapPalette,
     textMeasurer: TextMeasurer,
-    leftAxisWidthPx: Float = LEFT_AXIS_WIDTH_PX,
-    topAxisHeightPx: Float = TOP_AXIS_HEIGHT_PX,
+    axisInsets: Offset = Offset(LEFT_AXIS_WIDTH_PX, TOP_AXIS_HEIGHT_PX),
 ) {
     val rowCount = matrix.rows.size
     val colCount = matrix.priceOffsetsPct.size
     if (rowCount == 0 || colCount == 0) return
 
+    val leftAxisWidthPx = axisInsets.x
+    val topAxisHeightPx = axisInsets.y
     val gridWidth = (size.width - leftAxisWidthPx).coerceAtLeast(10f)
     val gridHeight = (size.height - topAxisHeightPx).coerceAtLeast(10f)
     val gap = 6f
