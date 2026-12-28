@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -158,7 +159,7 @@ class YieldHawkUiTest {
 
         composeRule.onNodeWithTag("chip_preset_roof").performClick()
         composeRule.onNodeWithText("Architectural Roof").assertIsDisplayed()
-        composeRule.onNodeWithText("$9,500").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_rehab_total").assertTextEquals("$9,500")
     }
 }
 
