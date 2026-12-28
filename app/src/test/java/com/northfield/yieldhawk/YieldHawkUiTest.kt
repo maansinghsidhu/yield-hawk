@@ -27,7 +27,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h915dp-xxhdpi")
+@Config(qualifiers = "w411dp-h915dp-mdpi")
 class YieldHawkUiTest {
 
     @get:Rule
@@ -129,12 +129,15 @@ class YieldHawkUiTest {
         composeRule.onNodeWithTag("input_rehab_title").performTextInput("Main Sewer Line")
         composeRule.onNodeWithTag("btn_save_rehab_item").performClick()
 
+        // Filter to KITCHEN (default category in AddRehabItemDialog) so item is immediately in viewport
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            runCatching {
-                composeRule.onNodeWithTag("rehab_list").performScrollToNode(hasText("Main Sewer Line"))
-                true
-            }.getOrDefault(false)
+            composeRule.onAllNodesWithText("KITCHEN").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithText("KITCHEN").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Main Sewer Line").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("rehab_list").performScrollToNode(hasText("Main Sewer Line"))
         composeRule.onNodeWithText("Main Sewer Line").assertIsDisplayed()
     }
 }

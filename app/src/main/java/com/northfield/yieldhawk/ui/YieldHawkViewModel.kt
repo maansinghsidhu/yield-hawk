@@ -527,6 +527,7 @@ class YieldHawkViewModel @JvmOverloads constructor(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        billingManager.setDebugProPreview(enabled)
         viewModelScope.launch {
             repository.setDebugProPreview(enabled)
         }
