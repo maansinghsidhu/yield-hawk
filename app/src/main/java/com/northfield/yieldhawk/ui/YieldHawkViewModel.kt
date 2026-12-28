@@ -197,13 +197,6 @@ class YieldHawkViewModel @JvmOverloads constructor(
     init {
         viewModelScope.launch {
             repository.ensureSeeded()
-            val snapshot = withContext(Dispatchers.IO) {
-                // Ensure preferences initialized on IO
-                val pref = repository.getTaxPresets(
-                    com.northfield.yieldhawk.data.local.UserPreferencesSnapshot(),
-                )
-                pref
-            }
             billingManager.startConnection()
             repository.preferencesFlow.collect { prefs ->
                 billingManager.setDebugProPreview(prefs.debugProPreview)

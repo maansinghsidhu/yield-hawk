@@ -2,6 +2,7 @@ package com.northfield.yieldhawk.data.billing
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -38,18 +39,30 @@ class BillingManager(
     private var hasPendingPurchase: Boolean = false
 
     private val billingClient: BillingClient? =
-        runCatching {
-            val pendingParams =
-                PendingPurchasesParams.newBuilder()
-                    .enableOneTimeProducts()
-                    .enablePrepaidPlans()
+        if (!isPlayStoreAvailable()) {
+            null
+        } else {
+            runCatching {
+                val pendingParams =
+                    PendingPurchasesParams.newBuilder()
+                        .enableOneTimeProducts()
+                        .enablePrepaidPlans()
+                        .build()
+                BillingClient.newBuilder(appContext)
+                    .setListener(this)
+                    .enablePendingPurchases(pendingParams)
+                    .enableAutoServiceReconnection()
                     .build()
-            BillingClient.newBuilder(appContext)
-                .setListener(this)
-                .enablePendingPurchases(pendingParams)
-                .enableAutoServiceReconnection()
-                .build()
-        }.getOrNull()
+            }.getOrNull()
+        }
+
+    private fun isPlayStoreAvailable(): Boolean =
+        runCatching {
+            val intent =
+                Intent("com.android.vending.billing.InAppBillingService.BIND")
+                    .setPackage("com.android.vending")
+            appContext.packageManager.resolveService(intent, 0) != null
+        }.getOrDefault(false)
 
     fun startConnection() {
         val client = billingClient ?: return
