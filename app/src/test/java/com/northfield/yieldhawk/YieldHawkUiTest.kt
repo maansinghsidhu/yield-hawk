@@ -1,11 +1,16 @@
 package com.northfield.yieldhawk
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.yieldhawk.domain.engine.SampleDeals
@@ -19,8 +24,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h915dp-xxhdpi")
 class YieldHawkUiTest {
 
     @get:Rule
@@ -42,25 +49,40 @@ class YieldHawkUiTest {
         composeRule.onNodeWithTag("kpi_noi").assertIsDisplayed()
         composeRule.onNodeWithTag("kpi_dscr").assertIsDisplayed()
         composeRule.onNodeWithTag("heatmap_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("matrix_list").performScrollToNode(hasTestTag("card_brrrr_summary"))
         composeRule.onNodeWithTag("card_brrrr_summary").assertIsDisplayed()
 
         // Toggle heatmap mode to CoC % and back
+        composeRule.onNodeWithTag("matrix_list").performScrollToNode(hasTestTag("heatmap_canvas"))
         composeRule.onNodeWithTag("btn_mode_coc").performClick()
         composeRule.onNodeWithTag("btn_mode_dscr").performClick()
 
         // Switch to Rehab deck and add a quick preset
         composeRule.onNodeWithTag("deck_rehab").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("card_rehab_total").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("card_rehab_total").assertIsDisplayed()
         composeRule.onNodeWithTag("chip_preset_roof").performClick()
 
         // Switch to BRRRR & Debt deck
         composeRule.onNodeWithTag("deck_brrrr").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("brrrr_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("brrrr_list").performScrollToNode(hasTestTag("field_annual_tax"))
         composeRule.onNodeWithTag("field_annual_tax").assertIsDisplayed()
 
         // Open Pro & Settings modal and toggle Debug Pro Preview
         composeRule.onNodeWithTag("btn_open_settings").performClick()
-        composeRule.onNodeWithTag("switch_debug_pro").performClick()
-        composeRule.onNodeWithText("Pro Preview Active (Debug/Test)").assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("switch_debug_pro").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("switch_debug_pro").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Pro Preview Active (Debug/Test)").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Pro Preview Active (Debug/Test)").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -100,9 +122,19 @@ class YieldHawkUiTest {
         }
 
         composeRule.onNodeWithTag("deck_rehab").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_add_rehab_item").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_add_rehab_item").performClick()
         composeRule.onNodeWithTag("input_rehab_title").performTextInput("Main Sewer Line")
         composeRule.onNodeWithTag("btn_save_rehab_item").performClick()
+
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching {
+                composeRule.onNodeWithTag("rehab_list").performScrollToNode(hasText("Main Sewer Line"))
+                true
+            }.getOrDefault(false)
+        }
         composeRule.onNodeWithText("Main Sewer Line").assertIsDisplayed()
     }
 }

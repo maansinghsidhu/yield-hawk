@@ -78,7 +78,7 @@ fun PipelineScreen(
     var pendingDeleteDeal by remember { mutableStateOf<PropertyDeal?>(null) }
 
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().testTag("pipeline_list"),
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
