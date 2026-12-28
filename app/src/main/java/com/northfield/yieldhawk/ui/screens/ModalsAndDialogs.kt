@@ -455,8 +455,16 @@ private fun CompareLine(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(text = value, style = TabularMetricStyle.copy(fontSize = 12.sp), color = MaterialTheme.colorScheme.onSurface)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Text(
+            text = value,
+            style = TabularMetricStyle.copy(fontSize = 12.sp),
+            color = MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
@@ -535,8 +543,18 @@ fun ProSettingsSheet(
 
 @Composable
 private fun EntitlementStatusBanner(entitlement: EntitlementState) {
-    val bg = if (entitlement.isPro) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainer
-    val fg = if (entitlement.isPro) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+    val bg =
+        if (entitlement.isPro) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainer
+        }
+    val fg =
+        if (entitlement.isPro) {
+            MaterialTheme.colorScheme.onPrimaryContainer
+        } else {
+            MaterialTheme.colorScheme.onSurface
+        }
     val statusRes =
         when {
             entitlement.isDebugPreview -> R.string.settings_pro_preview_active
@@ -558,7 +576,11 @@ private fun EntitlementStatusBanner(entitlement: EntitlementState) {
                 color = if (entitlement.isPro) fg else MaterialTheme.colorScheme.onSurfaceVariant,
             )
             entitlement.statusMessage?.let { msg ->
-                Text(text = msg, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.secondary,
+                )
             }
         }
     }
@@ -585,7 +607,10 @@ private fun ProOfferRowCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     Text(
                         text = offer.title,
                         style = MaterialTheme.typography.titleSmall,

@@ -65,6 +65,8 @@ private data class HeatmapPalette(
     val dangerInk: Color,
     val selectedStroke: Color,
     val axisInk: Color,
+    val cellStyle: TextStyle,
+    val axisStyle: TextStyle,
 )
 
 private const val LEFT_AXIS_WIDTH_PX = 112f
@@ -90,6 +92,8 @@ fun SensitivityHeatmapCanvas(
             dangerInk = MaterialTheme.colorScheme.onErrorContainer,
             selectedStroke = MaterialTheme.colorScheme.onSurface,
             axisInk = MaterialTheme.colorScheme.onSurfaceVariant,
+            cellStyle = TabularMetricStyle.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
+            axisStyle = TabularMetricStyle.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium),
         )
 
     Surface(
@@ -169,8 +173,6 @@ private fun HeatmapGridCanvas(
 ) {
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
-    val cellStyle = TabularMetricStyle.copy(fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
-    val axisStyle = TabularMetricStyle.copy(fontSize = 10.sp, fontWeight = FontWeight.Medium)
 
     Canvas(
         modifier =
@@ -204,8 +206,6 @@ private fun HeatmapGridCanvas(
             metricMode = metricMode,
             palette = palette,
             textMeasurer = textMeasurer,
-            cellStyle = cellStyle,
-            axisStyle = axisStyle,
         )
     }
 }
@@ -216,8 +216,6 @@ private fun DrawScope.drawMatrixGrid(
     metricMode: HeatmapMetricMode,
     palette: HeatmapPalette,
     textMeasurer: TextMeasurer,
-    cellStyle: TextStyle,
-    axisStyle: TextStyle,
 ) {
     val rowCount = matrix.rows.size
     val colCount = matrix.priceOffsetsPct.size
@@ -236,7 +234,7 @@ private fun DrawScope.drawMatrixGrid(
             } else {
                 String.format(Locale.US, "%.0f%%", priceOff)
             }
-        val layout = textMeasurer.measure(label, axisStyle)
+        val layout = textMeasurer.measure(label, palette.axisStyle)
         val cx = LEFT_AXIS_WIDTH_PX + colIdx * (cellWidth + gap) + (cellWidth - layout.size.width) / 2f
         val cy = (TOP_AXIS_HEIGHT_PX - layout.size.height) / 2f
         drawText(layout, color = palette.axisInk, topLeft = Offset(cx, cy))
@@ -250,7 +248,7 @@ private fun DrawScope.drawMatrixGrid(
             } else {
                 String.format(Locale.US, "%.2f%%", rateOff)
             }
-        val rowLayout = textMeasurer.measure(rowLabel, axisStyle)
+        val rowLayout = textMeasurer.measure(rowLabel, palette.axisStyle)
         val ry = TOP_AXIS_HEIGHT_PX + rowIdx * (cellHeight + gap) + (cellHeight - rowLayout.size.height) / 2f
         drawText(rowLayout, color = palette.axisInk, topLeft = Offset(4f, ry))
 
@@ -286,7 +284,7 @@ private fun DrawScope.drawMatrixGrid(
                 } else {
                     String.format(Locale.US, "%.1f%%", cell.cashOnCashPct)
                 }
-            val measured = textMeasurer.measure(cellText, cellStyle)
+            val measured = textMeasurer.measure(cellText, palette.cellStyle)
             val tx = x + (cellWidth - measured.size.width) / 2f
             val ty = y + (cellHeight - measured.size.height) / 2f
             drawText(measured, color = inkColor, topLeft = Offset(tx, ty))

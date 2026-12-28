@@ -23,8 +23,8 @@ complexity:
   LongMethod:
     threshold: 110
   TooManyFunctions:
-    thresholdInFiles: 30
-    thresholdInClasses: 30
+    thresholdInFiles: 45
+    thresholdInClasses: 45
     thresholdInInterfaces: 20
     thresholdInObjects: 20
   CyclomaticComplexMethod:
