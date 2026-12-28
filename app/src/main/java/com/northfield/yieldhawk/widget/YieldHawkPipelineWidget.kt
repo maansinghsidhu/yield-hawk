@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
@@ -78,13 +79,13 @@ private fun WidgetContent(
     context: Context,
     topDeals: List<DealWithDetails>,
 ) {
-    val bgColor = ColorProvider(android.graphics.Color.parseColor("#0F171E"))
-    val cardColor = ColorProvider(android.graphics.Color.parseColor("#182430"))
-    val titleColor = ColorProvider(android.graphics.Color.parseColor("#F1F5F9"))
-    val subtitleColor = ColorProvider(android.graphics.Color.parseColor("#A6B8C9"))
-    val safeColor = ColorProvider(android.graphics.Color.parseColor("#2DD4BF"))
-    val watchColor = ColorProvider(android.graphics.Color.parseColor("#F59E0B"))
-    val dangerColor = ColorProvider(android.graphics.Color.parseColor("#FCA5A5"))
+    val bgColor = ColorProvider(Color(0xFF0F171E))
+    val cardColor = ColorProvider(Color(0xFF182430))
+    val titleColor = ColorProvider(Color(0xFFF1F5F9))
+    val subtitleColor = ColorProvider(Color(0xFFA6B8C9))
+    val safeColor = ColorProvider(Color(0xFF2DD4BF))
+    val watchColor = ColorProvider(Color(0xFFF59E0B))
+    val dangerColor = ColorProvider(Color(0xFFFCA5A5))
 
     val launchIntent =
         Intent(context, MainActivity::class.java).apply {
