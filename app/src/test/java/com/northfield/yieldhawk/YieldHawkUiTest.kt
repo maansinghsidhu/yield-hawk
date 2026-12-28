@@ -3,6 +3,7 @@ package com.northfield.yieldhawk
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,7 +20,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.performTextInput
 import com.northfield.yieldhawk.domain.engine.SampleDeals
 import com.northfield.yieldhawk.domain.engine.UnderwritingEngine
 import com.northfield.yieldhawk.domain.model.AppTier
@@ -33,7 +33,7 @@ import com.northfield.yieldhawk.ui.components.SensitivityHeatmapCanvas
 import com.northfield.yieldhawk.ui.components.TopKpiStrip
 import com.northfield.yieldhawk.ui.screens.BrrrrDebtScreen
 import com.northfield.yieldhawk.ui.screens.MatrixWorkbenchScreen
-import com.northfield.yieldhawk.ui.screens.ProSettingsSheet
+import com.northfield.yieldhawk.ui.screens.ProSettingsContent
 import com.northfield.yieldhawk.ui.screens.RehabScopeScreen
 import com.northfield.yieldhawk.ui.theme.YieldHawkTheme
 import org.junit.Rule
@@ -48,91 +48,10 @@ class YieldHawkUiTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    @OptIn(ExperimentalComposeUiApi::class)
     @Test
     fun matrixWorkbench_rendersKpisHeatmapAndNavigatesDecks() {
-        val sampleDeal = SampleDeals.defaultDeals().first()
-        val sampleRehab = SampleDeals.defaultRehabItems().filter { it.dealId == sampleDeal.id }
-
         composeRule.setContent {
-            var deal by remember { mutableStateOf(sampleDeal) }
-            var rehabItems by remember { mutableStateOf(sampleRehab) }
-            var deck by remember { mutableStateOf(WorkbenchDeck.MATRIX) }
-            var mode by remember { mutableStateOf(HeatmapMetricMode.DSCR) }
-            val metrics = UnderwritingEngine.computeMetrics(deal)
-            val matrix = UnderwritingEngine.computeSensitivityMatrix(deal)
-            var selectedCell by remember { mutableStateOf(matrix.rows[2][2]) }
-            val dealsList = listOf(DealWithDetails(deal, rehabItems, metrics))
-
-            YieldHawkTheme {
-                Surface(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        TopKpiStrip(
-                            activeDeal = deal,
-                            metrics = metrics,
-                            deals = dealsList,
-                            activeDeck = deck,
-                            isPro = false,
-                            onSelectDeal = {},
-                            onSelectDeck = { deck = it },
-                            onOpenAi = {},
-                            onOpenCompare = {},
-                            onOpenSettings = {},
-                        )
-                        when (deck) {
-                            WorkbenchDeck.MATRIX ->
-                                MatrixWorkbenchScreen(
-                                    deal = deal,
-                                    metrics = metrics,
-                                    matrix = matrix,
-                                    selectedCell = selectedCell,
-                                    heatmapMode = mode,
-                                    onSelectHeatmapMode = { mode = it },
-                                    onSelectCell = { selectedCell = it },
-                                    onApplyCell = {
-                                        deal =
-                                            deal.copy(
-                                                purchasePrice = selectedCell.adjustedOfferPrice,
-                                                interestRatePct = selectedCell.adjustedRatePct,
-                                            )
-                                    },
-                                    onUpdateDeal = { transform -> deal = transform(deal) },
-                                )
-                            WorkbenchDeck.REHAB_SCOPE ->
-                                RehabScopeScreen(
-                                    rehabTotal = deal.rehabCost,
-                                    items = rehabItems,
-                                    onAddItem = { cat, title, cost, qty, notes ->
-                                        val next =
-                                            rehabItems +
-                                                RehabLineItem(
-                                                    id = "item-${rehabItems.size + 1}",
-                                                    dealId = deal.id,
-                                                    category = cat,
-                                                    title = title,
-                                                    estimatedCost = cost,
-                                                    quantity = qty,
-                                                    notes = notes,
-                                                )
-                                        rehabItems = next
-                                        deal = deal.copy(rehabCost = next.sumOf { it.lineTotal })
-                                    },
-                                    onToggleDone = {},
-                                    onDeleteItem = {},
-                                )
-                            WorkbenchDeck.BRRRR_DEBT ->
-                                BrrrrDebtScreen(
-                                    deal = deal,
-                                    metrics = metrics,
-                                    taxPresets = SampleDeals.defaultTaxPresets(),
-                                    onApplyTaxPreset = {},
-                                    onUpdateDeal = { transform -> deal = transform(deal) },
-                                )
-                            WorkbenchDeck.PIPELINE -> Unit
-                        }
-                    }
-                }
-            }
+            WorkbenchTestHarness()
         }
 
         composeRule.onNodeWithTag("kpi_noi").assertIsDisplayed()
@@ -155,7 +74,7 @@ class YieldHawkUiTest {
     }
 
     @Test
-    fun proSettingsSheet_togglesDebugProPreview() {
+    fun proSettingsContent_togglesDebugProPreview() {
         composeRule.setContent {
             var debugPro by remember { mutableStateOf(false) }
             val entitlement =
@@ -164,11 +83,11 @@ class YieldHawkUiTest {
                     isDebugPreview = debugPro,
                 )
             YieldHawkTheme {
-                ProSettingsSheet(
+                ProSettingsContent(
                     entitlement = entitlement,
                     cloudSync = CloudSyncState(),
                     dynamicColorEnabled = false,
-                    onPurchasePlan = { _, _ -> },
+                    onChoosePlan = {},
                     onRestorePurchases = {},
                     onToggleDebugPro = { debugPro = it },
                     onSignInGoogle = {},
@@ -178,13 +97,13 @@ class YieldHawkUiTest {
                     onExportJsonBackup = {},
                     onImportJsonBackup = {},
                     onOpenPrivacyPolicy = {},
-                    onDismiss = {},
                 )
             }
         }
 
         composeRule.onNodeWithTag("switch_debug_pro").performScrollTo().performClick()
-        composeRule.onNodeWithText("Pro Preview Active (Debug/Test)").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_entitlement_status").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Pro Preview Active (Debug/Test)").assertIsDisplayed()
     }
 
     @Test
@@ -211,7 +130,7 @@ class YieldHawkUiTest {
     }
 
     @Test
-    fun rehabDialog_allowsAddingCustomLineItem() {
+    fun rehabScopeScreen_addsPresetAndUpdatesTotal() {
         composeRule.setContent {
             var items by remember { mutableStateOf(emptyList<RehabLineItem>()) }
             YieldHawkTheme {
@@ -237,9 +156,87 @@ class YieldHawkUiTest {
             }
         }
 
-        composeRule.onNodeWithTag("btn_add_rehab_item").performClick()
-        composeRule.onNodeWithTag("input_rehab_title").performTextInput("Main Sewer Line")
-        composeRule.onNodeWithTag("btn_save_rehab_item").performClick()
-        composeRule.onNodeWithText("Main Sewer Line").assertIsDisplayed()
+        composeRule.onNodeWithTag("chip_preset_roof").performClick()
+        composeRule.onNodeWithText("Architectural Roof").assertIsDisplayed()
+        composeRule.onNodeWithText("$9,500").assertIsDisplayed()
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun WorkbenchTestHarness() {
+    val sampleDeal = SampleDeals.defaultDeals().first()
+    val sampleRehab = SampleDeals.defaultRehabItems().filter { it.dealId == sampleDeal.id }
+    var deal by remember { mutableStateOf(sampleDeal) }
+    var rehabItems by remember { mutableStateOf(sampleRehab) }
+    var deck by remember { mutableStateOf(WorkbenchDeck.MATRIX) }
+    var mode by remember { mutableStateOf(HeatmapMetricMode.DSCR) }
+    val metrics = UnderwritingEngine.computeMetrics(deal)
+    val matrix = UnderwritingEngine.computeSensitivityMatrix(deal)
+    var selectedCell by remember { mutableStateOf(matrix.rows[2][2]) }
+    val dealsList = listOf(DealWithDetails(deal, rehabItems, metrics))
+
+    YieldHawkTheme {
+        Surface(modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                TopKpiStrip(
+                    activeDeal = deal,
+                    metrics = metrics,
+                    deals = dealsList,
+                    activeDeck = deck,
+                    isPro = false,
+                    onSelectDeal = {},
+                    onSelectDeck = { deck = it },
+                    onOpenAi = {},
+                    onOpenCompare = {},
+                    onOpenSettings = {},
+                )
+                when (deck) {
+                    WorkbenchDeck.MATRIX ->
+                        MatrixWorkbenchScreen(
+                            deal = deal,
+                            metrics = metrics,
+                            matrix = matrix,
+                            selectedCell = selectedCell,
+                            heatmapMode = mode,
+                            onSelectHeatmapMode = { mode = it },
+                            onSelectCell = { selectedCell = it },
+                            onApplyCell = {},
+                            onUpdateDeal = { transform -> deal = transform(deal) },
+                        )
+                    WorkbenchDeck.REHAB_SCOPE ->
+                        RehabScopeScreen(
+                            rehabTotal = deal.rehabCost,
+                            items = rehabItems,
+                            onAddItem = { cat, title, cost, qty, notes ->
+                                val next =
+                                    rehabItems +
+                                        RehabLineItem(
+                                            id = "item-${rehabItems.size + 1}",
+                                            dealId = deal.id,
+                                            category = cat,
+                                            title = title,
+                                            estimatedCost = cost,
+                                            quantity = qty,
+                                            notes = notes,
+                                        )
+                                rehabItems = next
+                                deal = deal.copy(rehabCost = next.sumOf { it.lineTotal })
+                            },
+                            onToggleDone = {},
+                            onDeleteItem = {},
+                        )
+                    WorkbenchDeck.BRRRR_DEBT ->
+                        BrrrrDebtScreen(
+                            deal = deal,
+                            metrics = metrics,
+                            taxPresets = SampleDeals.defaultTaxPresets(),
+                            onApplyTaxPreset = {},
+                            onUpdateDeal = { transform -> deal = transform(deal) },
+                        )
+                    WorkbenchDeck.PIPELINE -> Unit
+                }
+            }
+        }
     }
 }

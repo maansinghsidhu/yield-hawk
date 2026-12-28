@@ -35,6 +35,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -190,7 +191,8 @@ fun AiAnalyzerSheet(
             onSelectImage(uri)
         }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -354,7 +356,8 @@ fun CompareDealsSheet(
 ) {
     val topFour = deals.take(4)
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
         Column(
             modifier =
                 Modifier
@@ -488,56 +491,92 @@ fun ProSettingsSheet(
 ) {
     val activity = LocalContext.current as? Activity
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .semantics { testTagsAsResourceId = true },
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.settings_title),
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        ProSettingsContent(
+            entitlement = entitlement,
+            cloudSync = cloudSync,
+            dynamicColorEnabled = dynamicColorEnabled,
+            onChoosePlan = { plan -> if (activity != null) onPurchasePlan(activity, plan) },
+            onRestorePurchases = onRestorePurchases,
+            onToggleDebugPro = onToggleDebugPro,
+            onSignInGoogle = onSignInGoogle,
+            onSignOutGoogle = onSignOutGoogle,
+            onSyncNow = onSyncNow,
+            onToggleDynamicColor = onToggleDynamicColor,
+            onExportJsonBackup = onExportJsonBackup,
+            onImportJsonBackup = onImportJsonBackup,
+            onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+        )
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+fun ProSettingsContent(
+    entitlement: EntitlementState,
+    cloudSync: CloudSyncState,
+    dynamicColorEnabled: Boolean,
+    onChoosePlan: (BillingPlan) -> Unit,
+    onRestorePurchases: () -> Unit,
+    onToggleDebugPro: (Boolean) -> Unit,
+    onSignInGoogle: () -> Unit,
+    onSignOutGoogle: () -> Unit,
+    onSyncNow: () -> Unit,
+    onToggleDynamicColor: (Boolean) -> Unit,
+    onExportJsonBackup: () -> Unit,
+    onImportJsonBackup: () -> Unit,
+    onOpenPrivacyPolicy: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        EntitlementStatusBanner(entitlement = entitlement)
+        entitlement.offers.forEach { offer ->
+            ProOfferRowCard(
+                offer = offer,
+                onChoose = { onChoosePlan(offer.plan) },
             )
-            EntitlementStatusBanner(entitlement = entitlement)
-            entitlement.offers.forEach { offer ->
-                ProOfferRowCard(
-                    offer = offer,
-                    onChoose = { if (activity != null) onPurchasePlan(activity, offer.plan) },
-                )
-            }
-            OutlinedButton(
-                onClick = onRestorePurchases,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_restore_purchases"),
-            ) {
-                Text(stringResource(R.string.btn_restore_purchases))
-            }
-            DebugProPreviewToggleRow(
-                checked = entitlement.isDebugPreview,
-                onCheckedChange = onToggleDebugPro,
-            )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            CloudSyncSection(
-                cloudSync = cloudSync,
-                onSignInGoogle = onSignInGoogle,
-                onSignOutGoogle = onSignOutGoogle,
-                onSyncNow = onSyncNow,
-            )
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            AppearanceBackupSection(
-                dynamicColorEnabled = dynamicColorEnabled,
-                onToggleDynamicColor = onToggleDynamicColor,
-                onExportJsonBackup = onExportJsonBackup,
-                onImportJsonBackup = onImportJsonBackup,
-                onOpenPrivacyPolicy = onOpenPrivacyPolicy,
-            )
-            Spacer(modifier = Modifier.padding(bottom = 12.dp))
         }
+        OutlinedButton(
+            onClick = onRestorePurchases,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_restore_purchases"),
+        ) {
+            Text(stringResource(R.string.btn_restore_purchases))
+        }
+        DebugProPreviewToggleRow(
+            checked = entitlement.isDebugPreview,
+            onCheckedChange = onToggleDebugPro,
+        )
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        CloudSyncSection(
+            cloudSync = cloudSync,
+            onSignInGoogle = onSignInGoogle,
+            onSignOutGoogle = onSignOutGoogle,
+            onSyncNow = onSyncNow,
+        )
+        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        AppearanceBackupSection(
+            dynamicColorEnabled = dynamicColorEnabled,
+            onToggleDynamicColor = onToggleDynamicColor,
+            onExportJsonBackup = onExportJsonBackup,
+            onImportJsonBackup = onImportJsonBackup,
+            onOpenPrivacyPolicy = onOpenPrivacyPolicy,
+        )
+        Spacer(modifier = Modifier.padding(bottom = 12.dp))
     }
 }
 
