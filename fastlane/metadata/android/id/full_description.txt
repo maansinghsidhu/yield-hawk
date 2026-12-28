@@ -1,0 +1,12 @@
+YieldHawk adalah aplikasi kalkulator real estate profesional dan underwriter BRRRR yang dirancang khusus untuk investor properti modern. Hitung Cash-on-Cash, DSCR, NOI, Cap Rate, dan analisis sensitivitas suku bunga secara real-time tanpa memerlukan koneksi internet.
+
+Fitur Utama:
+- Kalkulator BRRRR & Arus Kas Lengkap dengan jadwal amortisasi 5 tahun.
+- Matriks Stres Suku Bunga & Penawaran 2D untuk menguji keamanan pinjaman.
+- Analisis Lingkup Renovasi offline dengan preset perdagangan cepat.
+- Pipa Properti (Pipeline) dengan dukungan Multi-Properti dan Widget Layar Utama.
+- Ekspor Memo Investasi PDF & CSV Profesional.
+- Dukungan AI Listing & Penawaran opsional dengan Gemini 2.5 Flash.
+- 100% Berfokus pada Privasi & Bekerja Offline (Penyimpanan lokal Room DB).
+
+Unduh YieldHawk sekarang dan buat keputusan investasi properti yang akurat!

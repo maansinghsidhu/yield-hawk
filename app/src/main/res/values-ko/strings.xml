@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">기관 임대 및 BRRRR 타당성 분석</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">신규 딜</string>
+    <string name="shortcut_new_deal_long">신규 BRRRR 부동산 딜</string>
+    <string name="shortcut_matrix_short">스트레스 매트릭스</string>
+    <string name="shortcut_matrix_long">DSCR 스트레스 매트릭스 열기</string>
+    <string name="widget_name">YieldHawk 주요 딜</string>
+    <string name="widget_description">현금 대비 현금 수익률 및 DSCR 기준 상위 3개 임대 딜 추적</string>
+    <string name="widget_header_title">YieldHawk 파이프라인</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">YieldHawk를 열고 첫 번째 임대 딜을 타당성 분석하세요.</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">매트릭스</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">수리</string>
+    <string name="deck_pipeline">파이프라인</string>
+    <string name="kpi_noi">연간 순영업소득(NOI)</string>
+    <string name="kpi_cap_rate">자본환원율(Cap Rate)</string>
+    <string name="kpi_coc">현금/현금 수익률</string>
+    <string name="kpi_dscr">채무상환비율(DSCR)</string>
+    <string name="dscr_safe">안전</string>
+    <string name="dscr_watch">주의</string>
+    <string name="dscr_risk">위험</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">무료</string>
+    <string name="cd_ai_import">AI 매물 &amp; 입찰 분석기</string>
+    <string name="cd_compare_deals">딜 비교</string>
+    <string name="cd_settings_pro">프로 &amp; 설정</string>
+    <string name="cd_switch_deal">활성 딜 전환</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">2D 금리 대 매수가 스트레스 매트릭스</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">금리 변동</string>
+    <string name="heatmap_axis_offer">매수가 변동</string>
+    <string name="heatmap_legend_safe">안전 (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">주의 (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">위험 (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">매수가 %1$s (%2$s)</string>
+    <string name="heatmap_selected_metrics">월 현금흐름: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">시나리오 적용</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR &amp; 현금흐름 슬라이더 덱</string>
+    <string name="label_purchase_price">매매가</string>
+    <string name="label_arv">수리 후 가치 (ARV)</string>
+    <string name="label_rehab_budget">수리 예산</string>
+    <string name="label_monthly_rent">월 총 임대료</string>
+    <string name="label_interest_rate">대출 금리</string>
+    <string name="label_refi_ltv">대환대출 LTV</string>
+    <string name="label_vacancy">공실률</string>
+    <string name="label_down_payment">계약금</string>
+    <string name="card_brrrr_summary">BRRRR 대환 현금화 요약</string>
+    <string name="label_refi_loan">대환 대출금</string>
+    <string name="label_refi_cash_out">대환 현금화</string>
+    <string name="label_cash_left">딜에 남은 현금</string>
+    <string name="label_monthly_cf">월 현금흐름</string>
+    <string name="badge_infinite_return">무한 수익률</string>
+    <string name="cd_decrease_value">값 감소</string>
+    <string name="cd_increase_value">값 증가</string>
+    <string name="dialog_edit_value_title">%1$s 편집</string>
+    <string name="btn_cancel">취소</string>
+    <string name="btn_save">저장</string>
+    <string name="btn_delete">삭제</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">지역 세금 &amp; 운영비 프리셋</string>
+    <string name="section_income_opex">수입 &amp; 운영비</string>
+    <string name="label_other_income">기타 월 수입</string>
+    <string name="label_annual_tax">연간 재산세</string>
+    <string name="label_annual_insurance">연간 화재보험</string>
+    <string name="label_monthly_hoa">월 주택관리조합(HOA)비</string>
+    <string name="label_capex_pct" formatted="false">자본적지출(CapEx) 예비비 %</string>
+    <string name="label_mgmt_pct" formatted="false">자산관리 수수료 %</string>
+    <string name="label_maint_pct" formatted="false">유지보수비 %</string>
+    <string name="section_debt_refi">인수 부채 &amp; 대환대출 조건</string>
+    <string name="label_loan_term">대출 기간 (년)</string>
+    <string name="label_closing_costs">매수 부대비용</string>
+    <string name="label_holding_costs">수리 기간 보유비용</string>
+    <string name="label_refi_rate">대환 금리</string>
+    <string name="label_refi_term">대환 기간 (년)</string>
+    <string name="label_refi_closing">대환 부대비용</string>
+    <string name="label_post_refi_dscr">대환 후 DSCR</string>
+    <string name="label_post_refi_cf">대환 후 월 현금흐름</string>
+    <string name="label_total_cash_in">총 투자 현금</string>
+    <string name="section_amortization">5년 상환 스케줄</string>
+    <string name="amort_col_year">년차</string>
+    <string name="amort_col_principal">원금</string>
+    <string name="amort_col_interest">이자</string>
+    <string name="amort_col_balance">잔금</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">총 수리 범위</string>
+    <string name="rehab_item_count">항목 %1$d개</string>
+    <string name="btn_add_rehab_item">항목 추가</string>
+    <string name="rehab_quick_presets">빠른 현장 점검 프리셋</string>
+    <string name="rehab_filter_all">전체</string>
+    <string name="rehab_empty_title">등록된 수리 항목 없음</string>
+    <string name="rehab_empty_body">지하에서 오프라인으로 수리를 세분화하려면 항목 추가 또는 위의 공종 프리셋을 탭하세요.</string>
+    <string name="dialog_add_rehab_title">수리 항목 추가</string>
+    <string name="hint_rehab_title">공사 내용 (예: 건축용 지붕)</string>
+    <string name="hint_rehab_cost">예상 단가 ($)</string>
+    <string name="hint_rehab_qty">수량</string>
+    <string name="hint_rehab_notes">시공사 메모 (선택사항)</string>
+    <string name="cd_delete_item">수리 항목 삭제</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">딜 파이프라인 &amp; 내보내기</string>
+    <string name="pipeline_count_free">무료 저장 딜 %1$d / 5개</string>
+    <string name="pipeline_count_pro">저장된 딜 %1$d개 (프로 무제한)</string>
+    <string name="btn_new_deal">신규 딜</string>
+    <string name="btn_ai_import">AI 가져오기</string>
+    <string name="btn_compare_4">비교 (4)</string>
+    <string name="btn_share_snapshot">스냅샷 공유</string>
+    <string name="btn_export_csv">CSV 내보내기</string>
+    <string name="btn_export_pdf">PDF 메모</string>
+    <string name="btn_pin_deal">위젯에 고정</string>
+    <string name="dialog_new_deal_title">타당성 분석 딜 생성</string>
+    <string name="hint_deal_title">부동산 이름 (예: 오크리지 듀플렉스)</string>
+    <string name="hint_deal_address">도로명 주소</string>
+    <string name="hint_purchase_price">매매가 ($)</string>
+    <string name="hint_monthly_rent">월 총 임대료 ($)</string>
+    <string name="hint_arv">수리 후 가치 ($)</string>
+    <string name="dialog_delete_deal_title">%1$s 딜을 삭제하시겠습니까?</string>
+    <string name="dialog_delete_deal_body">로컬 저장소에서 딜과 세부 수리 범위가 영구적으로 삭제됩니다.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini 매물 &amp; 입찰 분석기</string>
+    <string name="ai_sheet_subtitle">gemini-2.5-flash 또는 오프라인 휴리스틱을 사용하여 임대료 명세서, 세금, HOA 및 수리 범위를 추출합니다.</string>
+    <string name="hint_ai_input">MLS 매물 텍스트, 질로우 요약 또는 시공사 입찰 메모를 붙여넣으세요...</string>
+    <string name="btn_pick_bid_photo">입찰 사진 첨부</string>
+    <string name="btn_clear_photo">사진 제거</string>
+    <string name="btn_analyze_listing">매물 분석</string>
+    <string name="ai_analyzing">가정 분석 중...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">오프라인 휴리스틱</string>
+    <string name="ai_risk_flags_title">타당성 분석 위험 요소</string>
+    <string name="btn_import_ai_deal">분석을 바탕으로 딜 생성</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">4개 부동산 비교 매트릭스</string>
+    <string name="compare_pro_gate_title">4개 딜 동시 비교는 프로 전용 기능입니다</string>
+    <string name="compare_pro_gate_body">YieldHawk Pro를 잠금 해제하여 최대 4개 부동산의 자본환원율, 현금 대비 현금 수익률, DSCR, 대환 후 남은 현금을 동시에 비교하세요.</string>
+    <string name="btn_unlock_pro">프로 플랜 보기</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk 프로 &amp; 터미널 설정</string>
+    <string name="settings_pro_active">YieldHawk 프로 활성화됨</string>
+    <string name="settings_pro_preview_active">프로 미리보기 활성화됨 (디버그/테스트)</string>
+    <string name="settings_free_active">무료 오프라인 에디션</string>
+    <string name="badge_best_value">최고 가치</string>
+    <string name="btn_subscribe_choose">선택</string>
+    <string name="btn_restore_purchases">구매 복원</string>
+    <string name="label_debug_pro_preview">디버그 / 테스트 프로 미리보기</string>
+    <string name="desc_debug_pro_preview">오프라인 QA 및 검증을 위해 프로 기능을 로컬에서 시뮬레이션</string>
+    <string name="section_cloud_sync">선택적 다기기 딜룸</string>
+    <string name="desc_cloud_sync_signed_out">Google로 로그인하여 테넌트 격리된 클라우드 Firestore에 딜을 백업하세요.</string>
+    <string name="desc_cloud_sync_signed_in">%1$s(으)로 로그인됨</string>
+    <string name="btn_google_signin">Google로 로그인</string>
+    <string name="btn_sync_now">지금 동기화</string>
+    <string name="btn_sign_out">로그아웃</string>
+    <string name="section_appearance_backup">화면 테마 &amp; 휴대용 백업</string>
+    <string name="label_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="desc_dynamic_color">배경화면에 색상 맞춤 (끔 시 시그니처 터미널 테마 사용)</string>
+    <string name="btn_export_json">JSON 백업 내보내기</string>
+    <string name="btn_import_json">JSON 백업 가져오기</string>
+    <string name="btn_privacy_policy">개인정보 처리방침</string>
+    <string name="pro_feature_list">Gemini 2.5 Flash 매물 및 입찰 AI, 브랜드 PDF 투자 메모, 4개 부동산 비교, 무제한 딜 및 다기기 동기화가 포함됩니다.</string>
+</resources>

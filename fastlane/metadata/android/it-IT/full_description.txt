@@ -1,0 +1,4 @@
+YieldHawk
+Analizzatore Immobiliare &amp; BRRRR
+YieldHawk è un terminale Android offline-first per la valutazione immobiliare, sviluppato con Jetpack Compose e Material 3. Sottoponi a stress test i tassi di capitalizzazione, il ritorno Cash-on-Cash, la liquidità di rifinanziamento BRRRR e i rapporti DSCR durante i sopralluoghi, anche nei seminterrati senza campo.
+YieldHawk offre agli investitori immobiliari la precisione di calcolo istituzionale direttamente sul proprio dispositivo mobile. Con una matrice di sensibilità 2D tra tassi e offerte, piani di ammortamento completi, computo metrico di ristrutturazione offline e sincronizzazione Cloud Firestore sicura, YieldHawk ti assicura di non perdere mai un affare redditizio.

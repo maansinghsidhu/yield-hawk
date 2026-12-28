@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">Subscrição de Aluguel Institucional e BRRRR</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">Novo Negócio</string>
+    <string name="shortcut_new_deal_long">Novo Negócio Imobiliário BRRRR</string>
+    <string name="shortcut_matrix_short">Matriz de Estresse</string>
+    <string name="shortcut_matrix_long">Abrir Matriz de Estresse DSCR</string>
+    <string name="widget_name">Melhores Negócios YieldHawk</string>
+    <string name="widget_description">Acompanha seus 3 principais negócios de aluguel por CoC e DSCR</string>
+    <string name="widget_header_title">Pipeline YieldHawk</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">Abra o YieldHawk para avaliar seu primeiro negócio de aluguel.</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">Matriz</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">Reforma</string>
+    <string name="deck_pipeline">Pipeline</string>
+    <string name="kpi_noi">NOI / ANO</string>
+    <string name="kpi_cap_rate">CAP RATE</string>
+    <string name="kpi_coc">DINHEIRO / DINHEIRO</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">SEGURO</string>
+    <string name="dscr_watch">ATENÇÃO</string>
+    <string name="dscr_risk">RISCO</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRÁTIS</string>
+    <string name="cd_ai_import">Analisador de Anúncios e IA &amp; Propostas</string>
+    <string name="cd_compare_deals">Comparar Negócios</string>
+    <string name="cd_settings_pro">Pro e Ajustes</string>
+    <string name="cd_switch_deal">Trocar Negócio Ativo</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">Matriz de Estresse 2D Taxa vs. Oferta</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">Compensação de Taxa</string>
+    <string name="heatmap_axis_offer">Compensação de Oferta</string>
+    <string name="heatmap_legend_safe">Seguro (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">Atenção (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">Perigo (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">Oferta %1$s a %2$s</string>
+    <string name="heatmap_selected_metrics">CF Mensal: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">Aplicar Cenário</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">Painel Deslizante BRRRR e Fluxo de Caixa</string>
+    <string name="label_purchase_price">Preço de Compra</string>
+    <string name="label_arv">Valor Pós-Reparo (ARV)</string>
+    <string name="label_rehab_budget">Orçamento de Reforma</string>
+    <string name="label_monthly_rent">Aluguel Bruto Mensal</string>
+    <string name="label_interest_rate">Taxa de Juros</string>
+    <string name="label_refi_ltv">LTV de Refinanciamento</string>
+    <string name="label_vacancy">Taxa de Vacância</string>
+    <string name="label_down_payment">Entrada</string>
+    <string name="card_brrrr_summary">Resumo de Caixa Retirado BRRRR</string>
+    <string name="label_refi_loan">Empréstimo Refinanciado</string>
+    <string name="label_refi_cash_out">Caixa Retirado Refinanciamento</string>
+    <string name="label_cash_left">Caixa Restante no Negócio</string>
+    <string name="label_monthly_cf">Fluxo de Caixa Mensal</string>
+    <string name="badge_infinite_return">RETORNO INFINITO</string>
+    <string name="cd_decrease_value">Diminuir valor</string>
+    <string name="cd_increase_value">Aumentar valor</string>
+    <string name="dialog_edit_value_title">Editar %1$s</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_save">Salvar</string>
+    <string name="btn_delete">Excluir</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">Predefinições Regionais de Impostos e OpEx</string>
+    <string name="section_income_opex">Receitas e Despesas Operacionais</string>
+    <string name="label_other_income">Outras Receitas Mensais</string>
+    <string name="label_annual_tax">Imposto Predial Anual</string>
+    <string name="label_annual_insurance">Seguro Anual</string>
+    <string name="label_monthly_hoa">Taxas HOA Mensais</string>
+    <string name="label_capex_pct" formatted="false">% Reserva CapEx</string>
+    <string name="label_mgmt_pct" formatted="false">% Adm. de Propriedade</string>
+    <string name="label_maint_pct" formatted="false">% Manutenção</string>
+    <string name="section_debt_refi">Dívida de Aquisição e Termos de Refinanciamento</string>
+    <string name="label_loan_term">Prazo do Empréstimo (Anos)</string>
+    <string name="label_closing_costs">Custos de Fechamento da Compra</string>
+    <string name="label_holding_costs">Custos de Manutenção da Reforma</string>
+    <string name="label_refi_rate" formatted="false">Taxa de Refinanciamento (%)</string>
+    <string name="label_refi_term">Prazo de Refinanciamento (Anos)</string>
+    <string name="label_refi_closing">Custos de Fechamento do Refinanciamento</string>
+    <string name="label_post_refi_dscr">DSCR Pós-Refinanciamento</string>
+    <string name="label_post_refi_cf">Fluxo Mensal Pós-Refinanciamento</string>
+    <string name="label_total_cash_in">Capital Total Investido</string>
+    <string name="section_amortization">Cronograma de Amortização de 5 Anos</string>
+    <string name="amort_col_year">Ano</string>
+    <string name="amort_col_principal">Principal</string>
+    <string name="amort_col_interest">Juros</string>
+    <string name="amort_col_balance">Saldo</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">Escopo Total de Reforma</string>
+    <string name="rehab_item_count">%1$d itens</string>
+    <string name="btn_add_rehab_item">Adicionar Item</string>
+    <string name="rehab_quick_presets">Predefinições Rápidas de Vistoria</string>
+    <string name="rehab_filter_all">Todos</string>
+    <string name="rehab_empty_title">Sem Itens de Reforma</string>
+    <string name="rehab_empty_body">Toque em Adicionar Item ou em uma predefinição acima para detalhar reparos offline em porões.</string>
+    <string name="dialog_add_rehab_title">Adicionar Item de Reforma</string>
+    <string name="hint_rehab_title">Descrição do escopo (ex. Telhado Arquitetônico)</string>
+    <string name="hint_rehab_cost">Custo unitário estimado ($)</string>
+    <string name="hint_rehab_qty">Qtd</string>
+    <string name="hint_rehab_notes">Notas do empreiteiro (opcional)</string>
+    <string name="cd_delete_item">Excluir item de reforma</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">Pipeline de Negócios e Exportações</string>
+    <string name="pipeline_count_free">%1$d / 5 Negócios Gratuitos Salvos</string>
+    <string name="pipeline_count_pro">%1$d Negócios Salvos (Pro Ilimitado)</string>
+    <string name="btn_new_deal">Novo Negócio</string>
+    <string name="btn_ai_import">Importar IA</string>
+    <string name="btn_compare_4">Comparar (4)</string>
+    <string name="btn_share_snapshot">Compartilhar Instantâneo</string>
+    <string name="btn_export_csv">Exportar CSV</string>
+    <string name="btn_export_pdf">Memorando PDF</string>
+    <string name="btn_pin_deal">Fixar no Widget</string>
+    <string name="dialog_new_deal_title">Criar Negócio de Investimento</string>
+    <string name="hint_deal_title">Nome da Propriedade (ex. Duplex Oakridge)</string>
+    <string name="hint_deal_address">Endereço</string>
+    <string name="hint_purchase_price">Preço de Compra ($)</string>
+    <string name="hint_monthly_rent">Aluguel Bruto Mensal ($)</string>
+    <string name="hint_arv">Valor Pós-Reparo ($)</string>
+    <string name="dialog_delete_deal_title">Excluir %1$s?</string>
+    <string name="dialog_delete_deal_body">Isso remove permanentemente o negócio e seu escopo de reforma detalhado do armazenamento local.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Analisador de Anúncios e IA Gemini</string>
+    <string name="ai_sheet_subtitle">Extraia aluguéis, impostos, HOA e escopo de reforma usando gemini-2.5-flash ou heurísticas offline.</string>
+    <string name="hint_ai_input">Cole o texto do anúncio MLS, resumo do Zillow ou notas de proposta do empreiteiro...</string>
+    <string name="btn_pick_bid_photo">Anexar Foto da Proposta</string>
+    <string name="btn_clear_photo">Remover Foto</string>
+    <string name="btn_analyze_listing">Analisar Anúncio</string>
+    <string name="ai_analyzing">Analisando premissas...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">Heurística Offline</string>
+    <string name="ai_risk_flags_title">Indicadores de Risco de Investimento</string>
+    <string name="btn_import_ai_deal">Criar Negócio a partir da Análise</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">Matriz de Comparação de 4 Propriedades</string>
+    <string name="compare_pro_gate_title">A Comparação de 4 Negócios é Pro</string>
+    <string name="compare_pro_gate_body">Desbloqueie o YieldHawk Pro para comparar Cap Rate, Cash-on-Cash, DSCR e Caixa Restante BRRRR em até 4 propriedades simultaneamente.</string>
+    <string name="btn_unlock_pro">Ver Planos Pro</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro e Configurações de Terminal</string>
+    <string name="settings_pro_active">YieldHawk Pro Ativo</string>
+    <string name="settings_pro_preview_active">Pré-visualização Pro Ativa (Depuração/Teste)</string>
+    <string name="settings_free_active">Edição Gratuita Offline</string>
+    <string name="badge_best_value">MELHOR VALOR</string>
+    <string name="btn_subscribe_choose">Escolher</string>
+    <string name="btn_restore_purchases">Restaurar Compras</string>
+    <string name="label_debug_pro_preview">Depurar / Testar Pré-visualização Pro</string>
+    <string name="desc_debug_pro_preview">Simular recursos Pro localmente para QA e verificação offline</string>
+    <string name="section_cloud_sync">Sala de Negócios Multi-Dispositivo Opcional</string>
+    <string name="desc_cloud_sync_signed_out">Entre com o Google para fazer backup de negócios no Cloud Firestore isolado por inquilino.</string>
+    <string name="desc_cloud_sync_signed_in">Conectado como %1$s</string>
+    <string name="btn_google_signin">Entrar com o Google</string>
+    <string name="btn_sync_now">Sincronizar Agora</string>
+    <string name="btn_sign_out">Sair</string>
+    <string name="section_appearance_backup">Aparência e Backups Portáteis</string>
+    <string name="label_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="desc_dynamic_color">Adaptar paleta ao papel de parede (desativado usa tema de terminal distintivo)</string>
+    <string name="btn_export_json">Exportar Backup JSON</string>
+    <string name="btn_import_json">Importar Backup JSON</string>
+    <string name="btn_privacy_policy">Política de Privacidade</string>
+    <string name="pro_feature_list">Inclui IA de Anúncios e Propostas Gemini 2.5 Flash, Memoriais de Investimento em PDF com marca, comparação de 4 propriedades, negócios ilimitados e sincronização multi-dispositivo.</string>
+</resources>

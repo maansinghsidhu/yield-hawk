@@ -1,0 +1,6 @@
+Lanzamiento inicial de YieldHawk v1.0.0:
+- Matriz de estrés 2D DSCR y Cash-on-Cash interactiva en Canvas
+- Motor completo de refinanciación BRRRR, NOI, CapRate y amortización a 5 años
+- Constructor de presupuesto de reforma detallado sin conexión
+- Widget de pantalla de inicio Top-3 y objetivo compartido de Android
+- YieldHawk Pro con análisis de listados Gemini 2.5 Flash, memorandos PDF y sincronización opcional en la nube

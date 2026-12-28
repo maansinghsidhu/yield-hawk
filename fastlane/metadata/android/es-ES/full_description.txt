@@ -1,0 +1,12 @@
+YieldHawk convierte su teléfono en una terminal institucional de bienes raíces. Analice flujos de efectivo en segundos, pruebe escenarios de tasas de interés antes de ofertar y detalle presupuestos de reforma en sótanos sin señal.
+
+CARACTERÍSTICAS PRINCIPALES (100% FUERA DE LÍNEA):
+• Matriz de Estrés 2D: Mapa de calor interactivo que colorea zonas seguras (DSCR >= 1.25x), de vigilancia (1.00-1.24x) y de peligro (< 1.00x) sobre tasas y ofertas.
+• Motor BRRRR Completo: NOI, Cap Rate, Retorno de Efectivo sobre Efectivo, DSCR, refinanciación y efectivo remanente.
+• Constructor de Reformas sin Conexión: Estimador móvil detallado para techos, HVAC, cocinas, baños y contingencias.
+• Amortización a 5 Años y Presupuestos Regionales.
+• Widget de Pantalla de Inicio y Compartir al instante vía CSV, JSON o PDF.
+
+YIELDHAWK PRO:
+• Analizador IA Gemini 2.5 Flash para listados y fotos de ofertas.
+• Memorandos de inversión PDF con marca y comparación de 4 propiedades.

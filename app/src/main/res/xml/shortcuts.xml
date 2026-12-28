@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_brrrr"
+        android:shortcutId="new_brrrr_deal"
+        android:shortcutLongLabel="@string/shortcut_new_deal_long"
+        android:shortcutShortLabel="@string/shortcut_new_deal_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.yieldhawk.MainActivity"
+            android:targetPackage="com.northfield.yieldhawk">
+            <extra
+                android:name="extra_open_mode"
+                android:value="new_deal" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_matrix"
+        android:shortcutId="dscr_stress_matrix"
+        android:shortcutLongLabel="@string/shortcut_matrix_long"
+        android:shortcutShortLabel="@string/shortcut_matrix_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.northfield.yieldhawk.MainActivity"
+            android:targetPackage="com.northfield.yieldhawk">
+            <extra
+                android:name="extra_open_mode"
+                android:value="matrix" />
+        </intent>
+    </shortcut>
+</shortcuts>

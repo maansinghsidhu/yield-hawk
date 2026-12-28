@@ -1,0 +1,12 @@
+YieldHawk transforme votre téléphone en terminal institutionnel d'investissement immobilier. Analysez la trésorerie en quelques secondes, testez les taux d'intérêt avant de faire une offre et détaillez les devis de rénovation dans les sous-sols sans réseau.
+
+FONCTIONNALITÉS PRINCIPALES (100% HORS LIGNE) :
+• Matrice de Stress 2D : Carte thermique interactive colorant les zones sûres (DSCR >= 1.25x), de surveillance (1.00-1.24x) et de danger (< 1.00x).
+• Moteur BRRRR Complet : NOI, Cap Rate, Rendement Cash-on-Cash, DSCR, refinancement et trésorerie restante.
+• Constructeur de Rénovation Hors Ligne : Estimateur mobile détaillé pour toiture, CVC, cuisine, salle de bains et réserves.
+• Amortissement sur 5 ans et préréglages régionaux.
+• Widget d'écran d'accueil et export instantané en CSV, JSON ou PDF.
+
+YIELDHAWK PRO :
+• Analyseur IA Gemini 2.5 Flash pour annonces et photos de devis.
+• Mémorandums d'investissement PDF personnalisés et comparaison de 4 biens.

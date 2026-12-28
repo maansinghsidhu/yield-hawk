@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">机构级租赁与 BRRRR 投资测算终端</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">新交易</string>
+    <string name="shortcut_new_deal_long">新建 BRRRR 房产交易</string>
+    <string name="shortcut_matrix_short">压力矩阵</string>
+    <string name="shortcut_matrix_long">打开 DSCR 压力矩阵</string>
+    <string name="widget_name">YieldHawk 优质交易</string>
+    <string name="widget_description">按现金回报率和 DSCR 追踪您排名前 3 的租赁交易</string>
+    <string name="widget_header_title">YieldHawk 交易漏斗</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">打开 YieldHawk 以测算您的第一笔租赁交易。</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">矩阵</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">装修</string>
+    <string name="deck_pipeline">漏斗</string>
+    <string name="kpi_noi">年净营业收入</string>
+    <string name="kpi_cap_rate">资本化率</string>
+    <string name="kpi_coc">现金回报率</string>
+    <string name="kpi_dscr">偿债备付率</string>
+    <string name="dscr_safe">安全</string>
+    <string name="dscr_watch">关注</string>
+    <string name="dscr_risk">高危</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">免费版</string>
+    <string name="cd_ai_import">AI 房源与报价分析器</string>
+    <string name="cd_compare_deals">对比交易</string>
+    <string name="cd_settings_pro">专业版与设置</string>
+    <string name="cd_switch_deal">切换当前交易</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">二维利率对报价压力矩阵</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">利率浮动</string>
+    <string name="heatmap_axis_offer">报价浮动</string>
+    <string name="heatmap_legend_safe">安全 (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">关注 (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">危险 (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">报价 %1$s 利率 %2$s</string>
+    <string name="heatmap_selected_metrics">月现金流: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">应用此方案</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR 与现金流滑块控制台</string>
+    <string name="label_purchase_price">购买价格</string>
+    <string name="label_arv">装修后估值 (ARV)</string>
+    <string name="label_rehab_budget">装修预算</string>
+    <string name="label_monthly_rent">每月总租金</string>
+    <string name="label_interest_rate">贷款利率</string>
+    <string name="label_refi_ltv">置换贷款 LTV</string>
+    <string name="label_vacancy">空置率</string>
+    <string name="label_down_payment">首付比例</string>
+    <string name="card_brrrr_summary">BRRRR 置换取现摘要</string>
+    <string name="label_refi_loan">置换贷款额</string>
+    <string name="label_refi_cash_out">置换现金提出</string>
+    <string name="label_cash_left">留置在交易中的现金</string>
+    <string name="label_monthly_cf">月现金流</string>
+    <string name="badge_infinite_return">无限回报率</string>
+    <string name="cd_decrease_value">减少数值</string>
+    <string name="cd_increase_value">增加数值</string>
+    <string name="dialog_edit_value_title">编辑 %1$s</string>
+    <string name="btn_cancel">取消</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_delete">删除</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">区域税费与运营成本预设</string>
+    <string name="section_income_opex">收入与运营支出</string>
+    <string name="label_other_income">其他月收入</string>
+    <string name="label_annual_tax">年房产税</string>
+    <string name="label_annual_insurance">年房屋保险</string>
+    <string name="label_monthly_hoa">月 HOA 物业费</string>
+    <string name="label_capex_pct" formatted="false">资本开支预留 %</string>
+    <string name="label_mgmt_pct" formatted="false">代管费 %</string>
+    <string name="label_maint_pct" formatted="false">维护费 %</string>
+    <string name="section_debt_refi">收购债务与置换条款</string>
+    <string name="label_loan_term">贷款期限 (年)</string>
+    <string name="label_closing_costs">买方过户费</string>
+    <string name="label_holding_costs">装修期持有成本</string>
+    <string name="label_refi_rate">置换利率</string>
+    <string name="label_refi_term">置换期限 (年)</string>
+    <string name="label_refi_closing">置换过户费</string>
+    <string name="label_post_refi_dscr">置换后 DSCR</string>
+    <string name="label_post_refi_cf">置换后月现金流</string>
+    <string name="label_total_cash_in">总投入现金</string>
+    <string name="section_amortization">5年摊还明细表</string>
+    <string name="amort_col_year">年分</string>
+    <string name="amort_col_principal">本金</string>
+    <string name="amort_col_interest">利息</string>
+    <string name="amort_col_balance">剩余本金</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">装修总范围</string>
+    <string name="rehab_item_count">%1$d 个明细项</string>
+    <string name="btn_add_rehab_item">添加项目</string>
+    <string name="rehab_quick_presets">快速验房预设</string>
+    <string name="rehab_filter_all">全部</string>
+    <string name="rehab_empty_title">暂无装修明细项</string>
+    <string name="rehab_empty_body">在地下室离线状态下，点击上方添加项目或工种预设来明细化维修项。</string>
+    <string name="dialog_add_rehab_title">添加装修明细项</string>
+    <string name="hint_rehab_title">施工描述 (例如：建筑屋顶)</string>
+    <string name="hint_rehab_cost">预计单价 ($)</string>
+    <string name="hint_rehab_qty">数量</string>
+    <string name="hint_rehab_notes">承包商备注 (可选)</string>
+    <string name="cd_delete_item">删除装修项目</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">交易漏斗与导出</string>
+    <string name="pipeline_count_free">已存免费交易 %1$d / 5个</string>
+    <string name="pipeline_count_pro">已存交易 %1$d 个 (专业版无限)</string>
+    <string name="btn_new_deal">新交易</string>
+    <string name="btn_ai_import">AI 导入</string>
+    <string name="btn_compare_4">对比 (4)</string>
+    <string name="btn_share_snapshot">分享快照</string>
+    <string name="btn_export_csv">导出 CSV</string>
+    <string name="btn_export_pdf">PDF 备忘录</string>
+    <string name="btn_pin_deal">固定至小组件</string>
+    <string name="dialog_new_deal_title">创建测算交易</string>
+    <string name="hint_deal_title">房产名称 (例如：橡树岭双拼)</string>
+    <string name="hint_deal_address">街道地址</string>
+    <string name="hint_purchase_price">购买价格 ($)</string>
+    <string name="hint_monthly_rent">每月总租金 ($)</string>
+    <string name="hint_arv">装修后估值 ($)</string>
+    <string name="dialog_delete_deal_title">删除 %1$s 吗？</string>
+    <string name="dialog_delete_deal_body">这将在本地存储中永久删除该交易及其所有装修明细。</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini 房源与报价分析器</string>
+    <string name="ai_sheet_subtitle">使用 gemini-2.5-flash 或离线启发式算法提取租金表、税费、HOA 及装修范围。</string>
+    <string name="hint_ai_input">粘贴 MLS 房源文本、Zillow 摘要或承包商报价备注...</string>
+    <string name="btn_pick_bid_photo">附加报价照片</string>
+    <string name="btn_clear_photo">移除照片</string>
+    <string name="btn_analyze_listing">分析房源</string>
+    <string name="ai_analyzing">正在分析投资假设...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">离线启发式</string>
+    <string name="ai_risk_flags_title">测算风险警示</string>
+    <string name="btn_import_ai_deal">根据分析创建交易</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">四房产对比矩阵</string>
+    <string name="compare_pro_gate_title">多房产侧边栏对比为专业版功能</string>
+    <string name="compare_pro_gate_body">解锁 YieldHawk Pro，同时横向对比最多 4 处房产的资本化率、现金回报率、DSCR 及置换留存现金。</string>
+    <string name="btn_unlock_pro">查看专业版方案</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk 专业版与终端设置</string>
+    <string name="settings_pro_active">YieldHawk 专业版已激活</string>
+    <string name="settings_pro_preview_active">专业版预览已激活 (调试/测试)</string>
+    <string name="settings_free_active">免费离线版</string>
+    <string name="badge_best_value">超值推荐</string>
+    <string name="btn_subscribe_choose">选择</string>
+    <string name="btn_restore_purchases">恢复购买</string>
+    <string name="label_debug_pro_preview">调试 / 测试专业版预览</string>
+    <string name="desc_debug_pro_preview">在本地模拟专业版功能以便进行离线 QA 与验证</string>
+    <string name="section_cloud_sync">可选的多设备交易协同库</string>
+    <string name="desc_cloud_sync_signed_out">使用 Google 登录，将交易备份至租户隔离的 Cloud Firestore。</string>
+    <string name="desc_cloud_sync_signed_in">已登录账号 %1$s</string>
+    <string name="btn_google_signin">使用 Google 登录</string>
+    <string name="btn_sync_now">立即同步</string>
+    <string name="btn_sign_out">退出登录</string>
+    <string name="section_appearance_backup">界面外观与便携备份</string>
+    <string name="label_dynamic_color">Material You 动态色彩</string>
+    <string name="desc_dynamic_color">根据壁纸调整调色板 (关闭则使用标志性终端主题)</string>
+    <string name="btn_export_json">导出 JSON 备份</string>
+    <string name="btn_import_json">导入 JSON 备份</string>
+    <string name="btn_privacy_policy">隐私政策</string>
+    <string name="pro_feature_list">包含 Gemini 2.5 Flash 房源与报价 AI、品牌化 PDF 投资备忘录、四房产对比、无限交易以及多设备同步。</string>
+</resources>

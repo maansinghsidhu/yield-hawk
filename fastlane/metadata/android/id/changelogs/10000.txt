@@ -1,0 +1,1 @@
+Rilis awal YieldHawk dengan dukungan kalkulator BRRRR offline, matriks stres DSCR, manajemen lingkup renovasi, widget layar utama, dan analisis AI Gemini 2.5 Flash opsional.

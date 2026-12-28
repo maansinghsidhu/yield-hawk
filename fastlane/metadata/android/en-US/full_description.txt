@@ -1,0 +1,19 @@
+Underwrite rental properties, BRRRR flips, and DSCR loans offline during walk-throughs—with zero ads and zero forced sign-up.
+
+YieldHawk turns your phone into an institutional real estate underwriting terminal. Inspect cash flow in seconds, stress-test interest rate spikes before making an offer, and itemize contractor rehab bids in basements with zero signal.
+
+KEY FREE FEATURES (100% OFFLINE):
+• 2D Rate vs. Offer Stress Matrix: Interactive sensitivity heatmap coloring safe DSCR (>= 1.25x), watch (1.00–1.24x), and danger (< 1.00x) zones across rate and offer-price offsets. Tap any cell to apply that scenario immediately.
+• Complete BRRRR & Rental Engine: Instant NOI, Cap Rate, Cash-on-Cash Return, DSCR, Refinance Loan, BRRRR Refi Cash-Out, Cash Left in Deal, and Infinite Return detection.
+• Offline Rehab Scope Builder: Line-by-line mobile estimator for roof, HVAC, kitchen, bath, flooring, electrical, plumbing, and contingency reserves synced live to your deal.
+• 5-Year Amortization & Regional Presets: Apply Midwest, Sunbelt, or High-Tax presets and inspect principal, interest, and balance curves.
+• Share Sheet & Glance Widget: Share listing URLs or text directly into YieldHawk, and track your Top 3 pipeline deals by Cash-on-Cash and DSCR on your home screen.
+• Instant CSV, JSON & Text Snapshots: Share clean deal breakdowns with partners and hard-money lenders.
+
+YIELDHAWK PRO:
+• Gemini 2.5 Flash Analyzer: Extract rent rolls, taxes, HOA fees, and itemized rehab lines from pasted MLS listings or contractor bid photos.
+• Branded PDF Investment Memos: Export lender-ready 1-page PDF memos with 5-year amortization and sensitivity matrices.
+• 4-Property Comparison Matrix & Unlimited Deals: Compare deals side-by-side and back up your deal room via optional Google Sign-In & Cloud Firestore.
+
+PRIVACY FIRST:
+Zero ads. Zero trackers. Zero mandatory accounts. Your deals live locally on your device unless you opt into cloud sync.

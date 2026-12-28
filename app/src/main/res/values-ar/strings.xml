@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">دراسة جدوى العقارات التأجيرية واستراتيجية BRRRR المؤسسية</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">صفقة جديدة</string>
+    <string name="shortcut_new_deal_long">صفقة عقار BRRRR جديدة</string>
+    <string name="shortcut_matrix_short">مصفوفة الضغط</string>
+    <string name="shortcut_matrix_long">فتح مصفوفة ضغط تغطية الدين (DSCR)</string>
+    <string name="widget_name">صفقات YieldHawk المميزة</string>
+    <string name="widget_description">تتبع أفضل 3 صفقات تأجير حسب العائد النقدي ونسبة تغطية الدين</string>
+    <string name="widget_header_title">خط صفقات YieldHawk</string>
+    <string name="widget_header_badge">أفضل 3</string>
+    <string name="widget_empty_state">افتح YieldHawk لدراسة جدوى عقارك التأجيري الأول.</string>
+    <string name="widget_coc_label">العائد النقدي %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">المصفوفة</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">الترميم</string>
+    <string name="deck_pipeline">الصفقات</string>
+    <string name="kpi_noi">صافي الدخل / سنة</string>
+    <string name="kpi_cap_rate">عائد الرسملة</string>
+    <string name="kpi_coc">العائد النقدي</string>
+    <string name="kpi_dscr">تغطية الدين (DSCR)</string>
+    <string name="dscr_safe">آمن</string>
+    <string name="dscr_watch">مراقبة</string>
+    <string name="dscr_risk">خطر</string>
+    <string name="pro_badge">برو</string>
+    <string name="free_badge">مجاني</string>
+    <string name="cd_ai_import">محلل العروض وإعلانات الذكاء الاصطناعي</string>
+    <string name="cd_compare_deals">مقارنة الصفقات</string>
+    <string name="cd_settings_pro">النسخة الاحترافية والإعدادات</string>
+    <string name="cd_switch_deal">تبديل الصفقة النشطة</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">مصفوفة ضغط سعر الفائدة مقابل العرض ثنائية الأبعاد</string>
+    <string name="heatmap_mode_dscr">تغطية الدين</string>
+    <string name="heatmap_mode_coc" formatted="false">العائد النقدي %</string>
+    <string name="heatmap_axis_rate">فرق سعر الفائدة</string>
+    <string name="heatmap_axis_offer">فرق العرض</string>
+    <string name="heatmap_legend_safe">آمن (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">مراقبة (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">خطر (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">عرض %1$s عند %2$s</string>
+    <string name="heatmap_selected_metrics">النقدي الشهري: %1$s · العائد النقدي: %2$s · تغطية الدين: %3$s</string>
+    <string name="btn_apply_scenario">تطبيق السيناريو</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">لوحة منزلقات التدفق النقدي و BRRRR</string>
+    <string name="label_purchase_price">سعر الشراء</string>
+    <string name="label_arv">القيمة بعد الترميم (ARV)</string>
+    <string name="label_rehab_budget">ميزانية الترميم</string>
+    <string name="label_monthly_rent">إجمالي الإيجار الشهري</string>
+    <string name="label_interest_rate">سعر الفائدة</string>
+    <string name="label_refi_ltv">نسبة القرض إلى القيمة لإعادة التمويل</string>
+    <string name="label_vacancy">معدل الشغور</string>
+    <string name="label_down_payment">الدفعة المقدمة</string>
+    <string name="card_brrrr_summary">ملخص استرداد النقد لإعادة تمويل BRRRR</string>
+    <string name="label_refi_loan">قرض إعادة التمويل</string>
+    <string name="label_refi_cash_out">النقد المسترد من إعادة التمويل</string>
+    <string name="label_cash_left">النقد المتبقي في الصفقة</string>
+    <string name="label_monthly_cf">التدفق النقدي الشهري</string>
+    <string name="badge_infinite_return">عائد لا نهائي</string>
+    <string name="cd_decrease_value">تقليل القيمة</string>
+    <string name="cd_increase_value">زيادة القيمة</string>
+    <string name="dialog_edit_value_title">تعديل %1$s</string>
+    <string name="btn_cancel">إلغاء</string>
+    <string name="btn_save">حفظ</string>
+    <string name="btn_delete">حذف</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">إعدادات الضرائب والمصروفات التشغيلية الإقليمية</string>
+    <string name="section_income_opex">الدخل والمصروفات التشغيلية</string>
+    <string name="label_other_income">دخل شهري آخر</string>
+    <string name="label_annual_tax">ضريبة العقار السنوية</string>
+    <string name="label_annual_insurance">التأمين السنوي</string>
+    <string name="label_monthly_hoa">رسوم اتحاد الملاك الشهرية (HOA)</string>
+    <string name="label_capex_pct" formatted="false">احتياطي النفقات الرأسمالية %</string>
+    <string name="label_mgmt_pct" formatted="false">إدارة العقار %</string>
+    <string name="label_maint_pct" formatted="false">الصيانة %</string>
+    <string name="section_debt_refi">ديون الاستحواذ وشروط إعادة التمويل</string>
+    <string name="label_loan_term">مدة القرض (سنوات)</string>
+    <string name="label_closing_costs">تكاليف إغلاق الشراء</string>
+    <string name="label_holding_costs">تكاليف الاحتزاض أثناء الترميم</string>
+    <string name="label_refi_rate">سعر فائدة إعادة التمويل</string>
+    <string name="label_refi_term">مدة إعادة التمويل (سنوات)</string>
+    <string name="label_refi_closing">تكاليف إغلاق إعادة التمويل</string>
+    <string name="label_post_refi_dscr">تغطية الدين بعد إعادة التمويل</string>
+    <string name="label_post_refi_cf">التدفق النقدي الشهري بعد إعادة التمويل</string>
+    <string name="label_total_cash_in">إجمالي النقد المستثمر</string>
+    <string name="section_amortization">جدول الإطفاء لمدة 5 سنوات</string>
+    <string name="amort_col_year">سنة</string>
+    <string name="amort_col_principal">أصل القرض</string>
+    <string name="amort_col_interest">الفائدة</string>
+    <string name="amort_col_balance">الرصيد</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">إجمالي نطاق الترميم</string>
+    <string name="rehab_item_count">%1$d بند</string>
+    <string name="btn_add_rehab_item">إضافة بند</string>
+    <string name="rehab_quick_presets">إعدادات المعاينة السريعة</string>
+    <string name="rehab_filter_all">الكل</string>
+    <string name="rehab_empty_title">لا توجد بنود ترميم حتى الآن</string>
+    <string name="rehab_empty_body">اضغط على إضافة بند أو إعداد مسبق أعلاه لتفصيل الإصلاحات بدون إنترنت.</string>
+    <string name="dialog_add_rehab_title">إضافة بند ترميم</string>
+    <string name="hint_rehab_title">وصف النطاق (مثل: سقف معماري)</string>
+    <string name="hint_rehab_cost">تكلفة الوحدة المقدرة ($)</string>
+    <string name="hint_rehab_qty">الكمية</string>
+    <string name="hint_rehab_notes">ملاحظات المقاول (اختياري)</string>
+    <string name="cd_delete_item">حذف بند الترميم</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">خط الصفقات والتصدير</string>
+    <string name="pipeline_count_free">%1$d / 5 صفقات مجانية محفوظة</string>
+    <string name="pipeline_count_pro">%1$d صفقة محفوظة (برو غير محدود)</string>
+    <string name="btn_new_deal">صفقة جديدة</string>
+    <string name="btn_ai_import">استيراد بالذكاء الاصطناعي</string>
+    <string name="btn_compare_4">مقارنة (4)</string>
+    <string name="btn_share_snapshot">مشاركة لقطة</string>
+    <string name="btn_export_csv">تصدير CSV</string>
+    <string name="btn_export_pdf">مذكرة PDF</string>
+    <string name="btn_pin_deal">تثبيت بالودجت</string>
+    <string name="dialog_new_deal_title">إنشاء صفقة دراسة جدوى</string>
+    <string name="hint_deal_title">اسم العقار (مثل: دوبلكس أوكريدج)</string>
+    <string name="hint_deal_address">عنوان الشارع</string>
+    <string name="hint_purchase_price">سعر الشراء ($)</string>
+    <string name="hint_monthly_rent">إجمالي الإيجار الشهري ($)</string>
+    <string name="hint_arv">القيمة بعد الترميم ($)</string>
+    <string name="dialog_delete_deal_title">حذف %1$s؟</string>
+    <string name="dialog_delete_deal_body">سيؤدي هذا إلى إزالة الصفقة ونطاق الترميم الخاص بها نهائياً من التخزين المحلي.</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">محلل الإعلانات والعروض من Gemini</string>
+    <string name="ai_sheet_subtitle">استخراج جدول الإيجار، الضرائب، رسوم اتحاد الملاك ونطاق الترميم باستخدام gemini-2.5-flash أو الخوارزميات المحلية.</string>
+    <string name="hint_ai_input">ألصق نص إعلان MLS، ملخص Zillow، أو ملاحظات عرض المقاول...</string>
+    <string name="btn_pick_bid_photo">إرفاق صورة العرض</string>
+    <string name="btn_clear_photo">إزالة الصورة</string>
+    <string name="btn_analyze_listing">تحليل الإعلان</string>
+    <string name="ai_analyzing">جاري تحليل الافتراضات...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">خوارزميات محلية</string>
+    <string name="ai_risk_flags_title">تحذيرات مخاطر دراسة الجدوى</string>
+    <string name="btn_import_ai_deal">إنشاء صفقة من التحليل</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">مصفوفة مقارنة 4 عقارات</string>
+    <string name="compare_pro_gate_title">مقارنة 4 صفقات جنباً إلى جنب ميزة برو</string>
+    <string name="compare_pro_gate_body">افتح YieldHawk Pro لمقارنة عائد الرسملة، العائد النقدي، تغطية الدين، والنقد المتبقي لـ BRRRR عبر ما يصل إلى 4 عقارات في وقت واحد.</string>
+    <string name="btn_unlock_pro">عرض الخطط الاحترافية</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro وإعدادات المحطة</string>
+    <string name="settings_pro_active">YieldHawk Pro مفعل</string>
+    <string name="settings_pro_preview_active">معاينة برو مفعلة (تصحيح الأخطاء/اختبار)</string>
+    <string name="settings_free_active">النسخة المجانية بدون إنترنت</string>
+    <string name="badge_best_value">أفضل قيمة</string>
+    <string name="btn_subscribe_choose">اختر</string>
+    <string name="btn_restore_purchases">استعادة المشتريات</string>
+    <string name="label_debug_pro_preview">تصحيح الأخطاء / اختبار معاينة برو</string>
+    <string name="desc_debug_pro_preview">محاكاة ميزات برو محلياً لضمان الجودة والاختبار بدون إنترنت</string>
+    <string name="section_cloud_sync">غرفة صفقات متعددة الأجهزة اختيارية</string>
+    <string name="desc_cloud_sync_signed_out">تسجيل الدخول باستخدام جوجل للنسخ الاحتياطي للصفقات إلى Cloud Firestore معزل المستأجر.</string>
+    <string name="desc_cloud_sync_signed_in">مسجل الدخول باسم %1$s</string>
+    <string name="btn_google_signin">تسجيل الدخول بواسطة جوجل</string>
+    <string name="btn_sync_now">المزامنة الآن</string>
+    <string name="btn_sign_out">تسجيل الخروج</string>
+    <string name="section_appearance_backup">المظهر والنسخ الاحتياطية المحمولة</string>
+    <string name="label_dynamic_color">لون Material You الديناميكي</string>
+    <string name="desc_dynamic_color">تكييف لوحة الألوان مع خلفية الشاشة (الإيقاف يستخدم سمة المحطة المميزة)</string>
+    <string name="btn_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="btn_import_json">استيراد نسخة احتياطية JSON</string>
+    <string name="btn_privacy_policy">سياسة الخصوصية</string>
+    <string name="pro_feature_list">يتضمن ذكاء Gemini 2.5 Flash للإعلانات والعروض، مذكرات استثمار PDF ذات علامة تجارية، مقارنة 4 عقارات، صفقات غير محدودة ومزامنة متعددة الأجهزة.</string>
+</resources>

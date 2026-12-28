@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">YieldHawk</string>
+    <string name="app_tagline">収益不動産・BRRRR分析ターミナル</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_new_deal_short">新規案件</string>
+    <string name="shortcut_new_deal_long">新規BRRRR不動産案件を作成</string>
+    <string name="shortcut_matrix_short">ストレステスト</string>
+    <string name="shortcut_matrix_long">DSCRストレsス行列を開く</string>
+    <string name="widget_name">YieldHawk トップ案件</string>
+    <string name="widget_description">Cash-on-CashおよびDSCRに基づく上位3件の賃貸案件を表示</string>
+    <string name="widget_header_title">YieldHawk パイプライン</string>
+    <string name="widget_header_badge">TOP 3</string>
+    <string name="widget_empty_state">YieldHawkを開いて最初の賃貸物件を分析しましょう。</string>
+    <string name="widget_coc_label">CoC %1$s</string>
+
+    <!-- Top KPI Strip & Navigation -->
+    <string name="deck_matrix">マトリクス</string>
+    <string name="deck_brrrr">BRRRR</string>
+    <string name="deck_rehab">リフォーム</string>
+    <string name="deck_pipeline">パイプライン</string>
+    <string name="kpi_noi">NOI / 年</string>
+    <string name="kpi_cap_rate">キャップレート</string>
+    <string name="kpi_coc">キャッシュオンキャッシュ</string>
+    <string name="kpi_dscr">DSCR</string>
+    <string name="dscr_safe">安全</string>
+    <string name="dscr_watch">要注意</string>
+    <string name="dscr_risk">危険</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">無料</string>
+    <string name="cd_ai_import">AI物件・入札アナライザー</string>
+    <string name="cd_compare_deals">案件比較</string>
+    <string name="cd_settings_pro">Pro &amp; 設定</string>
+    <string name="cd_switch_deal">アクティブ案件を切替</string>
+
+    <!-- Sensitivity Heatmap -->
+    <string name="heatmap_title">金利 vs 買付価格 2Dストレスマトリクス</string>
+    <string name="heatmap_mode_dscr">DSCR</string>
+    <string name="heatmap_mode_coc" formatted="false">CoC %</string>
+    <string name="heatmap_axis_rate">金利変動</string>
+    <string name="heatmap_axis_offer">買付価格変動</string>
+    <string name="heatmap_legend_safe">安全 (&gt;=1.25x)</string>
+    <string name="heatmap_legend_watch">要注意 (1.00-1.24x)</string>
+    <string name="heatmap_legend_danger">危険 (&lt;1.00x)</string>
+    <string name="heatmap_selected_offer">買付 %1$s (%2$s)</string>
+    <string name="heatmap_selected_metrics">月次CF: %1$s · CoC: %2$s · DSCR: %3$s</string>
+    <string name="btn_apply_scenario">シナリオを適用</string>
+
+    <!-- Matrix Workbench Sliders & BRRRR Summary -->
+    <string name="section_brrrr_sliders">BRRRR &amp; キャッシュフロー計算</string>
+    <string name="label_purchase_price">購入価格</string>
+    <string name="label_arv">リフォーム後評価額 (ARV)</string>
+    <string name="label_rehab_budget">リフォーム予算</string>
+    <string name="label_monthly_rent">月額総家賃収入</string>
+    <string name="label_interest_rate">金利</string>
+    <string name="label_refi_ltv">借換LTV</string>
+    <string name="label_vacancy">空室率</string>
+    <string name="label_down_payment">頭金</string>
+    <string name="card_brrrr_summary">BRRRR借換キャッシュアウトサマリー</string>
+    <string name="label_refi_loan">借換ローン残高</string>
+    <string name="label_refi_cash_out">キャッシュアウト額</string>
+    <string name="label_cash_left">物件に残る自己資金</string>
+    <string name="label_monthly_cf">月次キャッシュフロー</string>
+    <string name="badge_infinite_return">無限利回り</string>
+    <string name="cd_decrease_value">値を減少</string>
+    <string name="cd_increase_value">値を増加</string>
+    <string name="dialog_edit_value_title">%1$sを編集</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_delete">削除</string>
+
+    <!-- BRRRR & Debt Screen -->
+    <string name="section_opex_presets">地域税制 &amp; 運営経費プリセット</string>
+    <string name="section_income_opex">収入 &amp; 運営経費</string>
+    <string name="label_other_income">その他の月次収入</string>
+    <string name="label_annual_tax">年間固定資産税</string>
+    <string name="label_annual_insurance">年間火災・賠償保険</string>
+    <string name="label_monthly_hoa">月額管理費 (HOA)</string>
+    <string name="label_capex_pct" formatted="false">資本支出(CapEx)積立 %</string>
+    <string name="label_mgmt_pct" formatted="false">プロパティマネジメント %</string>
+    <string name="label_maint_pct" formatted="false">修繕費 %</string>
+    <string name="section_debt_refi">取得債務 &amp; 借換条件</string>
+    <string name="label_loan_term">ローン期間 (年)</string>
+    <string name="label_closing_costs">購入諸費用</string>
+    <string name="label_holding_costs">リフォーム中保持費用</string>
+    <string name="label_refi_rate">借換金利</string>
+    <string name="label_refi_term">借換ローン期間 (年)</string>
+    <string name="label_refi_closing">借換諸費用</string>
+    <string name="label_post_refi_dscr">借換後DSCR</string>
+    <string name="label_post_refi_cf">借換後月次CF</string>
+    <string name="label_total_cash_in">総投下自己資金</string>
+    <string name="section_amortization">5年返済スケジュール</string>
+    <string name="amort_col_year">年</string>
+    <string name="amort_col_principal">元本</string>
+    <string name="amort_col_interest">利息</string>
+    <string name="amort_col_balance">残高</string>
+
+    <!-- Rehab Scope Screen -->
+    <string name="rehab_total_label">リフォーム工事総額</string>
+    <string name="rehab_item_count">%1$d 項目</string>
+    <string name="btn_add_rehab_item">項目を追加</string>
+    <string name="rehab_quick_presets">クイック巡回プリセット</string>
+    <string name="rehab_filter_all">すべて</string>
+    <string name="rehab_empty_title">リフォーム項目がありません</string>
+    <string name="rehab_empty_body">「項目を追加」または上のプリセットをタップして、地下や現場でオフラインで見積もりを登録しましょう。</string>
+    <string name="dialog_add_rehab_title">リフォーム項目を追加</string>
+    <string name="hint_rehab_title">工事内容 (例: 屋根防水工事)</string>
+    <string name="hint_rehab_cost">予想単価 ($)</string>
+    <string name="hint_rehab_qty">数量</string>
+    <string name="hint_rehab_notes">業者メモ (任意)</string>
+    <string name="cd_delete_item">リフォーム項目を削除</string>
+
+    <!-- Pipeline Screen -->
+    <string name="pipeline_title">案件パイプライン &amp; エクスポート</string>
+    <string name="pipeline_count_free">%1$d / 5 無料案件保存済み</string>
+    <string name="pipeline_count_pro">%1$d 保存済み案件 (Pro無制限)</string>
+    <string name="btn_new_deal">新規案件</string>
+    <string name="btn_ai_import">AIインポート</string>
+    <string name="btn_compare_4">比較 (4件)</string>
+    <string name="btn_share_snapshot">スナップショット共有</string>
+    <string name="btn_export_csv">CSVエクスポート</string>
+    <string name="btn_export_pdf">PDFメモ</string>
+    <string name="btn_pin_deal">ウィジェットにピン留め</string>
+    <string name="dialog_new_deal_title">投資案件を作成</string>
+    <string name="hint_deal_title">物件名 (例: オークリッジ・デュプレックス)</string>
+    <string name="hint_deal_address">所在地</string>
+    <string name="hint_purchase_price">購入価格 ($)</string>
+    <string name="hint_monthly_rent">月額総家賃 ($)</string>
+    <string name="hint_arv">リフォーム後評価額 ($)</string>
+    <string name="dialog_delete_deal_title">%1$s を削除しますか？</string>
+    <string name="dialog_delete_deal_body">この操作により、案件およびリフォーム項目がローカルストレージから完全に削除されます。</string>
+
+    <!-- AI Analyzer Sheet -->
+    <string name="ai_sheet_title">Gemini 物件・入札アナライザー</string>
+    <string name="ai_sheet_subtitle">gemini-2.5-flash またはオフラインヒューリスティックを使用して家賃・税金・HOA・リフォーム費用を抽出します。</string>
+    <string name="hint_ai_input">MLS物件情報、ポータル要約、または業者見積メモを貼り付け...</string>
+    <string name="btn_pick_bid_photo">見積書写真を添付</string>
+    <string name="btn_clear_photo">写真を削除</string>
+    <string name="btn_analyze_listing">物件情報を分析</string>
+    <string name="ai_analyzing">前提条件を分析中...</string>
+    <string name="ai_cloud_badge">Gemini 2.5 Flash</string>
+    <string name="ai_offline_badge">オフラインヒューリスティック</string>
+    <string name="ai_risk_flags_title">投資リスクフラグ</string>
+    <string name="btn_import_ai_deal">分析から案件を作成</string>
+
+    <!-- Compare Sheet -->
+    <string name="compare_title">4物件比較マトリクス</string>
+    <string name="compare_pro_gate_title">4物件のサイドバイサイド比較はPro限定機能です</string>
+    <string name="compare_pro_gate_body">YieldHawk Proにアップグレードすると、最大4物件のキャップレート、Cash-on-Cash、DSCR、残存自己資金を同時に比較できます。</string>
+    <string name="btn_unlock_pro">Proプランを見る</string>
+
+    <!-- Pro & Settings Sheet -->
+    <string name="settings_title">YieldHawk Pro &amp; 設定</string>
+    <string name="settings_pro_active">YieldHawk Pro 有効</string>
+    <string name="settings_pro_preview_active">Proプレビュー有効 (デバッグ/テスト)</string>
+    <string name="settings_free_active">無料オフライン版</string>
+    <string name="badge_best_value">一番人気</string>
+    <string name="btn_subscribe_choose">選択する</string>
+    <string name="btn_restore_purchases">購入を復元</string>
+    <string name="label_debug_pro_preview">Proプレビューをテスト (デバッグ)</string>
+    <string name="desc_debug_pro_preview">オフラインQAと検証のためにローカルでPro機能をシミュレート</string>
+    <string name="section_cloud_sync">オプションのマルチデバイスディールルーム</string>
+    <string name="desc_cloud_sync_signed_out">Googleでサインインして、案件をテナント分離型Cloud Firestoreにバックアップ。</string>
+    <string name="desc_cloud_sync_signed_in">%1$s としてサインイン中</string>
+    <string name="btn_google_signin">Googleでサインイン</string>
+    <string name="btn_sync_now">今すぐ同期</string>
+    <string name="btn_sign_out">サインアウト</string>
+    <string name="section_appearance_backup">外観 &amp; ポータブルバックアップ</string>
+    <string name="label_dynamic_color">マテリアルYouダイナミックカラー</string>
+    <string name="desc_dynamic_color">壁紙に合わせてパレットを適用 (オフ時はシグネチャーテーマ)</string>
+    <string name="btn_export_json">JSONバックアップをエクスポート</string>
+    <string name="btn_import_json">JSONバックアップをインポート</string>
+    <string name="btn_privacy_policy">プライバシーポリシー</string>
+    <string name="pro_feature_list">Gemini 2.5 Flash物件・見積AI、ブランド付きPDF投資メモ、4物件比較、無制限案件保存、クラウド同期が含まれます。</string>
+</resources>
