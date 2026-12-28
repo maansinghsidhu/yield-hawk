@@ -103,7 +103,7 @@
     <string name="rehab_quick_presets">त्वरित वॉक-थ्रू प्रीसेट</string>
     <string name="rehab_filter_all">सभी</string>
     <string name="rehab_empty_title">अभी कोई नवीनीकरण आइटम नहीं</string>
-    <string name="rehab_empty_body">बेसमेंट में ऑफ़लाइन मरम्मत को आइटमराइज़ करने के लिए ऊपर 'आइटम जोड़ें' या ट्रेड प्रीसेट टैप करें।</string>
+    <string name="rehab_empty_body">बेसमेंट में ऑफ़लाइन मरम्मत को आइटमराइज़ करने के लिए ऊपर \'आइटम जोड़ें\' या ट्रेड प्रीसेट टैप करें।</string>
     <string name="dialog_add_rehab_title">नवीनीकरण लाइन आइटम जोड़ें</string>
     <string name="hint_rehab_title">दायरे का विवरण (उदा. वास्तुशिल्प छत)</string>
     <string name="hint_rehab_cost">अनुमानित इकाई लागत ($)</string>

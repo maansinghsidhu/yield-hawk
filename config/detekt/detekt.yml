@@ -8,6 +8,8 @@ style:
     maxLineLength: 120
   UnusedPrivateMember:
     ignoreAnnotated: ["Preview"]
+  ReturnCount:
+    max: 5
 
 naming:
   FunctionNaming:
@@ -22,5 +24,3 @@ complexity:
     threshold: 100
   TooManyFunctions:
     thresholdInFiles: 25
-  ReturnCount:
-    max: 5
