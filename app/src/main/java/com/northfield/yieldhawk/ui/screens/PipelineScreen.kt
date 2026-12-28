@@ -222,6 +222,7 @@ private fun PipelineHeaderCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PipelineDealCard(
     item: DealWithDetails,
