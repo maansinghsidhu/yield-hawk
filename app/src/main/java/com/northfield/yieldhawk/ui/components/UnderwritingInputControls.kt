@@ -3,6 +3,7 @@ package com.northfield.yieldhawk.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +27,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -57,7 +58,7 @@ fun UnderwritingSliderRow(
     testTagPrefix: String,
     modifier: Modifier = Modifier,
 ) {
-    var showEditDialog by remember { mutableStateOf(false) }
+    var showEditDialog by rememberSaveable { mutableStateOf(false) }
 
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -99,18 +100,25 @@ fun UnderwritingSliderRow(
                     )
                 }
 
-                Text(
-                    text = formattedValue,
-                    style = TabularMetricStyle.copy(fontSize = 14.sp),
-                    color = MaterialTheme.colorScheme.primary,
+                Box(
                     modifier =
                         Modifier
+                            .heightIn(min = 48.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(MaterialTheme.colorScheme.surface)
                             .clickable { showEditDialog = true }
                             .padding(horizontal = 10.dp, vertical = 8.dp)
                             .testTag("${testTagPrefix}_value"),
-                )
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = formattedValue,
+                        style = TabularMetricStyle.copy(fontSize = 14.sp),
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
 
                 IconButton(
                     onClick = {
@@ -165,7 +173,7 @@ fun NumericFieldRow(
     testTag: String,
     modifier: Modifier = Modifier,
 ) {
-    var showEditDialog by remember { mutableStateOf(false) }
+    var showEditDialog by rememberSaveable { mutableStateOf(false) }
 
     Row(
         modifier =
@@ -216,7 +224,7 @@ private fun NumericEditDialog(
     onDismiss: () -> Unit,
     onConfirm: (Double) -> Unit,
 ) {
-    var text by remember(initialValue) {
+    var text by rememberSaveable(initialValue) {
         val formatted =
             if (initialValue % 1.0 == 0.0) {
                 initialValue.toLong().toString()
@@ -254,13 +262,23 @@ private fun NumericEditDialog(
                     val parsed = text.replace(",", "").toDoubleOrNull() ?: initialValue
                     onConfirm(parsed)
                 },
-                modifier = Modifier.testTag("btn_confirm_numeric_dialog"),
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_numeric_dialog"),
             ) {
                 Text(stringResource(R.string.btn_save))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier =
+                    Modifier
+                        .heightIn(min = 48.dp)
+                        .semantics { testTagsAsResourceId = true },
+            ) {
                 Text(stringResource(R.string.btn_cancel))
             }
         },

@@ -252,10 +252,28 @@ object DealExporter {
         filename: String,
         bytes: ByteArray,
     ): File {
+        val safeName = filename.replace(Regex("[^A-Za-z0-9._-]"), "_")
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, filename)
+        val file = File(dir, safeName)
         file.writeBytes(bytes)
         return file
+    }
+
+    fun readBoundedBytes(
+        inputStream: java.io.InputStream,
+        maxBytes: Int,
+    ): ByteArray? {
+        val buffer = ByteArray(8 * 1024)
+        val out = ByteArrayOutputStream()
+        var total = 0
+        while (true) {
+            val read = inputStream.read(buffer)
+            if (read <= 0) break
+            total += read
+            if (total > maxBytes) return null
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
     }
 
     fun formatCurrency(value: Double): String {

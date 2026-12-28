@@ -38,7 +38,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -75,7 +75,8 @@ fun PipelineScreen(
     onExportPdf: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var pendingDeleteDeal by remember { mutableStateOf<PropertyDeal?>(null) }
+    var pendingDeleteDealId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDeleteDeal = deals.firstOrNull { it.deal.id == pendingDeleteDealId }?.deal
 
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("pipeline_list"),
@@ -101,7 +102,7 @@ fun PipelineScreen(
                 canDelete = deals.size > 1,
                 onSelect = { onSelectDeal(item.deal.id) },
                 onTogglePin = { onTogglePin(item.deal.id) },
-                onRequestDelete = { pendingDeleteDeal = item.deal },
+                onRequestDelete = { pendingDeleteDealId = item.deal.id },
             )
         }
     }
@@ -109,9 +110,9 @@ fun PipelineScreen(
     pendingDeleteDeal?.let { target ->
         DeleteDealConfirmDialog(
             target = target,
-            onDismiss = { pendingDeleteDeal = null },
+            onDismiss = { pendingDeleteDealId = null },
             onConfirm = {
-                pendingDeleteDeal = null
+                pendingDeleteDealId = null
                 onDeleteDeal(target.id)
             },
         )
@@ -221,6 +222,7 @@ private fun PipelineHeaderCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PipelineDealCard(
     item: DealWithDetails,
@@ -297,14 +299,15 @@ private fun PipelineDealCard(
                 }
             }
 
-            Row(
+            FlowRow(
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
                         .background(MaterialTheme.colorScheme.surfaceContainer)
                         .padding(horizontal = 10.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
                     text = DealExporter.formatCurrency(item.deal.purchasePrice),

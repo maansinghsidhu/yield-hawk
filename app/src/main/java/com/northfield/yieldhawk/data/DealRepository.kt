@@ -116,8 +116,10 @@ class DealRepository(
     }
 
     suspend fun restoreBackup(payload: PortfolioBackupPayload) {
-        dealDao.upsertDeals(payload.deals.map { it.toEntity() })
-        dealDao.upsertRehabItems(payload.rehabItems.map { it.toEntity() })
+        dealDao.restorePortfolio(
+            deals = payload.deals.map { it.toEntity() },
+            items = payload.rehabItems.map { it.toEntity() },
+        )
         payload.deals.firstOrNull()?.let { preferencesStore.setActiveDealId(it.id) }
         YieldHawkWidgetUpdater.requestUpdate(context)
     }

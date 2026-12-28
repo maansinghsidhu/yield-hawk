@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -173,25 +174,31 @@ private fun HeatmapGridCanvas(
 ) {
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
+    val fontScale = LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
+    val sampleRowWidth = textMeasurer.measure("-1.50%", palette.axisStyle).size.width.toFloat()
+    val sampleHeaderHeight = textMeasurer.measure("+10%", palette.axisStyle).size.height.toFloat()
+    val leftAxisWidthPx = (sampleRowWidth + 16f).coerceAtLeast(108f)
+    val topAxisHeightPx = (sampleHeaderHeight + 16f).coerceAtLeast(44f)
+    val canvasHeight = (228f * fontScale).dp
 
     Canvas(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .height(228.dp)
+                .height(canvasHeight)
                 .testTag("heatmap_canvas")
-                .pointerInput(matrix) {
+                .pointerInput(matrix, leftAxisWidthPx, topAxisHeightPx) {
                     detectTapGestures { offset ->
-                        pickCellAtOffset(offset, size, matrix)?.let { cell ->
+                        pickCellAtOffset(offset, size, matrix, leftAxisWidthPx, topAxisHeightPx)?.let { cell ->
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onSelectCell(cell)
                         }
                     }
                 }
-                .pointerInput(matrix) {
+                .pointerInput(matrix, leftAxisWidthPx, topAxisHeightPx) {
                     detectDragGestures { change, _ ->
                         change.consume()
-                        pickCellAtOffset(change.position, size, matrix)?.let { cell ->
+                        pickCellAtOffset(change.position, size, matrix, leftAxisWidthPx, topAxisHeightPx)?.let { cell ->
                             if (cell != selectedCell) {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onSelectCell(cell)
@@ -204,25 +211,33 @@ private fun HeatmapGridCanvas(
             matrix = matrix,
             selectedCell = selectedCell,
             metricMode = metricMode,
-            palette = palette,
-            textMeasurer = textMeasurer,
+            drawStyle = MatrixDrawStyle(palette, textMeasurer, Offset(leftAxisWidthPx, topAxisHeightPx)),
         )
     }
 }
+
+private data class MatrixDrawStyle(
+    val palette: HeatmapPalette,
+    val textMeasurer: TextMeasurer,
+    val axisInsets: Offset = Offset(LEFT_AXIS_WIDTH_PX, TOP_AXIS_HEIGHT_PX),
+)
 
 private fun DrawScope.drawMatrixGrid(
     matrix: SensitivityMatrix,
     selectedCell: SensitivityCell?,
     metricMode: HeatmapMetricMode,
-    palette: HeatmapPalette,
-    textMeasurer: TextMeasurer,
+    drawStyle: MatrixDrawStyle,
 ) {
     val rowCount = matrix.rows.size
     val colCount = matrix.priceOffsetsPct.size
     if (rowCount == 0 || colCount == 0) return
 
-    val gridWidth = (size.width - LEFT_AXIS_WIDTH_PX).coerceAtLeast(10f)
-    val gridHeight = (size.height - TOP_AXIS_HEIGHT_PX).coerceAtLeast(10f)
+    val palette = drawStyle.palette
+    val textMeasurer = drawStyle.textMeasurer
+    val leftAxisWidthPx = drawStyle.axisInsets.x
+    val topAxisHeightPx = drawStyle.axisInsets.y
+    val gridWidth = (size.width - leftAxisWidthPx).coerceAtLeast(10f)
+    val gridHeight = (size.height - topAxisHeightPx).coerceAtLeast(10f)
     val gap = 6f
     val cellWidth = (gridWidth - gap * (colCount - 1)) / colCount
     val cellHeight = (gridHeight - gap * (rowCount - 1)) / rowCount
@@ -235,8 +250,8 @@ private fun DrawScope.drawMatrixGrid(
                 String.format(Locale.US, "%.0f%%", priceOff)
             }
         val layout = textMeasurer.measure(label, palette.axisStyle)
-        val cx = LEFT_AXIS_WIDTH_PX + colIdx * (cellWidth + gap) + (cellWidth - layout.size.width) / 2f
-        val cy = (TOP_AXIS_HEIGHT_PX - layout.size.height) / 2f
+        val cx = leftAxisWidthPx + colIdx * (cellWidth + gap) + (cellWidth - layout.size.width) / 2f
+        val cy = ((topAxisHeightPx - layout.size.height) / 2f).coerceAtLeast(0f)
         drawText(layout, color = palette.axisInk, topLeft = Offset(cx, cy))
     }
 
@@ -249,12 +264,12 @@ private fun DrawScope.drawMatrixGrid(
                 String.format(Locale.US, "%.2f%%", rateOff)
             }
         val rowLayout = textMeasurer.measure(rowLabel, palette.axisStyle)
-        val ry = TOP_AXIS_HEIGHT_PX + rowIdx * (cellHeight + gap) + (cellHeight - rowLayout.size.height) / 2f
+        val ry = topAxisHeightPx + rowIdx * (cellHeight + gap) + (cellHeight - rowLayout.size.height) / 2f
         drawText(rowLayout, color = palette.axisInk, topLeft = Offset(4f, ry))
 
         rowCells.forEachIndexed { colIdx, cell ->
-            val x = LEFT_AXIS_WIDTH_PX + colIdx * (cellWidth + gap)
-            val y = TOP_AXIS_HEIGHT_PX + rowIdx * (cellHeight + gap)
+            val x = leftAxisWidthPx + colIdx * (cellWidth + gap)
+            val y = topAxisHeightPx + rowIdx * (cellHeight + gap)
             val (fillColor, inkColor) = resolveCellColors(cell, metricMode, palette)
 
             drawRoundRect(
@@ -369,15 +384,17 @@ private fun pickCellAtOffset(
     offset: Offset,
     canvasSize: IntSize,
     matrix: SensitivityMatrix,
+    leftMarginPx: Float = LEFT_AXIS_WIDTH_PX,
+    topMarginPx: Float = TOP_AXIS_HEIGHT_PX,
 ): SensitivityCell? {
     val rowCount = matrix.rows.size
     val colCount = matrix.priceOffsetsPct.size
     if (rowCount == 0 || colCount == 0) return null
-    val x = offset.x - LEFT_AXIS_WIDTH_PX
-    val y = offset.y - TOP_AXIS_HEIGHT_PX
+    val x = offset.x - leftMarginPx
+    val y = offset.y - topMarginPx
     if (x < 0f || y < 0f) return null
-    val gridW = (canvasSize.width - LEFT_AXIS_WIDTH_PX).coerceAtLeast(1f)
-    val gridH = (canvasSize.height - TOP_AXIS_HEIGHT_PX).coerceAtLeast(1f)
+    val gridW = (canvasSize.width - leftMarginPx).coerceAtLeast(1f)
+    val gridH = (canvasSize.height - topMarginPx).coerceAtLeast(1f)
     val col = ((x / gridW) * colCount).toInt().coerceIn(0, colCount - 1)
     val row = ((y / gridH) * rowCount).toInt().coerceIn(0, rowCount - 1)
     return matrix.rows.getOrNull(row)?.getOrNull(col)
@@ -412,7 +429,7 @@ private fun HeatmapModePill(
     Box(
         modifier =
             Modifier
-                .heightIn(min = 40.dp)
+                .heightIn(min = 48.dp)
                 .clip(RoundedCornerShape(8.dp))
                 .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
                 .clickable(onClick = onClick)

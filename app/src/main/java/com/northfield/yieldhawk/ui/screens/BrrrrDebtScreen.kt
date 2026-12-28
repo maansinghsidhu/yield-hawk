@@ -26,6 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.northfield.yieldhawk.R
@@ -302,37 +303,50 @@ private fun AmortizationScheduleCard(metrics: DealMetrics) {
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
-            Row(modifier = Modifier.fillMaxWidth()) {
-                AmortHeaderCell(stringResource(R.string.amort_col_year), Modifier.weight(0.5f))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                AmortHeaderCell(stringResource(R.string.amort_col_year), Modifier.weight(0.45f))
                 AmortHeaderCell(stringResource(R.string.amort_col_principal), Modifier.weight(1f))
                 AmortHeaderCell(stringResource(R.string.amort_col_interest), Modifier.weight(1f))
                 AmortHeaderCell(stringResource(R.string.amort_col_balance), Modifier.weight(1.1f))
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             metrics.amortizationFiveYear.forEach { yr ->
-                Row(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     Text(
                         text = "${yr.year}",
                         style = TabularMetricStyle.copy(fontSize = 12.sp),
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(0.5f),
+                        maxLines = 1,
+                        modifier = Modifier.weight(0.45f),
                     )
                     Text(
                         text = DealExporter.formatCurrency(yr.annualPrincipal),
                         style = TabularMetricStyle.copy(fontSize = 12.sp),
                         color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = DealExporter.formatCurrency(yr.annualInterest),
                         style = TabularMetricStyle.copy(fontSize = 12.sp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
                         text = DealExporter.formatCurrency(yr.endingBalance),
                         style = TabularMetricStyle.copy(fontSize = 12.sp),
                         color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1.1f),
                     )
                 }
@@ -371,13 +385,15 @@ private fun PostRefiStat(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = value,
             style = TabularMetricStyle.copy(fontSize = 14.sp),
             color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

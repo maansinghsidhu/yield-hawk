@@ -14,6 +14,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.yieldhawk.BuildConfig
 import com.northfield.yieldhawk.domain.model.AppTier
 import com.northfield.yieldhawk.domain.model.BillingPlan
 import com.northfield.yieldhawk.domain.model.EntitlementState
@@ -90,7 +91,7 @@ class BillingManager(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
-        debugPreviewEnabled = enabled
+        debugPreviewEnabled = enabled && BuildConfig.DEBUG
         recomputeEntitlement(statusMessage = null)
     }
 

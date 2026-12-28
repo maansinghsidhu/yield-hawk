@@ -8,6 +8,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.content
+import com.northfield.yieldhawk.data.export.DealExporter
 import com.northfield.yieldhawk.domain.engine.ListingHeuristicsParser
 import com.northfield.yieldhawk.domain.model.AiAnalysisResult
 import com.northfield.yieldhawk.domain.model.ExtractedRehabItem
@@ -117,8 +118,7 @@ class ListingBidAnalyzer(
         runCatching {
             val bytes =
                 context.contentResolver.openInputStream(uri)?.use { stream ->
-                    val data = stream.readBytes()
-                    if (data.size > MAX_IMAGE_BYTES) null else data
+                    DealExporter.readBoundedBytes(stream, MAX_IMAGE_BYTES)
                 } ?: return null
 
             val bounds =

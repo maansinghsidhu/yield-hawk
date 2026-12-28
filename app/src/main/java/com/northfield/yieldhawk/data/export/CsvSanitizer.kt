@@ -6,9 +6,9 @@ object CsvSanitizer {
 
     fun sanitizeCell(raw: String): String {
         val cleaned = raw.replace("\n", " ").replace("\r", " ")
-        val firstChar = cleaned.firstOrNull()
+        val firstNonSpace = cleaned.trimStart().firstOrNull()
         val neutralized =
-            if (firstChar != null && firstChar in dangerousPrefixes) {
+            if (firstNonSpace != null && firstNonSpace in dangerousPrefixes) {
                 "'$cleaned"
             } else {
                 cleaned
