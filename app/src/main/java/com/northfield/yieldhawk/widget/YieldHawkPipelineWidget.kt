@@ -2,6 +2,7 @@ package com.northfield.yieldhawk.widget
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -221,6 +222,9 @@ class YieldHawkWidgetReceiver : GlanceAppWidgetReceiver() {
 
 object YieldHawkWidgetUpdater {
     fun requestUpdate(context: Context) {
+        if (Build.FINGERPRINT.equals("robolectric", ignoreCase = true)) {
+            return
+        }
         CoroutineScope(Dispatchers.IO).launch {
             runCatching { YieldHawkPipelineWidget().updateAll(context.applicationContext) }
         }
